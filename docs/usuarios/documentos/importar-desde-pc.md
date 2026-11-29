@@ -115,7 +115,7 @@ msiexec /i GDIConnection.msi /qn AMBIENTE=ARG
 
 - **El GDI elegido es uno para toda la PC.** Vale para todos sus usuarios. Solo un administrador lo cambia, instalando de nuevo.
 - **Instalar una versión nueva:** se instala arriba de la anterior. No hace falta desinstalar. No cierra los programas de nadie; si un archivo está en uso, se reemplaza al reiniciar la PC.
-- **PC con la versión anterior** (la impresora «GDI - <usuario>»): el instalador nuevo la reemplaza por «Enviar a GDI» y mantiene el GDI que tenía.
+- **PC con la versión anterior** (la impresora «GDI - <usuario>»): el instalador nuevo la reemplaza por «Enviar a GDI». Sin pantallas, la PC sigue en el GDI que tenía; con pantallas, queda en el que marques.
 - **Desinstalar:** desde **Agregar o quitar programas**, «GDI Connection». Borra las impresoras «Enviar a GDI». No toca otras impresoras.
 
 ---
