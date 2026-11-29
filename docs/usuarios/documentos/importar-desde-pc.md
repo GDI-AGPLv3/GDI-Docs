@@ -95,7 +95,7 @@ Pide permiso de administrador una sola vez por PC.
 
 1. Doble clic en `GDIConnection.msi`.
 2. Aceptá los términos y tocá **Siguiente**.
-3. Aparece **«¿A qué GDI se conecta esta impresora?»**. Viene marcado **ARG (Oficial)**, el GDI de todos los días. **ARIES (Pruebas)** es solo para probar.
+3. Aparece **«¿A qué GDI se conecta esta impresora?»**. Viene marcado **ARG (Oficial)**, el GDI de todos los días. La otra opción es solo para el ambiente de pruebas.
 4. Tocá **Instalar**.
 
 Listo. Cada usuario que entre a Windows en esa PC tiene su impresora «Enviar a GDI». Si alguien ya tenía la sesión abierta, la impresora le aparece sola; el programa le arranca la próxima vez que entre.
@@ -108,7 +108,7 @@ Se reparte con la herramienta de siempre (directivas de grupo, Intune, PDQ o par
 msiexec /i GDIConnection.msi /qn AMBIENTE=ARG
 ```
 
-- `AMBIENTE=ARG` es el GDI de todos los días. `AMBIENTE=ARIES`, el de pruebas.
+- `AMBIENTE=ARG` es el GDI de todos los días. Para el ambiente de pruebas, el valor te lo pasa GDI Latam.
 - Sin `AMBIENTE`, la primera instalación queda en ARG. Una actualización deja el que la PC ya tenía.
 
 ### Bueno saber
