@@ -25,6 +25,16 @@ La impresora funciona con un programa para Windows 10 y 11: **GDI Connection**. 
 
 ---
 
+## Qué hace falta en tu usuario
+
+Además del programa en la PC, tu usuario tiene que tener prendida la casilla **Importar desde PC directo**. La prende el administrador del municipio, en el BackOffice, usuario por usuario. Arranca apagada para todos.
+
+Si no la tenés, al imprimir en la impresora de GDI la pantalla te dice *«Tu usuario no tiene habilitada la Impresora GDI. Pedíselo al administrador del municipio.»*. No se sube nada y no se crea ningún documento.
+
+Cómo la prende el administrador: [Impresora GDI y MCP](../../administradores/usuarios.md#impresora-gdi-y-mcp).
+
+---
+
 ## Imprimir en GDI
 
 1. En tu programa, elegí **Imprimir**.
@@ -75,6 +85,7 @@ Al tocar **Firmar y vincular**, GDI hace todo solo: crea el documento, sube el P
 
 | Aviso | Qué hacer |
 |-------|-----------|
+| **Tu usuario no tiene habilitada la Impresora GDI. Pedíselo al administrador del municipio.** | Pedile al administrador del municipio que te prenda la casilla **Importar desde PC directo**. Mientras tanto, podés [crear el documento importado a mano](documento-importado.md) |
 | **Esta impresión ya se usó o venció** | Cada impresión se abre una sola vez y dura 10 minutos. Volvé a imprimir |
 | **El programa GDI Connection no responde** | Cerrá la sesión de Windows y volvé a entrar: el programa arranca solo. Después volvé a imprimir. Si se repite, avisale a Sistemas |
 | **El navegador no deja leer la impresión** | El sitio tiene bloqueado el acceso a la red local. Entrá a la configuración del sitio (el ícono a la izquierda de la dirección), poné **Acceso a la red local** en **Permitir** y tocá **Reintentar** |
@@ -127,6 +138,9 @@ msiexec /i GDIConnection.msi /qn AMBIENTE=ARG
 
 ??? question "No veo la impresora «Enviar a GDI»."
     Cerrá la sesión de Windows y volvé a entrar. Si sigue sin aparecer, avisale a Sistemas: puede que GDI Connection no esté instalado en esa PC.
+
+??? question "Sin la Impresora, ¿puedo importar un PDF?"
+    Sí. Importar un PDF a mano sigue abierto para todos: guardás el PDF y [creás el documento importado](documento-importado.md). La casilla del administrador cierra solo la Impresora.
 
 ??? question "No me aparece el tipo de documento que quiero."
     Solo aparecen los tipos de documento importado que podés numerar. Si te falta uno, pedíselo al administrador de tu municipio.

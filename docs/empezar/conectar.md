@@ -13,7 +13,7 @@ GDI se conecta con los demás sistemas del municipio y con asistentes de IA. ¿Q
 
 -   :material-robot-outline:{ .gdi-forma-icono } **Una IA (Claude, ChatGPT)**
 
-    La IA lee expedientes y documentos, y hasta prepara borradores, con los mismos permisos que la persona que la usa.
+    La IA lee expedientes y documentos, y hasta prepara borradores, con los mismos permisos que la persona que la usa. Antes, el administrador del municipio te tiene que prender la casilla **MCP, Conexión Agente Personal**.
 
     [Conectar una IA (MCP)](../desarrollo/gateway/mcp-server.md)
 

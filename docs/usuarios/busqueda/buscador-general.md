@@ -42,6 +42,43 @@ Por ejemplo, en la **Municipalidad del Futuro** escribís `EE-2026-000414-MUNDEV
 
 ---
 
+## Qué podés escribir
+
+### Un número de expediente a medias
+
+No hace falta el número completo. Estas formas traen el mismo expediente, primero en la lista:
+
+| Escribís | Encuentra |
+|----------|-----------|
+| `EE-2026-000038-MUNDEV-HABI` | El número completo |
+| `EE-2026-000038` | Sin el final del municipio y la repartición |
+| `EE-2026-38` | Sin los ceros |
+| `2026-000038` | Sin la sigla del principio |
+| `38/2026` | Número y año, como se dice en la oficina |
+
+Si buscás un número de expediente, la lista trae ese expediente, no documentos sueltos que lo nombran.
+
+### Un legajo, por número o por nombre
+
+Escribís el número del legajo (por ejemplo `RLM-2026-35`) o su nombre (por ejemplo *«Panadería La Espiga»*) y el legajo aparece primero.
+
+Ves los legajos **en cualquier estado** (Activo, Suspendido, Archivado o los que defina su familia), siempre que tengas permiso para ver esa familia. Ver [Permisos de los legajos](../legajos/index.md#permisos).
+
+### Con errores de tipeo
+
+El Asistente corrige errores de tipeo y busca también palabras parecidas. Por ejemplo:
+
+- escribís *«pananeria»* y te trae lo de **panadería**;
+- escribís *«panaderías»* y te trae los documentos que dicen **panadería**;
+- escribís *«habilitación del local»* y encuentra *«habilitación local»*: las palabras cortas como «del», «de» o «la» no son obligatorias.
+
+!!! info "Con «Sin IA» no corrige"
+    La corrección de errores de tipeo usa la IA. Si prendés **Sin IA**, busca exactamente lo que escribiste. Si la IA no está disponible, también busca lo que escribiste y te avisa.
+
+Dentro de cada grupo de resultados, lo más parecido a lo que escribiste va primero. Si dos se parecen igual, va primero el más nuevo.
+
+---
+
 ## Filtros
 
 Arriba de la lista hay **una sola fila** de filtros:

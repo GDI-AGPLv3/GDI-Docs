@@ -4,6 +4,13 @@ Server MCP (Model Context Protocol) con **42 tools** (lectura y escritura) para 
 
 **Endpoint:** `POST /mcp` (Streamable HTTP / JSON-RPC)
 
+!!! warning "Antes de conectar: el administrador te tiene que habilitar"
+    Para usar GDI desde Claude, ChatGPT u otro asistente de IA, tu usuario tiene que tener prendida la casilla **MCP, Conexión Agente Personal**. La prende el administrador del municipio, en el BackOffice, usuario por usuario. Arranca apagada para todos.
+
+    Sin la casilla, tu asistente de IA recibe *«Tu usuario no tiene habilitado el MCP. Pedíselo al administrador del municipio.»* y no lee ni cambia nada. Ver [Impresora GDI y MCP](../../administradores/usuarios.md#impresora-gdi-y-mcp).
+
+    Si trabajás en 2 municipios y te habilitaron en uno solo, entrás directo a ese. `list_my_tenants` muestra solo los municipios donde estás habilitado.
+
 ---
 
 ## Configuración por Cliente
@@ -351,7 +358,7 @@ Búsqueda semántica vectorial sobre documentos del tenant.
 
 #### 19. `list_my_tenants`
 
-Lista las municipalidades a las que tiene acceso el usuario autenticado. Usar cuando se recibe error `multi_tenant_selection_required`.
+Lista las municipalidades a las que tiene acceso el usuario autenticado y donde tiene prendida la casilla **MCP, Conexión Agente Personal**. Usar cuando se recibe error `multi_tenant_selection_required`.
 
 | Parámetro | Tipo | Default | Descripción |
 |-----------|------|---------|-------------|
