@@ -98,9 +98,16 @@ Si la impresora no anda, siempre podés seguir por el camino de siempre: guardar
 
 ## Para Sistemas del municipio: instalar GDI Connection
 
-El instalador es un solo archivo: **`GDIConnection.msi`**. Se lo pedís a GDI Latam. Es el mismo archivo para el GDI de todos los días y para el de pruebas.
+El instalador es un solo archivo: **`GDIConnection.msi`**. Es el mismo archivo para el GDI de todos los días y para el de pruebas. Sirve para Windows 10 y 11 de 64 bits.
+
+[:material-download: Bajar el instalador (GDIConnection.msi)](https://github.com/GDI-AGPLv3/GDI-Docs/releases/download/impresora-gdi/GDIConnection.msi){ .md-button .md-button--primary }
 
 Pide permiso de administrador una sola vez por PC.
+
+!!! warning "Si Windows dice «Windows protegió su PC»"
+    Es el aviso de Windows para los programas bajados de internet que todavía no tienen firma digital. Tocá **Más información** y después **Ejecutar de todas formas**.
+
+    Si tu municipio bloquea los programas sin firma, pedile a GDI Latam el instalador para cargarlo en la lista de programas permitidos.
 
 ### En pocas PC: doble clic
 
