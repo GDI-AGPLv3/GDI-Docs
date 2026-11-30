@@ -57,6 +57,8 @@ Al presionar **Nuevo usuario** se abre un **modal** con el formulario de creaci�
 
 El modal es ancho. **Repartición · Sector principal** ocupa una fila entera, así se lee completo. El **DNI** va al lado del **Sello de firma**.
 
+El formulario también trae las casillas **Importar desde PC directo** y **MCP, Conexión Agente Personal**. Arrancan apagadas. Qué hace cada una: [Impresora GDI y MCP](#impresora-gdi-y-mcp).
+
 ### Método de acceso
 
 Al crear un usuario se elige cómo va a iniciar sesión:
@@ -200,6 +202,34 @@ Sin el permiso **Archivo**, nadie ve un expediente cerrado: ni el sector que lo 
 
 !!! warning "Reservados cerrados"
     Un expediente [reservado](reservados.md) cerrado lo ve solo quien tiene el permiso **Archivo** y además es **titular de la repartición que lo cerró**. Un titular sin este permiso no encuentra los reservados que cerró su repartición. Y alguien con el permiso que no es el titular, tampoco.
+
+### Impresora GDI y MCP
+
+Debajo de los permisos para ver hay 2 casillas más. Las ves en la ficha del usuario y en **Crear Nuevo Usuario**.
+
+| Casilla | Ayuda en pantalla | Qué permite |
+|---------|-------------------|-------------|
+| **Importar desde PC directo** | *«Puede mandar PDF a GDI desde cualquier programa con la impresora "GDI". Hay que instalarla en su PC»* | Usar la [Impresora GDI](../usuarios/documentos/importar-desde-pc.md): imprimir desde cualquier programa y que se abra GDI con el PDF |
+| **MCP, Conexión Agente Personal** | *«Puede usar GDI desde Claude, ChatGPT u otro asistente de IA»* | Conectar su asistente de IA a GDI. La IA trabaja con los mismos permisos que la persona. Ver [Conectar una IA (MCP)](../desarrollo/gateway/mcp-server.md) |
+
+**Las 2 arrancan apagadas para todos los usuarios.** Las prendés vos, usuario por usuario. Una no depende de la otra: podés prender solo una.
+
+!!! example "Ejemplo"
+    En la **Municipalidad del Futuro**, Ana López, de Contaduría, imprime órdenes de pago desde el sistema contable. Le prendés **Importar desde PC directo**. Juan Pérez no la tiene: si imprime en la impresora de GDI, la pantalla le dice *«Tu usuario no tiene habilitada la Impresora GDI. Pedíselo al administrador del municipio.»* y no se sube nada.
+
+Qué ve la persona sin la casilla:
+
+| Sin la casilla | Qué pasa |
+|----------------|----------|
+| **Importar desde PC directo** | La pantalla de la Impresora dice *«Tu usuario no tiene habilitada la Impresora GDI. Pedíselo al administrador del municipio.»* |
+| **MCP, Conexión Agente Personal** | Su asistente de IA recibe *«Tu usuario no tiene habilitado el MCP. Pedíselo al administrador del municipio.»* |
+
+Si le prendés o le apagás una casilla, el cambio vale desde su próximo pedido. No hace falta que cierre la sesión.
+
+!!! info "Importar un PDF a mano sigue abierto para todos"
+    La casilla **Importar desde PC directo** cierra solo la Impresora. Cualquier usuario puede seguir guardando el PDF y [crear el documento importado a mano](../usuarios/documentos/documento-importado.md).
+
+Los usuarios que cargás con la [Creación masiva](#creacion-masiva-csv) también quedan con las 2 casillas apagadas.
 
 ### Roles
 
