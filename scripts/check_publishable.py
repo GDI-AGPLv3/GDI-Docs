@@ -30,6 +30,7 @@ ALLOW = [
     "firmadorgdi.gdilatam.com",     # descarga publica del firmador
     "soporte@gdilatam.com",         # contacto publico
     "info@gdilatam.com",            # contacto publico
+    "f072f0e165684d6aa8d53b280472b7be",  # codigo publico del contador de visitas (no es secreto; Santiago, 30/11/2026)
     "tu-municipio-gateway",         # placeholder didactico del manual
     "your-domain.com",              # placeholders de la doc
     "your-fly-org",
@@ -221,6 +222,9 @@ PROVEEDOR_EXCEPCIONES = {
     # Manual de instalacion OnPremise: el tecnico del municipio crea las cuentas
     # clic por clic en cada proveedor (Santiago, 12/11/2026).
     "docs/administradores/onpremise/manual.md",
+    # Contador de visitas del sitio: es configuracion del sitio, no texto que
+    # lee la gente; la direccion del contador no se puede cambiar (Santiago, 30/11/2026).
+    "docs/javascripts/cf-analytics.js",
 }
 
 
