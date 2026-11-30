@@ -157,7 +157,7 @@ msiexec /i GDIConnection.msi /qn AMBIENTE=ARG
 - **PC que sale a internet por un proxy:** no se actualiza sola, porque el programa no ve el proxy. Instalale cada versión nueva a mano.
 - **Si repartís las versiones con tu herramienta** (directivas de grupo, Intune, PDQ), apagá la actualización automática agregando `ACTUALIZAR=0` al comando. La PC se acuerda en las versiones siguientes.
 - **Instalar una versión nueva a mano:** se instala arriba de la anterior. No hace falta desinstalar. No cierra los programas de nadie; si un archivo está en uso, se reemplaza al reiniciar la PC.
-- **«Enviar a › GDI»:** el programa crea el acceso **GDI** en el menú «Enviar a» de cada usuario. Al desinstalar, ese acceso queda; si alguien lo usa, Windows avisa que falta el programa y se puede borrar.
+- **«Enviar a › GDI»:** el programa crea el acceso **GDI** en el menú «Enviar a» de cada usuario, cada vez que arranca. Si alguien lo borra, vuelve a aparecer al entrar a Windows. Si ya había otro acceso llamado «GDI» en ese menú, se reemplaza. Al desinstalar, el acceso queda; si alguien lo usa, Windows avisa que falta el programa y se puede borrar.
 - **PC con la versión anterior** (la impresora «GDI - <usuario>»): el instalador nuevo la reemplaza por «Enviar a GDI». Sin pantallas, la PC sigue en el GDI que tenía; con pantallas, queda en el que marques.
 - **Desinstalar:** desde **Agregar o quitar programas**, «GDI Connection». Borra las impresoras «Enviar a GDI». No toca otras impresoras.
 
