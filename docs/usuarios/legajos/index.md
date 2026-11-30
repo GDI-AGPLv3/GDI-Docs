@@ -10,6 +10,15 @@ Un legajo es una ficha digital que agrupa campos de datos verificables sobre un 
 
 El listado muestra cada legajo como una **card** con la siguiente información en una sola fila: código de familia, nombre del legajo, estado, número oficial (con botón para copiar), próxima fecha de vencimiento (en amarillo si vence en 30 días o menos) y fecha de última actualización. Si el legajo tiene un resumen generado por IA, aparece en itálica debajo del nombre.
 
+### Filtro «Estado»
+
+El filtro **Estado** del listado muestra los estados de la familia que elegiste. Cada familia tiene los suyos (ver [Estados de un legajo](#estados-de-un-legajo)). Si no elegiste ninguna familia, muestra los estados de todas las familias que podés ver, juntos.
+
+!!! example "Ejemplo"
+    En la **Municipalidad del Futuro**, la familia *Habilitaciones comerciales* tiene los estados *Ingresado*, *En revisión*, *Aprobado* y *Vencido*. Elegís esa familia y el filtro **Estado** te ofrece esos 4.
+
+En el celular funciona igual.
+
 ---
 
 ## Para qué sirve
@@ -90,6 +99,9 @@ El acceso a los legajos se gestiona con permisos granulares por familia de regis
 | **Crear** (`can_create`) | Crear legajos nuevos dentro de la familia |
 | **Editar** (`can_edit`) | Modificar campos y cargar datos en los legajos |
 | **Verificar** (`can_verify`) | Confirmar datos cargados con documento oficial de respaldo |
+
+!!! info "Ver vale para cualquier estado"
+    Si podés ver una familia, ves sus legajos en cualquier estado, no solo los *Activo*: también los suspendidos, archivados o en el estado que defina la familia. Los encontrás en el listado y en el [Asistente de Búsqueda](../busqueda/buscador-general.md#un-legajo-por-numero-o-por-nombre), y abrís sus documentos y adjuntos.
 
 !!! warning "Editar no es verificar"
     Un usuario que puede editar no necesariamente puede verificar. La verificación es un paso separado que requiere su propio permiso. Ver [Verificación](verificacion.md) para más detalle.
