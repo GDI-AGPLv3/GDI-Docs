@@ -3,7 +3,7 @@
 // El token no es secreto: Cloudflare lo publica en la página por diseño.
 // Los números se ven en el panel de Cloudflare › Analytics & Logs › Web Analytics.
 (function () {
-  var TOKEN = "__CF_BEACON_TOKEN__";
+  var TOKEN = "f072f0e165684d6aa8d53b280472b7be";
   if (window.location.hostname !== "docs.gdilatam.com") return; // no medir pruebas locales
   var s = document.createElement("script");
   s.defer = true;
