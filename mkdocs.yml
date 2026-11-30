@@ -112,6 +112,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/external-links.js
+  - javascripts/cf-analytics.js
 
 nav:
   - Inicio: index.md
