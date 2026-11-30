@@ -46,6 +46,25 @@ Si no tenías la sesión abierta, primero entrás con tu usuario de siempre. Des
 
 ---
 
+## Mandar un PDF guardado: «Enviar a › GDI»
+
+Si el PDF ya está guardado en la PC, no hace falta imprimirlo.
+
+1. En la carpeta, hacé clic derecho sobre el PDF.
+2. Elegí **Enviar a** y después **GDI**.
+3. Se abre el navegador en la pantalla **Importando desde PC**, igual que al imprimir.
+
+El PDF original queda donde estaba: a GDI va una copia.
+
+**Varios PDF a la vez:** marcalos juntos (con la tecla Ctrl apretada) y mandalos con **Enviar a › GDI**. Se abren **de a uno**: el siguiente aparece cuando terminás de cargar el anterior. Hasta 10 por vez.
+
+!!! example "Ejemplo"
+    En la **Municipalidad del Futuro**, Ana López tiene guardadas 3 notas: `nota-1.pdf`, `nota-2.pdf` y `nota-3.pdf`. Las marca, hace clic derecho y elige **Enviar a › GDI**. Se abre la pantalla con `nota-1.pdf`. La firma y la vincula. Enseguida se abre `nota-2.pdf`, y después `nota-3.pdf`.
+
+Solo se mandan **PDF de hasta 10 MB**. Si elegís otro tipo de archivo, Windows muestra un cartel con los archivos que no se mandaron.
+
+---
+
 ## Pantalla «Importando desde PC»
 
 A la izquierda está el PDF. A la derecha, 3 datos. Los 3 son obligatorios.
@@ -91,6 +110,7 @@ Al tocar **Firmar y vincular**, GDI hace todo solo: crea el documento, sube el P
 | **El navegador no deja leer la impresión** | El sitio tiene bloqueado el acceso a la red local. Entrá a la configuración del sitio (el ícono a la izquierda de la dirección), poné **Acceso a la red local** en **Permitir** y tocá **Reintentar** |
 | **No hay ninguna impresión para cargar** | La pantalla se abre sola cuando imprimís en «Enviar a GDI». Volvé a imprimir desde tu programa |
 | **Lo que llegó no es un PDF** | Volvé a imprimir. Si se repite, avisale a Sistemas |
+| Cartel de Windows **«GDI recibe solo PDF de hasta 10 MB, hasta 10 por vez»** (con «Enviar a › GDI») | Los archivos de la lista no se mandaron. Mandá solo PDF de hasta 10 MB, de a 10 como máximo |
 
 Si la impresora no anda, siempre podés seguir por el camino de siempre: guardar el PDF y [crear el documento importado a mano](documento-importado.md).
 
@@ -132,7 +152,12 @@ msiexec /i GDIConnection.msi /qn AMBIENTE=ARG
 ### Bueno saber
 
 - **El GDI elegido es uno para toda la PC.** Vale para todos sus usuarios. Solo un administrador lo cambia, instalando de nuevo.
-- **Instalar una versión nueva:** se instala arriba de la anterior. No hace falta desinstalar. No cierra los programas de nadie; si un archivo está en uso, se reemplaza al reiniciar la PC.
+- **Se actualiza solo** (desde la versión 2.1.0). Unos minutos después de prender la PC, y después cada 48 horas, busca una versión nueva. Si la hay, la baja, comprueba que sea de GDI Latam (lleva una firma propia) y la instala sin pantallas. El GDI elegido no cambia. No cierra los programas de nadie: la versión nueva queda andando del todo cuando se **reinicia** la PC (con «Apagar», Windows a veces no la termina de cambiar).
+- **PC con la versión 2.0.0:** no se actualiza sola. Hay que instalarle una vez, a mano, el instalador de esta página. Desde ahí se actualiza sola.
+- **PC que sale a internet por un proxy:** no se actualiza sola, porque el programa no ve el proxy. Instalale cada versión nueva a mano.
+- **Si repartís las versiones con tu herramienta** (directivas de grupo, Intune, PDQ), apagá la actualización automática agregando `ACTUALIZAR=0` al comando. La PC se acuerda en las versiones siguientes.
+- **Instalar una versión nueva a mano:** se instala arriba de la anterior. No hace falta desinstalar. No cierra los programas de nadie; si un archivo está en uso, se reemplaza al reiniciar la PC.
+- **«Enviar a › GDI»:** el programa crea el acceso **GDI** en el menú «Enviar a» de cada usuario. Al desinstalar, ese acceso queda; si alguien lo usa, Windows avisa que falta el programa y se puede borrar.
 - **PC con la versión anterior** (la impresora «GDI - <usuario>»): el instalador nuevo la reemplaza por «Enviar a GDI». Sin pantallas, la PC sigue en el GDI que tenía; con pantallas, queda en el que marques.
 - **Desinstalar:** desde **Agregar o quitar programas**, «GDI Connection». Borra las impresoras «Enviar a GDI». No toca otras impresoras.
 
