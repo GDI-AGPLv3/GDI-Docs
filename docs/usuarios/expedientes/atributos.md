@@ -93,7 +93,7 @@ Por ejemplo, Tomás, de Bromatología, hizo la inspección de la panadería. Con
 
 La tarjeta **Datos del trámite** guarda datos de gestión del expediente: los que se van conociendo y corrigiendo mientras se trabaja. Por ejemplo, la superficie del local o la fecha de la inspección.
 
-Los campos los define el administrador del municipio para cada **tipo** de expediente, en el BackOffice (ver [Tipos de Expedientes](../../administradores/tipos-de-expedientes.md#campos-del-formulario)). Si el tipo no tiene campos, la tarjeta no aparece.
+Los campos los define el administrador del municipio para cada **tipo** de expediente, en el BackOffice (ver [Tipos de Expedientes](../../administradores/tipos-de-expedientes.md#campos-del-formulario)). Si el tipo no tiene campos, la tarjeta aparece cerrada y dice «Sin formulario».
 
 Por ejemplo, en la **Municipalidad del Futuro**, el tipo *Habilitación Comercial* tiene 3 campos:
 
