@@ -23,7 +23,7 @@ Busca documentos con filtros opcionales. Soporta paginación.
 | `page` | int | `1` | Número de página |
 | `page_size` | int | `20` | Resultados por página (max `100`) |
 | `search` | string | - | Busca por `document_number`. `%` y `_` cuentan como letras, no como comodines |
-| `status` | string | - | Filtrar por estado visual: `"En edición"`, `"Firmar ahora"`, `"En proceso de firma"`, `"Firmado"` |
+| `status` | string | - | Filtrar por estado visual: `"En edición"`, `"En proceso de firma"`, `"Firmar ahora"`, `"A mi firma"`, `"Firmado"`. Cualquier otro valor (por ejemplo `signed`) responde `400` con la lista de valores válidos. Antes se ignoraba y venían los documentos de todos los estados |
 | `document_type` | string | - | Filtrar por acrónimo del tipo: `INF`, `DICT`, etc. |
 | `case_id` | string | - | Filtrar por expediente |
 | `date_filter` | string | - | Filtrar por fecha: `hoy`, `ayer`, `ultimos_7_dias`, `ultimos_30_dias` |
@@ -33,7 +33,7 @@ Busca documentos con filtros opcionales. Soporta paginación.
 **Ejemplo:**
 
 ```bash
-curl -X GET "https://gateway.your-domain.com/api/v1/documents/search?status=signed&document_type=INF&page=1&page_size=10" \
+curl -X GET "https://gateway.your-domain.com/api/v1/documents/search?status=Firmado&document_type=INF&page=1&page_size=10" \
   -H "X-API-Key: tu-api-key" \
   -H "X-User-ID: 550e8400-e29b-41d4-a716-446655440000"
 ```
@@ -57,6 +57,9 @@ curl -X GET "https://gateway.your-domain.com/api/v1/documents/search?status=sign
   "page_size": 10
 }
 ```
+
+!!! warning "La búsqueda no trae el texto del documento"
+    Cada documento de la lista viene sin `content_html`. Para leer el texto, pedilo documento por documento con [Contenido del documento](#contenido-del-documento), que controla el permiso sobre ese documento.
 
 ---
 
@@ -393,6 +396,9 @@ curl -X GET "https://gateway.your-domain.com/api/v1/documents/search-official/IF
 | Código | Descripción |
 |--------|-------------|
 | `404` | No existe **o** el usuario no tiene permiso para verlo (misma respuesta a propósito: no revela si existe) |
+
+!!! info "Documentos que no se buscan por número"
+    Las carátulas (`CAEX`), los pases (`PV`), las constancias de cierre (`CIEX`) y los documentos de prueba (`TST`) responden `404` siempre, aunque el usuario los vea. Vale para REST y para la tool MCP `search_document_by_number`. Esos documentos se leen desde su expediente.
 
 !!! warning "Alcanzar un documento de otro sector depende de un permiso del usuario"
     Igual que con los expedientes, un usuario solo ve los documentos de sus

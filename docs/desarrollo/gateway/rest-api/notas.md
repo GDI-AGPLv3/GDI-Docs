@@ -259,7 +259,7 @@ Archiva o desarchiva una nota. Las notas archivadas dejan de aparecer en la band
 | Campo | Tipo | Requerido | Descripción |
 |-------|------|-----------|-------------|
 | `archived` | bool | Sí | `true` para archivar, `false` para desarchivar |
-| `sector_id` | UUID | Sí | ID del sector desde el que se realiza la acción |
+| `sector_id` | UUID | Sí | ID del sector desde el que se realiza la acción. El usuario del `X-User-ID` tiene que tener permiso de **edición** en ese sector; si no, responde `403` |
 
 **Ejemplo (archivar):**
 
@@ -312,5 +312,5 @@ curl -X PATCH "https://gateway.your-domain.com/api/v1/notes/a1b2c3d4-0000-1111-2
 | Código | Descripción |
 |--------|-------------|
 | `400` | Campos requeridos faltantes o inválidos |
-| `403` | El usuario no tiene permisos sobre esta nota desde el sector indicado |
+| `403` | El usuario no tiene permiso de edición en el sector indicado (`No tenés permiso de edición en el sector indicado`). Antes el Gateway no lo controlaba |
 | `404` | Nota no encontrada |

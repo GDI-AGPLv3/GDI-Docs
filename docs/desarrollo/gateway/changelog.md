@@ -10,6 +10,28 @@ funciona. Lo más nuevo arriba. La fecha es el día en que el cambio llegó a pr
 
 ---
 
+## Próxima versión (Backend/Gateway 5.17.0) — Búsqueda sin el texto del documento, `status` estricto y 403 al archivar notas
+
+**Afecta a:** `GET /api/v1/documents/search`, `GET /api/v1/documents/search-official/{doc_number}`, `PATCH /api/v1/notes/{note_id}/archive`, los avisos (webhook) de Trámites a Distancia y las tools MCP `search_documents` y `search_document_by_number`.
+**Versión del Backend/Gateway:** 5.17.0. Ya está en homologación. La fecha se completa el día que llega a producción.
+
+| Situación | Antes | Ahora |
+|---|---|---|
+| Búsqueda de documentos (REST y MCP) | Cada documento traía `content_html` con el texto completo | No lo trae. El texto se pide por documento con [`/content`](rest-api/documentos.md#contenido-del-documento) o `get_document_content` |
+| `status` desconocido en la búsqueda de documentos (por ejemplo `signed`) | Se ignoraba: venían los documentos de todos los estados | `400` con la lista de valores válidos |
+| Búsqueda por número exacto de un `CAEX`, `PV`, `CIEX` o `TST` | Lo devolvía si el usuario lo veía | `404` siempre |
+| Archivar o desarchivar una nota con un `sector_id` donde el usuario no edita | `200` | `403` |
+| Aviso de Trámites a Distancia a una dirección `http://` | Se enviaba | No se envía: solo `https://`. Ver [Webhook](rest-api/tad/webhook.md#la-url-de-callback-solo-https-y-publica) |
+| Un formulario (FFCC) que cita un documento reservado | Se guardaba y se firmaba | `422`: `Un formulario no puede citar documentos reservados` |
+
+### Qué tenés que revisar
+
+- Si tu integración lee `content_html` de la búsqueda, pasá a pedir el contenido de cada documento.
+- Si mandás `status` con un valor en inglés (`signed`, `pending`), cambialo por el estado visual: `Firmado`, `En edición`, `En proceso de firma`, `Firmar ahora` o `A mi firma`.
+- Si la dirección de tu webhook de Trámites a Distancia empieza con `http://`, pasala a `https://`.
+
+---
+
 ## 27/11/2026 — Usuarios por páginas, fechas en notas y memos, 403 y 404 en expedientes
 
 **Afecta a:** `GET /api/v1/system/users/list`, los listados de notas y memos, `GET /api/v1/cases/{case_id}/permissions`, `GET /api/v1/cases/{case_id}/movements` y `POST /api/v1/cases/{case_id}/documents/propose` (REST y MCP).

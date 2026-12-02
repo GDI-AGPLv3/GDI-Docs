@@ -56,6 +56,29 @@ En la parte superior del modal hay un campo de búsqueda con el texto guía: *"S
     - Si el texto ingresado tiene forma de **número oficial**, la búsqueda se hace en **todo el sistema** y el resultado se marca con una etiqueta **"Global"** u **"Oficial"**. Es la forma de vincular un documento de otro sector.
     - Si el expediente **no** es reservado, los documentos reservados quedan excluidos de la búsqueda.
 
+### Buscar por el número oficial exacto
+
+Si tenés el número oficial completo de un documento firmado, lo encontrás y lo podés vincular, aunque sea de otro sector y no lo veas en tus listas. No hace falta ningún permiso especial.
+
+Por ejemplo, en la Municipalidad del Futuro, Juan Sosa (Obras) tiene el número de una resolución de Hacienda: `RESOL-2026-00000045-MUNDEV-HAC`. Lo escribe en **Vincular › Documentos Existentes** y la resolución aparece. En el segundo paso ve el PDF y el resumen, y la vincula.
+
+Lo que **no** se encuentra por número:
+
+| Documento | Regla |
+|-----------|-------|
+| **Reservado** | No aparece. Única excepción, como siempre: vincular un reservado a un expediente reservado |
+| **MEMO** | Lo encuentran solo quien lo mandó y quienes lo recibieron |
+| **Carátula (`CAEX`), pase (`PV`), constancia de cierre (`CIEX`) y documento de prueba (`TST`)** | No se buscan por número en ningún lado. Ya son parte de su expediente |
+| **Borrador o documento en firma** | No aparece: todavía no tiene número oficial |
+
+Si el número no existe o el documento no se puede buscar, el buscador contesta lo mismo: no lo encuentra.
+
+!!! info "Vale igual en legajos y en formularios"
+    La misma regla vale al vincular un documento a un **legajo** y en el campo **Documento** de un [formulario controlado (FFCC)](../documentos/documento-ffcc.md#citar-un-documento-en-un-campo). En la pantalla **Documentos** no cambia nada: ahí seguís viendo solo lo tuyo y lo de tu sector.
+
+!!! note "Tope por minuto"
+    Podés buscar por número hasta 20 documentos por minuto de los que no ves. Los que ya ves no cuentan.
+
 ### Tabla de resultados
 
 Los documentos se muestran en una tabla paginada con las siguientes columnas:
@@ -114,6 +137,54 @@ Después de proponer aparece el aviso *"Documento propuesto. Lo va a ver el resp
 
 !!! info "Un documento que ya está vinculado"
     Si elegís **Vincular** con un documento que ya está vinculado a ese expediente, GDI no lo vincula de nuevo y avisa que ya está vinculado. El documento sigue una sola vez en **Docs Oficiales**.
+
+---
+
+## Vincular también los documentos que cita un formulario
+
+Un [formulario controlado (FFCC)](../documentos/documento-ffcc.md) puede citar otros documentos en sus campos. Cuando vinculás ese formulario a un expediente, podés vincular en el mismo paso los documentos que cita. Ya no hace falta buscarlos uno por uno.
+
+### Con un formulario ya firmado (Documentos Existentes)
+
+Si el documento que elegiste es un formulario que cita otros documentos, en el paso de confirmación aparece una casilla **marcada**:
+
+> ☑ **Vincular también los 3 documentos que cita este formulario**
+>
+> - `FACT-2026-00000045-MUNDEV` — Factura B 0001-00000321
+> - `IF-2026-00000123-MUNDEV-OBRAS` — Relevamiento de veredas
+> - `ACTA-2026-00000009-MUNDEV` — Recepción provisoria
+
+Al tocar **Vincular** entra primero el formulario y después los citados, en el orden de los campos del formulario. Cada uno recibe su número de orden. Al terminar, GDI avisa: *«Se vincularon el formulario y 3 documentos más»*.
+
+- Es una sola casilla para **todos** los citados. No se eligen de a uno.
+- Si la destildás, entra solo el formulario.
+- Entran los documentos que cita el formulario elegido. Los que citan esos documentos, no.
+- Vale solo para **expedientes**, no para legajos.
+
+Algunos citados no se vinculan. La lista y el aviso final dicen cuáles y por qué:
+
+| Lo que ves en la lista | Qué pasa |
+|------------------------|----------|
+| El número y *«No se vincula: ya estaba vinculado»* | El documento ya está en el expediente. No entra dos veces |
+| *«Documento reservado»* | Un reservado citado no entra nunca por esta vía. No se muestra su número |
+| *«Documento MEMO»* | Un MEMO citado tampoco entra. No se muestra su número |
+| *«Documento sin firmar»* | Todavía no está firmado |
+| *«Documento no encontrado»* | El documento citado ya no existe |
+
+Por ejemplo, si uno de los 3 ya estaba en el expediente, el aviso dice: *«Se vincularon el formulario y 2 documentos más. Ya estaba vinculado: IF-2026-00000123-MUNDEV-OBRAS»*.
+
+Si solo podés **proponer**, junto al botón aparece la casilla **«Si es un formulario, proponer también los documentos que cita»**. Los citados entran cuando el responsable acepta la propuesta. Ahí ve el aviso *«Se aceptó el documento y 3 documentos que cita»*.
+
+### Con un formulario nuevo (Nuevo Documento o Crear documento)
+
+En el editor del formulario, dentro de **Proponer vinculación**, debajo de «Vincular automáticamente cuando se firme», aparece la casilla **«Vincular también los N documentos que cita este formulario»**. Arranca marcada. Aparece si el formulario cita al menos un documento y hay un expediente elegido.
+
+| «Vincular automáticamente» | Cuándo entran los citados |
+|----------------------------|---------------------------|
+| **Tildado** | Cuando el formulario se firma y se vincula solo |
+| **Destildado** | Cuando el responsable acepta la propuesta |
+
+En el paso de firma, debajo de *"Al numerarse será vinculado a: …"*, se lee *«y los 3 documentos que cita»*.
 
 ---
 
@@ -258,9 +329,10 @@ El documento se elimina de la lista de propuestos. No se incorpora al expediente
     5. Rechazar una vinculación **no afecta** al documento original; solo lo quita de la lista de propuestos del expediente
     6. Un mismo documento puede ser propuesto para vinculación en **múltiples expedientes**
     7. Con la **vinculación automática** (checkbox tildado al crear el documento), al firmarse el documento se incorpora directo como oficial, sin pasar por "Vinculaciones Propuestas" ni requerir aceptación manual
-    8. Desde el modal solo se pueden vincular documentos **firmados**; para traer uno de otro sector hay que buscarlo por su **número oficial**
+    8. Desde el modal solo se pueden vincular documentos **firmados**; para traer uno de otro sector hay que buscarlo por su **número oficial** exacto. Por número no se encuentran los reservados, los MEMO ajenos ni los documentos `CAEX`, `PV`, `CIEX` y `TST`
     9. Un documento **ya vinculado** a un expediente no se vincula de nuevo: GDI avisa que ya está vinculado
     10. Solo se puede **proponer** un documento a un expediente que **ves**. Si no ves el expediente, GDI rechaza la propuesta, también cuando se hace por la API o por el asistente
+    11. Al vincular un **formulario (FFCC)** se pueden vincular también los documentos que cita. Los citados **reservados** y los **MEMO** no entran nunca por esa vía
 
 ---
 
@@ -279,4 +351,7 @@ El documento se elimina de la lista de propuestos. No se incorpora al expediente
     No. Con el checkbox tildado, al firmarse el documento queda directamente como documento oficial del expediente. Solo aparece en "Vinculaciones Propuestas" si se deja la vinculación como propuesta pendiente.
 
 ??? question "Por qué no encuentro en el buscador un documento que existe?"
-    Tres motivos posibles: todavía no está **firmado** (los borradores y los documentos en firma no se listan), es de **otro sector** (hay que buscarlo por su número oficial completo) o es un documento **reservado** y el expediente no lo es.
+    Cuatro motivos posibles: todavía no está **firmado** (los borradores y los documentos en firma no se listan), es de **otro sector** (hay que buscarlo por su número oficial completo), es un documento **reservado** y el expediente no lo es, o es una carátula, un pase o una constancia de cierre (`CAEX`, `PV`, `CIEX`), que no se buscan por número.
+
+??? question "Vinculé un formulario y no entraron todos los documentos que cita. ¿Por qué?"
+    Los citados reservados, los MEMO, los que no están firmados y los que ya estaban en el expediente no se vinculan. El aviso final dice cuántos quedaron afuera y por qué. Ver [Vincular también los documentos que cita un formulario](#vincular-tambien-los-documentos-que-cita-un-formulario).

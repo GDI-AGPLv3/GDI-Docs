@@ -74,7 +74,7 @@ Ejemplos de preguntas que se pueden hacer:
     Cuando un documento se acaba de crear, su contenido puede tardar un momento en quedar indexado para el asistente. En ese caso el asistente lo aclara. Si esperás unos instantes y volvés a preguntar, ya debería poder leerlo.
 
 ??? question "El asistente no puede leer un documento escaneado"
-    Para leer un documento, GDI primero lo pasa a texto (transcripción). Un escaneo muy pesado puede hacer fallar ese paso. GDI lo intenta hasta **3 veces**. Si falla las 3, el documento queda marcado como **"transcripción fallada"** y GDI no lo vuelve a intentar solo. El documento sigue firmado y válido en el expediente; lo que falta es su texto para el asistente y el resumen. Si necesitás que el asistente lo lea, avisá a soporte.
+    Para leer un documento, GDI primero lo pasa a texto (transcripción). Pasa a texto los PDF de hasta **25 MB** (antes el tope era 10 MB). Un PDF más pesado queda firmado y válido, pero sin texto para el asistente ni resumen. Un escaneo muy pesado puede hacer fallar ese paso. GDI lo intenta hasta **3 veces**. Si falla las 3, el documento queda marcado como **"transcripción fallada"** y GDI no lo vuelve a intentar solo. El documento sigue firmado y válido en el expediente; lo que falta es su texto para el asistente y el resumen. Si necesitás que el asistente lo lea, avisá a soporte.
 
 ??? question "Puedo usar el asistente del expediente sin conexión?"
     No. El asistente requiere conexión a internet para funcionar, ya que procesa las consultas en tiempo real.

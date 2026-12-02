@@ -79,6 +79,19 @@ Al cerrar, el sistema genera el documento **"Cierre de Expediente"** (sigla `CIE
 
 Siguiendo el ejemplo: sale el certificado de habilitación. Lucía cierra `EE-2026-000414-MUNDEV-HABI` como **Resuelto**, con el motivo *"Se emitió el certificado de habilitación"*. En el Historial queda *"Cerró el expediente (Resuelto)"* y se genera el `CIEX`.
 
+#### El cartel después de cerrar
+
+Apenas cerrás, aparece el cartel **"Tu expediente ha sido enviado al Archivo."** con el número del expediente y la **Constancia**, que es el `CIEX`:
+
+1. Mientras el `CIEX` se arma, el cartel dice *"Preparando la constancia…"*. Tarda unos segundos.
+2. Cuando está lista, ves su número y el botón **Descargar**, que baja el PDF.
+3. Con **Aceptar** vas a la lista de Expedientes. Si tenés el permiso **Archivo**, seguís en el expediente.
+
+Si a los 30 segundos la constancia no está lista, el cartel deja de esperar. Avisa *"La constancia va a quedar en el expediente; la podés pedir a quien tenga acceso al Archivo."* y podés seguir.
+
+!!! info "Podés cerrar aunque no veas el Archivo"
+    Para cerrar un expediente no hace falta el permiso **Archivo**. Sin ese permiso, después de cerrarlo ya no lo ves: por eso el cartel te deja descargar la constancia en ese momento.
+
 ### Qué pasa con un expediente cerrado
 
 - **No admite nada:** ni pases, ni asignaciones, ni tareas, ni comentarios, ni documentos nuevos. La única excepción es **vincular un legajo**.

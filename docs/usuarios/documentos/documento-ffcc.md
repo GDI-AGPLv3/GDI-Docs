@@ -33,9 +33,22 @@ En lugar del editor de texto, el panel central muestra los campos del tipo. Cada
 | **Fecha** | Selector de fecha (día / mes / año) |
 | **Selección (lista)** | Desplegable con opciones predefinidas |
 | **Sí / No** | Casilla de verificación |
-| **Documento adjunto** | Carga de un archivo |
+| **Documento adjunto** | Buscador para elegir un documento de GDI ya firmado. El formulario lo **cita** |
 
 Los campos marcados con asterisco (**\***) son **obligatorios**: hay que completarlos antes de poder firmar.
+
+### Citar un documento en un campo
+
+En un campo de tipo **Documento adjunto** se abre el buscador de documentos, el mismo de **Vincular** en un expediente. Elegís un documento firmado y el formulario lo cita.
+
+- Sin escribir nada, el buscador lista los documentos firmados de tu sector.
+- Con el **número oficial exacto** encontrás cualquier documento firmado, aunque sea de otro sector. Ver [Buscar por el número oficial exacto](../expedientes/vincular-documentos.md#buscar-por-el-numero-oficial-exacto).
+- **Un formulario no cita documentos reservados.** El buscador de este campo no los muestra, ni en la lista ni por número. Si igual llega uno (por ejemplo, por la API), GDI no guarda ni manda a firmar el formulario y avisa: *«Un formulario no puede citar documentos reservados»*.
+- Los MEMO de otras personas tampoco aparecen por número.
+
+Cuando el formulario se vincula a un expediente, podés vincular también los documentos que cita. Ver [Vincular también los documentos que cita un formulario](../expedientes/vincular-documentos.md#vincular-tambien-los-documentos-que-cita-un-formulario).
+
+Los formularios ya firmados no cambian.
 
 ### Grupos que se repiten
 
@@ -135,4 +148,4 @@ A partir de ahí, el documento sigue el flujo habitual: se firma, se numera y pu
     El administrador del organismo, desde el detalle del tipo de documento en el BackOffice. Ver [Tipos de Documentos - Formularios Controlados (FFCC)](../../administradores/tipos-de-documentos.md#formularios-controlados-ffcc).
 
 ??? question "Un FFCC se puede vincular a un expediente?"
-    Sí. Una vez firmado se comporta como cualquier documento: se puede proponer o vincular automáticamente a uno o varios expedientes.
+    Sí. Una vez firmado se comporta como cualquier documento: se puede proponer o vincular automáticamente a uno o varios expedientes. Si el formulario cita otros documentos, al vincularlo podés vincular también esos documentos.

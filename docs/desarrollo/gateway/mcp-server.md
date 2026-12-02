@@ -161,7 +161,7 @@ Busca en el contenido completo de documentos.
 | `search` | string | - | Texto de búsqueda |
 | `page` | int | 1 | Número de página |
 | `page_size` | int | 20 | Ítems por página |
-| `status` | string | null | `"En edición"`, `"Firmar ahora"`, `"En proceso de firma"`, `"Firmado"` |
+| `status` | string | null | `"En edición"`, `"En proceso de firma"`, `"Firmar ahora"`, `"A mi firma"`, `"Firmado"`. Cualquier otro valor (por ejemplo `signed`) devuelve error con la lista de valores válidos |
 | `document_type` | string | null | Acrónimo del tipo: `INF`, `DICT`, `RES`, etc. |
 | `case_id` | string | null | Filtrar por expediente específico |
 | `date_from` | string | null | Rango propio: fecha desde, incluida (`YYYY-MM-DD`) |
@@ -177,6 +177,8 @@ Busca en el contenido completo de documentos.
   "page_size": 20
 }
 ```
+
+Los documentos de la lista vienen **sin `content_html`**. Para leer el texto de uno, usá `get_document_content`, que controla el permiso sobre ese documento.
 
 #### 7. `get_document`
 
@@ -498,6 +500,8 @@ Busca un documento oficial por su número exacto (ej: `INF-2026-00001234-MUNI-LE
 | Parámetro | Tipo | Default | Descripción |
 |-----------|------|---------|-------------|
 | `doc_number` | string | *requerido* | Número oficial del documento |
+
+Las carátulas (`CAEX`), los pases (`PV`), las constancias de cierre (`CIEX`) y los documentos de prueba (`TST`) no se buscan por número: la tool contesta que no encontró el documento.
 
 #### 34. `get_signature_details`
 

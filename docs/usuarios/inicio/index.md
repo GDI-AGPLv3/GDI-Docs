@@ -120,6 +120,31 @@ Resumen de contexto del usuario: **organización** (municipio activo), **sello**
 !!! info "Cerrar sesión"
     Al tocar **Cerrar sesión**, GDI cierra tu sesión y te lleva a la página de inicio de GDI. No aparece ninguna pantalla de confirmación.
 
+### Cuánto dura la sesión
+
+La sesión se cierra sola en 2 casos:
+
+| Caso | Cuándo |
+|------|--------|
+| **Sin uso** | A las **48 horas** sin usar GDI. Una pestaña abierta que nadie toca no cuenta como uso |
+| **Tope** | A los **10 días** de haber entrado, aunque uses GDI todos los días |
+
+Cuando la sesión se cierra, GDI te lleva directo a la pantalla para entrar. No te deja mirando una pantalla vieja. Después de entrar volvés a la pantalla donde estabas.
+
+GDI trata de no cortarte en el medio del trabajo. Si a tu sesión le queda menos de un día y volvés después de un rato largo sin usarlo, te pide entrar en ese momento y arrancan 10 días nuevos.
+
+Por ejemplo, Laura Gómez, de la Municipalidad del Futuro, entró el lunes 1 a las 9:00. El miércoles 10 a las 8:30 abre GDI y le pide entrar. Así el corte del jueves 11 a las 9:00 no la agarra trabajando.
+
+Vale igual para el BackOffice.
+
+### Las listas recuerdan lo que filtraste
+
+Las listas de **Documentos**, **Expedientes**, **Legajos** y **CCOO** quedan como las dejaste cuando entrás a una ficha y volvés: la misma búsqueda, los mismos filtros, la misma solapa y la misma página. Da igual si volvés con la flecha del navegador, con el botón **Volver** o desde el menú.
+
+- Lo recordado es **de cada persona**. Si otra persona entra en la misma computadora, ve las listas sin filtros.
+- Vale para esa pestaña del navegador. Se borra al cerrar la sesión o cuando la sesión vence.
+- Cuando cambiás un filtro, la lista vuelve a la página 1.
+
 ---
 
 ## Cómo se comporta la pantalla

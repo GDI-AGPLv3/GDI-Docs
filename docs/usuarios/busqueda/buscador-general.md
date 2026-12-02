@@ -40,6 +40,9 @@ Por ejemplo, en la **Municipalidad del Futuro** escribís `EE-2026-000414-MUNDEV
 !!! tip "Si algo se encontró de dos formas, sale una sola vez"
     Cada resultado aparece en una sola fila. La tarjeta dice por qué apareció, por ejemplo *«por número»* o *«por referencia»*.
 
+!!! info "Si ves pocos documentos, la búsqueda por contenido busca entre los tuyos"
+    La búsqueda por contenido elige primero los documentos más parecidos de todo el municipio y después saca los que no podés ver. Si con eso te quedan menos resultados que los que entran en la página, GDI busca de nuevo, solo entre los documentos que ves. Antes hacía esa segunda búsqueda solo cuando no quedaba ninguno, y a quien ve pocos documentos le traía 1 o 2 aunque hubiera más.
+
 ---
 
 ## Qué podés escribir
@@ -57,6 +60,19 @@ No hace falta el número completo. Estas formas traen el mismo expediente, prime
 | `38/2026` | Número y año, como se dice en la oficina |
 
 Si buscás un número de expediente, la lista trae ese expediente, no documentos sueltos que lo nombran.
+
+### Solo un número
+
+Podés escribir el número y nada más, sin sigla, sin ceros y sin año. El Asistente trae primero el expediente y los documentos que tienen ese número, de cualquier año y de cualquier tipo. La tarjeta dice que apareció *«por número»*.
+
+Por ejemplo, en la **Municipalidad del Futuro** escribís `127` y aparecen primero el expediente `EE-2026-000127-MUNDEV-HABI` y el informe `IF-2026-00000127-MUNDEV-OBRAS`. Si hay varios, va primero el más nuevo.
+
+Reglas del número suelto:
+
+- **Sale solo lo que podés ver.** Un expediente o un documento con ese número que no es tuyo no aparece.
+- **Vale cuando escribís solo el número.** *«calle 127»* o *«decreto 127»* se buscan como texto, igual que antes.
+- **Un año suelto** (`2026`) no se busca como número.
+- **La ficha con candado** de un expediente que no podés abrir sigue pidiendo 4 cifras o más. Ver [Ficha: lo que no podés abrir](#ficha-lo-que-no-podes-abrir).
 
 ### Un legajo, por número o por nombre
 

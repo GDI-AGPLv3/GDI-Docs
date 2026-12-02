@@ -23,7 +23,7 @@ La tabla muestra todos los usuarios de la organización.
 | **Repartición / Sector** | Repartición y acrónimo del sector principal al que pertenece |
 | **Rol** | Rol principal asignado (ej: `Funcionario`, `Administrador`) |
 | **Estado** | `Activo`, `Pendiente` (cuenta creada pero no activada) o `Inactivo` |
-| **Último acceso** | Fecha del último login (*nunca* si no ha ingresado) |
+| **Último acceso** | Fecha y hora del último acceso, por ejemplo `01/12/2026 14:35` (*nunca* si no ha ingresado). La ficha del usuario muestra el mismo dato |
 
 ### Filtros y acciones del listado
 
@@ -34,6 +34,11 @@ La tabla muestra todos los usuarios de la organización.
 | **Filtro por estado** | Mostrar solo Activos, Inactivos o Pendientes |
 | **Creación masiva** | Crear múltiples usuarios a la vez (icono de lista) |
 | **Nuevo usuario** | Crear un usuario individual (botón primario) |
+
+!!! info "La lista recuerda lo que filtraste"
+    Si buscás, filtrás por repartición o por estado y pasás de página, la lista queda igual cuando volvés de la ficha de un usuario. Por ejemplo, en la Municipalidad del Futuro buscás «pérez», filtrás por **Activos** y vas a la página 3. Entrás a Juana Pérez y volvés: seguís en la página 3, con la misma búsqueda.
+
+    Las listas de **Tipos de documento**, **Tipos de expediente** y **Familias de legajo** recuerdan la búsqueda. Lo recordado es de cada persona, vale para esa pestaña del navegador y se borra al cerrar la sesión.
 
 ### Detalle del usuario (drawer)
 
