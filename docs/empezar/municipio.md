@@ -44,6 +44,8 @@ Firmás documentos, armás expedientes o mandás notas y memos. Elegí cómo que
 
 ## Videos { #videos }
 
+Si preferís una clase entera, de una hora, andá a [Capacitación completa](#capacitacion-completa).
+
 ### Tu primer día
 
 <div class="gdi-videos">
@@ -91,3 +93,16 @@ Firmás documentos, armás expedientes o mandás notas y memos. Elegí cómo que
 </div>
 
 Están todos juntos en la [lista de tutoriales de YouTube](https://www.youtube.com/playlist?list=PLRIZqApsdJ12JCSzhUxaZ73AheVHUEpDq){ target="_blank" rel="noopener" }.
+
+## Capacitación completa { #capacitacion-completa }
+
+Son las capacitaciones abiertas que damos en vivo, grabadas. Cada una dura cerca de una hora y recorre el sistema de punta a punta. En YouTube, la descripción de cada video tiene los capítulos para saltar al tema que buscás.
+
+<div class="gdi-videos">
+<figure><div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/eOXnspy6tkk" title="Gestión documental desde cero: documentos, expedientes y legajos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption>Gestión documental desde cero: documentos, expedientes y legajos</figcaption></figure>
+<figure><div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/W9uaPoAnm-I" title="Firma conjunta, legajos y expedientes reservados" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption>Firma conjunta, legajos y expedientes reservados</figcaption></figure>
+<figure><div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/KD7o9GAAVAA" title="Trabajar un expediente: vincular documentos, firmar y enviar notas" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption>Trabajar un expediente: vincular documentos, firmar y enviar notas</figcaption></figure>
+<figure><div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/tmpfQDSHVWA" title="Expediente paso a paso: crear, asignar y transferir" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption>Expediente paso a paso: crear, asignar y transferir</figcaption></figure>
+</div>
+
+Las próximas fechas en vivo están en [gdilatam.com/capacitaciones](https://gdilatam.com/capacitaciones){ target="_blank" rel="noopener" }.
