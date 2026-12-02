@@ -354,6 +354,13 @@ chmod 600 .env
 sudo ./scripts/generar-claves.sh
 ```
 
+> **Cookie de sesión por front (opcional).** Los 3 fronts (GDI, BackOffice y Panel) usan
+> `AUTH0_SECRET` para cifrar la sesión. Si querés una clave propia para cada uno (así, si se filtra la
+> de uno, no sirve en los otros), completá `FRONTEND_AUTH0_SECRET`, `BACKOFFICE_AUTH0_SECRET` y
+> `PANEL_LOCAL_AUTH0_SECRET` (la del Panel de este servidor) con `openssl rand -hex 32`. Vacías, usan
+> `AUTH0_SECRET`. En una instalación nueva las crea `generar-claves.sh`. ⚠️ Al cargarla en una
+> instalación andando, las sesiones abiertas de ese front se cierran una vez: hacelo fuera de horario.
+
 `generar-claves.sh` genera las claves internas, la contraseña de la base y las **dos cuentas del
 almacenamiento** (la administradora, que solo se usa al arrancar, y la de la aplicación, que solo
 ve sus propios buckets), y deja la carpeta `license/` con el dueño correcto (uid 999). Se puede
@@ -542,22 +549,33 @@ Con la base arriba y el servicio trabado, sí se reinicia.
 **Cómo ver qué reinició.**
 
 ```bash
-gdi logs --since 24h autoheal                          # una línea por reinicio (y por aviso enviado)
+gdi logs --since 24h autoheal                          # una línea por intento: «reiniciado» o «INTENTO FALLIDO»
 docker events --since 24h --filter event=restart       # historial del daemon, con la hora
 gdi ps --format '{{.Service}}\t{{.Status}}'            # "Up 5 minutes (healthy)"; "(unhealthy)" = hoy está mal
 docker inspect --format '{{json .State.Health}}' <contenedor>   # los últimos chequeos y su salida
 ```
 
-Cada reinicio manda además **un mail a `ALERT_TO_EMAIL`**, por el mismo proveedor que las demás
-alertas (Resend o SMTP, sección 5). Para no llenar la casilla: un mail por servicio cada 15 minutos;
-y si el mismo servicio se reinicia **3 veces en 30 minutos**, llega un mail aparte, **«URGENTE»**,
-porque ahí reiniciar no lo está arreglando y tiene que mirarlo una persona (`gdi logs --tail=200
-<servicio>`). Si después sigue reiniciándose (nunca pasa media hora sin un reinicio), no llegan
-más mails comunes de ese servicio: llega **«SIGUE EN BUCLE: <servicio> lleva N reinicios desde
-<fecha>»** como máximo **una vez por hora** (`AUTOHEAL_LOOP_REMIND`, en segundos), hasta que se
-arregle. Así un servicio que se cuelga toda la noche no queda en silencio después del primer
-aviso. Sin `ALERT_TO_EMAIL`, o sin correo configurado, queda solo el log. Opcionalmente, un
-webhook JSON (Slack, Mattermost, ntfy): `AUTOHEAL_WEBHOOK_URL` en el `.env`.
+Después de cada intento, autoheal **comprueba** que Docker haya reiniciado de verdad el servicio (busca
+el evento `restart` de los últimos 30 segundos) y deja en su log **«reiniciado»** o **«INTENTO
+FALLIDO»**. Los mails van a `ALERT_TO_EMAIL`, por el mismo proveedor que las demás alertas (Resend o
+SMTP, sección 5):
+
+- **Reinicio que salió bien: sin mail.** El servicio se arregló solo; queda la línea en el log.
+- **«INTENTO FALLIDO: autoheal no puede reiniciar <servicio> hace 15 min»:** quiere decir que autoheal
+  está roto y el servicio sigue colgado. No llega enseguida: llega **un solo mail** si los intentos
+  siguen fallando 15 minutos, y no se repite mientras dure esa falla. Qué hacer:
+  [14](#14-problemas) («autoheal no reinicia»).
+- **«Resuelto: autoheal reinició <servicio>»:** solo si antes llegó el mail de «INTENTO FALLIDO» de esa
+  misma falla. Si la falla no se avisó (duró menos de 15 minutos), el reinicio tampoco se avisa.
+- **«URGENTE»:** el mismo servicio se reinició de verdad **3 veces en 30 minutos**: reiniciar no lo
+  está arreglando y tiene que mirarlo una persona (`gdi logs --tail=200 <servicio>`). Si sigue
+  (nunca pasa media hora sin un reinicio), llega **«SIGUE EN BUCLE: <servicio> lleva N reinicios
+  desde <fecha>»** como máximo **una vez por hora** (`AUTOHEAL_LOOP_REMIND`, en segundos), hasta que
+  se arregle. Los intentos fallidos no cuentan como reinicios.
+
+Sin `ALERT_TO_EMAIL`, o sin correo configurado, queda solo el log. `AUTOHEAL_WEBHOOK_URL` (opcional,
+Slack, Mattermost, ntfy) manda un mensaje **por cada intento**, sin freno: con un servicio que no se
+deja reiniciar son 6 por minuto. Mejor dejarlo vacío y usar los mails.
 
 **Cómo desactivarlo.** Sin tocar el compose: en el `.env`, `AUTOHEAL_LABEL=autoheal-apagado`, y
 `gdi up -d autoheal`. Sigue corriendo pero no coincide con ningún servicio, así que no reinicia
@@ -568,24 +586,48 @@ comentados en `.env.example`, sección «Reinicio automático».
 **Seguridad.** Reiniciar contenedores exige hablar con el daemon de Docker, y eso es poder de root
 sobre el servidor. Por eso `autoheal` **no** monta `docker.sock`: lo monta `autoheal-proxy`
 (Tecnativa/docker-socket-proxy), en una red interna sin salida a internet que solo ve `autoheal`, y
-el proxy deja pasar únicamente *listar contenedores* y *stop/restart/kill* (nada de crear
-contenedores, `exec`, volúmenes ni imágenes). Aun así puede detener cualquier contenedor del
-servidor, y `autoheal` recibe las credenciales de correo para avisar. Ambas imágenes están
-fijadas por *digest*; no las cambies a un tag.
+el proxy deja pasar únicamente: *listar contenedores* (`GET /containers/json`), *leer eventos*
+(`GET /events`), *prender, reiniciar, frenar o matar un contenedor* (`POST /containers/<id>/start|restart|stop|kill`)
+y el `GET /_ping` (contesta `OK`). Todo lo demás recibe `403`: crear contenedores, `exec`,
+inspeccionar un contenedor (mostraría sus claves), bajar sus archivos, volúmenes, imágenes. Esas reglas
+están en `scripts/autoheal-proxy.cfg`, que se monta en el proxy en lugar de su configuración
+original (la original, con `POST=0`, negaba también el reinicio; con `POST=1` dejaba crear contenedores
+y hacer `exec`). Aun así puede detener cualquier contenedor del servidor, y `autoheal` recibe las
+credenciales de correo para avisar. Ambas imágenes están fijadas por *digest*; no las cambies a un tag.
 
 **Prueba (después de instalar y antes de dar por terminado el paso 7).** Congela el worker de firma
 y mirá que el sistema lo recupera solo en menos de 2 minutos:
 
 ```bash
 C=$(gdi ps -q backend-worker)
-docker pause "$C"                       # simula un cuelgue: el proceso sigue vivo pero no responde
+docker kill -s STOP "$C"                # simula un cuelgue: el proceso sigue vivo pero no responde
 watch -n 5 "docker inspect --format '{{.State.Health.Status}} reinicios-de-docker={{.RestartCount}}' $C; docker events --since 3m --until 1s --filter event=restart"
 ```
 
 **CHECK:** a los ~100 s pasa a `unhealthy`, en los 10 s siguientes `gdi logs --tail=5 autoheal` dice
-`found to be unhealthy - Restarting container`, y a los pocos segundos vuelve a `healthy` y a
-contestar. Si en 3 minutos no se reinició, ver [14](#14-problemas) («autoheal no reinicia»). No hace
-falta `docker unpause`; si el contenedor quedará en pausa después del reinicio, `docker unpause "$C"`.
+`found to be unhealthy - Restarting container` y, enseguida, `[autoheal-notify] … reiniciado:`; a los
+pocos segundos vuelve a `healthy` y a contestar, y **no llega ningún mail**. Si el log dice
+`INTENTO FALLIDO`, o en 3 minutos no se reinició, ver [14](#14-problemas) («autoheal no reinicia»); para
+descongelarlo a mano, `docker kill -s CONT "$C"`. No uses `docker pause`: con el contenedor en pausa Docker
+deja de correr el healthcheck (nunca pasa a `unhealthy`) y autoheal no mira los pausados, así que la
+prueba no prueba nada.
+
+**Prueba del portero (`autoheal-proxy`).** Desde un contenedor de prueba en la red de autoheal, un
+reinicio tiene que pasar y lo prohibido tiene que dar `403`:
+
+```bash
+R=$(docker network ls -q --filter name=autoheal_net | head -1)
+C=$(gdi ps -q backend-worker)
+docker run --rm --network "$R" curlimages/curl -s -o /dev/null -w '%{http_code} listar\n' http://autoheal-proxy:2375/containers/json
+docker run --rm --network "$R" curlimages/curl -s -o /dev/null -w '%{http_code} reiniciar\n' -X POST "http://autoheal-proxy:2375/containers/$C/restart?t=10"
+docker run --rm --network "$R" curlimages/curl -s -o /dev/null -w '%{http_code} crear\n' -X POST -H 'Content-Type: application/json' -d '{"Image":"alpine"}' http://autoheal-proxy:2375/containers/create
+docker run --rm --network "$R" curlimages/curl -s -o /dev/null -w '%{http_code} exec\n' -X POST -H 'Content-Type: application/json' -d '{"Cmd":["id"]}' "http://autoheal-proxy:2375/containers/$C/exec"
+docker run --rm --network "$R" curlimages/curl -s -o /dev/null -w '%{http_code} inspect\n' "http://autoheal-proxy:2375/containers/$C/json"
+```
+
+**CHECK:** `200 listar`, `204 reiniciar` (el `backend-worker` se reinicia: es seguro, las firmas en vuelo
+se reencolan), y `403` en `crear`, `exec` e `inspect`. Un `200` o `201` en alguno de los tres últimos es
+grave: el proxy está abierto de más; frenarlo con `gdi stop autoheal autoheal-proxy` y avisar a GDI.
 
 ### 7.2. Recursos por contenedor (CPU y memoria)
 
@@ -627,7 +669,7 @@ ponen lentos— y a la base; y un servicio con una pérdida de memoria puede hac
   instalaciones) escucha los eventos `oom` de Docker y deja una línea en `gdi logs autoheal-oom` y,
   si hay correo configurado, manda el mismo mail que los reinicios de autoheal («murió por falta de
   memoria (OOMKilled)»), con el mismo anti-ruido. Docker levanta solo al servicio muerto; sin este
-  aviso nadie se enteraba. Escucha por el proxy de autoheal (`EVENTS` en solo lectura); al terminar, el
+  aviso nadie se enteraba. Escucha por el proxy de autoheal (`GET /events`, solo lectura); al terminar, el
   instalador verifica que no esté reconectando en bucle (`RestartCount` en 0 y sin «reconecto» en el log) y
   si lo está avisa que **el aviso de OOM no está funcionando**.
 
@@ -1142,7 +1184,7 @@ Cuando la solución dice `gdi up -d`, es ese comando: un `restart` **no** relee 
 | `migrator` en `Exited (1)` con `password authentication failed` después de restaurar | se instaló con los pasos 5 a 7 y después se restauró el `.env` del backup: la base tiene otra contraseña | `sudo ./scripts/restaurar.sh AAAA-MM-DD` (13.1): borra esa base y la crea con la del backup |
 | Después de volver atrás, ningún documento de un tipo se firma: `r2_worm_locked_numero_contaminado` | se restauró la base pero no se vació el almacenamiento: un PDF firmado después del backup tiene el número que la base vuelve a ofrecer | `sudo ./scripts/restaurar.sh AAAA-MM-DD` con el mismo backup (12.1) |
 | Los documentos quedan en «firmando» y no avanzan, pero la web anda | `backend-worker` está parado, o `unhealthy` y `autoheal` no lo reinició (es el que procesa la cola de firma, el webhook de TAD y los jobs nocturnos; si queda colgado, `autoheal` lo reinicia solo en ~2 min, [7.1](#71-reinicio-automatico-de-servicios-colgados-autoheal)) | `gdi ps backend-worker`; `gdi logs backend-worker \| tail -50`; `gdi up -d backend-worker`. Si se lo frenó con `gdi stop backend-worker`, al arrancarlo de nuevo las firmas vencidas se destraban solas en unos minutos. **No escalarlo a más de 1 réplica** |
-| Un servicio está `unhealthy` y no se reinicia solo (autoheal no reinicia) | `autoheal` apagado (`AUTOHEAL_LABEL` cambiada, o parado), o el servicio está parado a mano, o Postgres no responde (en ese caso reiniciar no ayuda) | `gdi ps autoheal autoheal-proxy` (los dos `Up`); `gdi logs --tail=30 autoheal`; `grep AUTOHEAL .env`. Si el log dice `unix socket` o `Could not resolve` → `gdi up -d autoheal-proxy autoheal`. Con la base caída, primero levantar la base |
+| Un servicio está `unhealthy` y no se reinicia solo (autoheal no reinicia), o llega el mail «INTENTO FALLIDO» (autoheal falla hace 15 min) | `autoheal` apagado (`AUTOHEAL_LABEL` cambiada, o parado), o el servicio está parado a mano, o Postgres no responde (en ese caso reiniciar no ayuda), o el proxy niega el reinicio (falta `scripts/autoheal-proxy.cfg` o es de una versión vieja) | Mientras tanto, `docker restart <contenedor>`. `gdi ps autoheal autoheal-proxy` (los dos `Up`); `gdi logs --tail=30 autoheal`; `gdi logs --tail=30 autoheal-proxy` (un `403` en `/restart` = el proxy lo niega: actualizar la instalación y `gdi up -d autoheal-proxy`); `grep AUTOHEAL .env`. Si el log dice `unix socket` o `Could not resolve` → `gdi up -d autoheal-proxy autoheal`. Con la base caída, primero levantar la base |
 | Llega el mail «URGENTE: … se reinició 3 veces» (o, cada hora, «SIGUE EN BUCLE: … lleva N reinicios») | el servicio vuelve a colgarse después de cada reinicio: la causa no es un cuelgue pasajero | `gdi logs --tail=200 <servicio>` y `docker inspect --format '{{json .State.Health}}' <contenedor>`; si no se entiende, escribirle a GDI con ese log. No apagar `autoheal` para «callar» el aviso |
 | Un contenedor en `Restarting` | falta una variable del `.env` | `gdi logs <servicio>` dice cuál; completarla y `gdi up -d` |
 | Fallan cosas sueltas (base, login) después de editar el `.env` desde Windows | fines de línea de Windows | `sed -i 's/\r$//' .env` y `gdi up -d` |
