@@ -10,6 +10,20 @@ description: Novedades de GDI, mes por mes, con el link a la guía de cada funci
 
 Lo nuevo en GDI, mes por mes. Cada entrega tiene su nota completa en el [blog de Novedades](https://gdilatam.com/novedades) y cada novedad, el link a la guía que explica cómo se usa.
 
+<!-- BORRADOR (02/12/2026): Santiago lo revisa antes de publicar. Falta fecha final. -->
+## 2 de diciembre de 2026: Datos del trámite, búsqueda por número y listas que recuerdan filtros
+
+Diciembre 2026: un formulario propio para cada tipo de expediente, documentos citados que se vinculan solos, búsqueda por número, aviso al archivar, listas que recuerdan filtros y sesión que te lleva directo al ingreso.
+
+- **Datos del trámite** (Nueva funcionalidad). Cada tipo de expediente puede tener su propio formulario. Se arma en el BackOffice, en Tipos de expedientes › Campos del formulario, y se completa en el expediente, en la solapa «Atributos e Historial». El historial registra quién cambió qué. [Ver la guía](usuarios/expedientes/atributos.md)
+- **Formularios que citan documentos** (Nueva funcionalidad). Al vincular o firmar en un expediente un formulario que cita documentos, esos documentos se vinculan solos al expediente. No se pueden citar documentos reservados ni memos. [Ver la guía](usuarios/expedientes/vincular-documentos.md)
+- **Buscar por número** (Mejora). Si escribís solo un número, por ejemplo «127», GDI trae el expediente y los documentos con ese número. Al vincular, el número oficial exacto encuentra el documento. [Ver la guía](usuarios/busqueda/buscador-general.md)
+- **Cartel al archivar** (Mejora). Al cerrar un expediente aparece «Tu expediente ha sido enviado al Archivo», con la constancia para descargar. [Ver la guía](usuarios/expedientes/archivo.md)
+- **Listas que recuerdan los filtros** (Mejora). En el sistema y en el BackOffice, al volver de una ficha la lista sigue con la búsqueda, los filtros y la página.
+- **BackOffice › Usuarios: último acceso con hora** (Administración). El último acceso se ve con fecha y hora. [Ver la guía](administradores/usuarios.md)
+- **Sesión vencida** (Mejora). Si la sesión venció, GDI te lleva directo al ingreso. A las 48 horas sin uso hay que volver a entrar.
+- **Seguridad y estabilidad** (Mejora). Además, arreglos de seguridad y de estabilidad: las búsquedas y los listados respetan mejor lo que cada persona puede ver.
+
 ## 27 de noviembre de 2026: Estado y cierre del expediente, Asistente de Búsqueda e Impresora GDI
 
 Noviembre 2026: estado y cierre del expediente con su Archivo, un Asistente de Búsqueda con chat, la Impresora GDI para mandar a GDI desde cualquier programa y el panel de atributos del expediente.
