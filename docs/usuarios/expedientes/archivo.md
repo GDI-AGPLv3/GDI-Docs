@@ -58,7 +58,7 @@ Lo reabre quien tiene el permiso **Archivo**, desde la tarjeta **Estado** del ex
 2. Elegí el **sector que lo recibe**. Puede ser el mismo que lo cerró u otro.
 3. Escribí el **motivo**.
 
-El expediente vuelve a **En trámite** en el sector que elegiste. Ese sector pasa a ser el administrador. Además, el sistema hace un **pase normal** al sector elegido, con su PV, igual que cualquier pase. En el Historial queda "Reabrió el expediente" y el pase.
+El expediente vuelve a **En trámite** en el sector que elegiste. Ese sector pasa a ser el administrador. Además, el sistema hace un **pase** al sector elegido, con su PV. Ese PV dice **Reapertura**, para que se distinga de un pase común. En el Historial queda "Reabrió el expediente" y el pase.
 
 Por ejemplo, el vecino de la panadería pide ampliar la habilitación. Lucía reabre `EE-2026-000414-MUNDEV-HABI` y lo manda a Bromatología con el motivo *"Pedido de ampliación del local"*. Tomás, de Bromatología, ve el expediente otra vez en su bandeja y puede seguir trabajando.
 

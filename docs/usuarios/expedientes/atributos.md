@@ -89,9 +89,72 @@ Por ejemplo, Tomás, de Bromatología, hizo la inspección de la panadería. Con
 
 ---
 
+## Datos del trámite
+
+La tarjeta **Datos del trámite** guarda datos de gestión del expediente: los que se van conociendo y corrigiendo mientras se trabaja. Por ejemplo, la superficie del local o la fecha de la inspección.
+
+Los campos los define el administrador del municipio para cada **tipo** de expediente, en el BackOffice (ver [Tipos de Expedientes](../../administradores/tipos-de-expedientes.md#campos-del-formulario)). Si el tipo no tiene campos, la tarjeta aparece cerrada y dice «Sin formulario».
+
+Por ejemplo, en la **Municipalidad del Futuro**, el tipo *Habilitación Comercial* tiene 3 campos:
+
+| Campo | Tipo de campo | Ejemplo |
+|-------|---------------|---------|
+| **Rubro** | Selección | Panadería |
+| **Superficie** | Número | 85 |
+| **Fecha de inspección** | Fecha | 15/12/2026 |
+
+### Quién lo completa
+
+| Quién | Qué puede hacer |
+|-------|-----------------|
+| El **sector administrador** del expediente | Completar y corregir |
+| Los sectores con una **actuación abierta** en el expediente | Completar y corregir |
+| El resto de los que ven el expediente | Solo leer |
+
+En un expediente **Cerrado** o **En creación**, la tarjeta es de solo lectura para todos.
+
+### Cómo se completa
+
+1. Abrí el expediente y andá a la pestaña **Atributos e Historial**.
+2. En la tarjeta **Datos del trámite**, completá o corregí los campos.
+3. Tocá **Guardar**.
+
+Cada campo admite hasta **1.000 caracteres**. Ningún campo es obligatorio: podés guardar con campos vacíos y completarlos después.
+
+### Queda en el Historial
+
+Cada guardado que cambia algo deja una línea en el [Historial](movimientos.md), con quién lo hizo, cuándo, el valor anterior y el nuevo. Si guardás sin cambiar nada, no queda ninguna línea.
+
+Siguiendo el ejemplo: Tomás, de Bromatología, tiene una actuación abierta en `EE-2026-000414-MUNDEV-HABI`. Va al local, mide y carga la superficie. En el Historial queda: *Cambió "Superficie": de vacío a 85*.
+
+!!! info "No es un documento ni lleva firma"
+    Los datos del trámite **no generan documento** y **no se firman**. Son datos de trabajo, que se pueden corregir las veces que haga falta. Lo oficial sigue siendo lo que está en la pestaña **Documentos**.
+
+!!! tip "Lo usa Tu Asistente"
+    **Tu Asistente** puede leer los datos del trámite. Por ejemplo, podés preguntarle *"¿cuál es la superficie del local?"* o *"¿ya tiene fecha de inspección?"*.
+
+### Si un campo se desactivó
+
+El administrador puede **desactivar** un campo que ya no se usa. Entonces:
+
+- en los expedientes donde el campo **ya tiene un valor**, se sigue viendo con su valor;
+- en los expedientes donde el campo **está vacío**, deja de aparecer.
+
+Si el administrador lo vuelve a activar, aparece de nuevo en todos los expedientes del tipo.
+
+### ¿Datos del trámite, documento FFCC o legajo?
+
+| Usá… | Cuando el dato… | Ejemplo en la Municipalidad del Futuro |
+|------|-----------------|----------------------------------------|
+| Un [documento FFCC](../documentos/documento-ffcc.md) | Tiene que quedar firmado, con valor legal, y no cambiar más | El acta de inspección firmada por el inspector |
+| Un [legajo](../legajos/index.md) | Es de una persona o un bien, vive fuera del expediente y se reusa en otros trámites | Los datos del comercio "La Espiga del Futuro" |
+| Los **datos del trámite** | Es de gestión de este expediente y se puede corregir | La superficie medida o la fecha de la inspección |
+
+---
+
 ## Quién ve el panel
 
-Lo ve todo el que puede ver el expediente. El objetivo no se edita desde el expediente: solo se cambia en el BackOffice. El estado lo cambia solo el sector administrador; en un expediente cerrado, quien tiene el permiso Archivo.
+Lo ve todo el que puede ver el expediente. El objetivo no se edita desde el expediente: solo se cambia en el BackOffice. El estado lo cambia solo el sector administrador; en un expediente cerrado, quien tiene el permiso Archivo. Los datos del trámite los completan el sector administrador y los sectores con actuación abierta.
 
 ---
 
@@ -117,3 +180,12 @@ Lo ve todo el que puede ver el expediente. El objetivo no se edita desde el expe
 
 ??? question "¿El objetivo tiene valor legal?"
     No. Es una guía de trabajo. Lo oficial del expediente son sus documentos, en la pestaña **Documentos**.
+
+??? question "No veo la tarjeta Datos del trámite. ¿Por qué?"
+    El tipo de expediente no tiene campos definidos. Si te sirve tenerlos, pedíselos al administrador de tu municipio.
+
+??? question "Veo los datos del trámite pero no los puedo cambiar. ¿Por qué?"
+    Solo los completan el sector administrador y los sectores con una actuación abierta. Además, en un expediente Cerrado o En creación nadie los puede cambiar.
+
+??? question "¿Puedo adjuntar un archivo en los datos del trámite?"
+    No. Los campos son de texto, número, fecha, selección o sí/no. Los archivos van como documento del expediente.
