@@ -171,6 +171,9 @@ Si el usuario es titular de un departamento, se muestra aquí.
 | **Titular** | Indica que el usuario es responsable del departamento |
 | **Departamento** | Nombre del departamento (ej: *Tesorería*) |
 
+!!! warning "Un titular no cambia de sector"
+    Si querés cambiarle el sector a quien es titular de una repartición, la ficha no guarda el cambio y te muestra un aviso que explica por qué. Primero sacalo como titular desde el [Organigrama](organigrama.md) (botón **RESPONSABLE** › **Quitar responsable**). Después cambiale el sector.
+
 ### Sectores Adicionales
 
 Lista de sectores adicionales a los que el usuario tiene acceso, además de su sector principal.

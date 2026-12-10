@@ -21,6 +21,8 @@ La NOTA es el equivalente digital de un memo o comunicación interna oficial. Se
 !!! info "El PDF de la NOTA incluye destinatarios"
     Al generar el PDF, los sectores destinatarios (PARA y CC) se imprimen en el encabezado del documento, formando parte del registro oficial. Los destinatarios en CCO no aparecen en el PDF.
 
+    Cada sector sale con el nombre de la repartición, el sector y la sigla completa `DPTO#SECTOR`. Ejemplo: *Secretaría de Cultura, Sector TEATRO (CULTU#TEATRO)*. La vista previa muestra lo mismo que el PDF.
+
 ---
 
 ## Panel central: Editor de contenido
