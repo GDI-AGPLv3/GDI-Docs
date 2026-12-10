@@ -7,9 +7,10 @@
 >
 > La versión corta, para quien decide y coordina, está en [la guía ejecutiva](index.md).
 >
-> Validado de punta a punta en una instalación limpia el 22/09/2026 (set `2026.09.9`): servidor
-> nuevo, licencia por código, 7 certificados, municipio de capacitación y de producción, firma
-> de documentos y asistente de IA conectado por MCP.
+> Última instalación limpia de punta a punta: 02/12/2026 (set `2026.11.916`): servidor nuevo,
+> licencia por código, 7 certificados, municipio de capacitación y firma de documentos. El
+> municipio de producción y el asistente de IA por MCP se validaron el 22/09/2026 (set
+> `2026.09.9`); actualizar, volver atrás y restaurar, el 07/10/2026 (set `2026.09.16`).
 
 ---
 
@@ -40,7 +41,7 @@
 | Variable | Qué es | Ejemplo |
 |---|---|---|
 | `<BASE>` | dominio base del municipio | `tu-municipio.gob.ar` |
-| `<VERSION>` | versión del set de GDI (formato `AAAA.MM.N`) | `2026.09.10` |
+| `<VERSION>` | versión del set de GDI (formato `AAAA.MM.N`) | `2026.11.916` |
 | `<AUTH0_DOMAIN>` | dominio del tenant de Auth0 | `tu-municipio.us.auth0.com` |
 | `<IP>` | IP pública del servidor | `203.0.113.10` |
 | `<IMAGEN_INSTALADOR>` | dirección de la imagen del instalador | te la indica GDI en el mail de entrega |
@@ -55,7 +56,7 @@ Sin **todo** lo de la tabla 1.1 la instalación no termina. Juntalo antes de toc
 
 | # | Qué | De dónde sale | Para qué | Si falta |
 |---|---|---|---|---|
-| 1 | **Token de `ghcr.io`** | lo entrega GDI Latam | bajar el instalador y las 12 imágenes | no baja nada |
+| 1 | **Token de `ghcr.io`** | lo entrega GDI Latam | bajar el instalador y las 14 imágenes | no baja nada |
 | 2 | **Código de activación** (`GDI-XXXX-XXXX-XXXX`) | lo entrega GDI Latam | el servidor se baja solo su licencia | sin BackOffice, sin IA, sin poder crear municipios |
 | 3 | **Número de versión** (`AAAA.MM.N`) y **dirección del instalador** | lo entrega GDI Latam | la misma versión para el instalador y las imágenes | `manifest unknown` |
 | 4 | **Servidor Linux** | el municipio | ver 1.3 | — |
@@ -190,8 +191,9 @@ cd /opt/gdi && ls
 ## 4. Auth0 (el login)
 
 👤 **Todo este paso lo hace una persona en el panel web de Auth0** (`manage.auth0.com`). El
-agente le dicta cada punto y al final verifica con el CHECK. Se puede hacer mientras el servidor
-baja imágenes, pero **tiene que estar terminado antes del paso 9**.
+agente le dicta cada punto y al final verifica con el CHECK. Se puede hacer en paralelo con los
+pasos 2 y 3, pero **tiene que estar terminado antes del paso 5**: sus datos van al `.env`, y sin
+ellos el servidor no puede bajar las imágenes (`required variable AUTH0_… is missing a value`).
 
 Anotá a medida que avanzás (van al `.env` en el paso 5): el dominio del tenant y **cuatro pares
 Client ID / Client Secret** (Frontend, BackOffice, Panel y Machine to Machine).
@@ -224,6 +226,21 @@ Crear una cuenta en [auth0.com](https://auth0.com) y un tenant. Su dominio (por 
 | `GDI Panel` | `https://panel.<BASE>/auth/callback` | `https://panel.<BASE>` | `AUTH0_PANEL_CLIENT_ID/SECRET` |
 
 Las **Logout URLs** importan: si no coinciden, nadie puede cerrar sesión.
+
+#### Duración de la sesión (recomendado)
+GDI saca a la persona después de **48 h sin uso** y, sí o sí, a los **10 días** de haber entrado.
+Con los valores de fábrica, Auth0 recuerda el ingreso hasta 30 días: cuando GDI te saca, volvés a
+entrar sin escribir la clave. Para que el reingreso pida la clave, Auth0 tiene que durar lo mismo que GDI:
+
+- *Settings → Advanced → Login Session Management:* **Inactivity timeout** = 48 h (2.880 minutos)
+  y **Require log in after** = 240 h (14.400 minutos), o sea 10 días.
+- En `GDI Frontend` y `GDI BackOffice`, abrí *Settings → Refresh Token Expiration*:
+  - **Set Maximum Refresh Token Lifetime: ON**, 867.600 segundos (10 días y 1 hora).
+  - **Set Idle Refresh Token Lifetime: ON**, 259.200 segundos (72 h).
+  - **Refresh Token Rotation: OFF**.
+  - El Panel y el asistente (MCP) no se tocan.
+
+Si no se cambia nada, GDI funciona igual. La única diferencia es que el reingreso entra sin pedir la clave.
 
 ### 4.4. Conexiones en las tres aplicaciones
 En **cada una** de las tres: pestaña **Connections** → activar **Username-Password-Authentication**
@@ -405,7 +422,8 @@ AUTOFIRMA_STORAGE_URL=https://api.<BASE>/digital-signature/storage
 
 # Quién entra al Panel (separados por coma). SIN ESTO NO ENTRA NADIE.
 PANEL_ADMIN_EMAILS=sistemas@<BASE>
-# A quién le llegan las alertas del sistema (hueco de numeración, firma fallida, errores 500)
+# A quién le llegan las alertas del sistema (hueco de numeración, firma fallida, errores 500).
+# En el .env.example viene comentada (con # adelante): sacale el # y completala.
 ALERT_TO_EMAIL=sistemas@<BASE>
 
 # Licencia (sección 1.1, punto 2)
@@ -431,6 +449,12 @@ El remitente es **obligatorio** si configurás correo (no hay uno por defecto: e
 lo autoriza). Con Resend va `FROM_EMAIL`; con SMTP, `SMTP_FROM` o, si no, `FROM_EMAIL`. Si falta, el instalador
 corta con un mensaje que lo nombra.
 
+El servidor SMTP tiene que tener un **certificado válido** (vigente, firmado por una autoridad
+reconocida y con el mismo nombre que `SMTP_HOST`): el BackOffice lo verifica y, si no, el mail no
+sale y el error queda en el log. `SMTP_TLS_VERIFY=false` apaga esa verificación **solo en el
+BackOffice** y es **solo para laboratorio** (el log de arranque lo avisa). El Backend siempre
+verifica: en un laboratorio con certificado autofirmado, sus mails fallan igual.
+
 **Cloudflare R2 en lugar del almacenamiento local:** usá el bloque "Opción B" del `.env.example`,
 sin `STORAGE_DOMAIN` ni `S3_REGION`, y en los pasos 7 y 8 sacá `docker-compose.storage.yml` y el
 host `storage.`.
@@ -439,7 +463,7 @@ host `storage.`.
 
 ```bash
 cd /opt/gdi
-grep -c CAMBIAR .env                               # → 0
+grep -v '^#' .env | grep -c CAMBIAR               # → 0 (las líneas comentadas no cuentan)
 grep -c $'\r' .env                                 # → 0 (sin fines de línea de Windows)
 grep -E '^(AUTH0_DOMAIN|AUTH0_[A-Z]+_CLIENT_ID|PANEL_ADMIN_EMAILS|GATEWAY_URL)=$' .env   # → nada
 stat -c %u license                                 # → 999
@@ -491,7 +515,7 @@ gdi ps -a --format '{{.Service}}\t{{.Status}}'
 ```
 
 - `migrator`, `storage-users` y `storage-init` → **Exited (0)**. Cualquier otro código → [14](#14-problemas).
-- Todos los servicios de larga vida (`postgres`, `redis`, `storage`, `backend`, `backend-worker`, `gateway`, `frontend`, `pdfcomposer`, `notary`, `npm` y los del premium) → `healthy` (desde esta versión todos traen healthcheck; antes faltaban varios). `autoheal` y `autoheal-proxy` → `Up`; se explican en [7.1](#71-reinicio-automatico-de-servicios-colgados-autoheal).
+- Todos los servicios de larga vida (`postgres`, `redis`, `storage`, `backend`, `backend-worker`, `gateway`, `frontend`, `pdfcomposer`, `notary`, `npm`, `storage-vencimiento`, `autoheal` y los del premium) → `healthy` (desde esta versión todos traen healthcheck; antes faltaban varios). `autoheal-proxy` y `autoheal-oom` → `Up` (no tienen healthcheck). `autoheal` y `autoheal-proxy` se explican en [7.1](#71-reinicio-automatico-de-servicios-colgados-autoheal); `autoheal-oom`, en [7.2](#72-recursos-por-contenedor-cpu-y-memoria).
 
 ```bash
 gdi logs storage-init | tail -1
@@ -506,7 +530,8 @@ gdi logs backoffice-back | grep -E '\[OK\]|\[FALTA\]|Licencia ACTIVADA'
 
 - Tiene que aparecer `Licencia ACTIVADA contra el Panel: GDI-… para <municipio>`.
 - Tiene que aparecer `[OK] Alta de usuarios: credenciales de Auth0 presentes`.
-- `[FALTA] Correo NO CONFIGURADO` es esperable si no configuraste correo.
+- Sin correo configurado son esperables estos dos: `[FALTA] Correo NO CONFIGURADO` y `[FALTA] FROM_EMAIL sin configurar`.
+  El tercero, `[FALTA] ALERT_TO_EMAIL sin configurar`, no sale acá sino en `gdi logs gateway`.
 - Si dice `No se pudo escribir la licencia … Permission denied` → [14](#14-problemas).
 
 ### 7.1. Reinicio automático de servicios colgados (autoheal)
@@ -596,7 +621,7 @@ y hacer `exec`). Aun así puede detener cualquier contenedor del servidor, y `au
 credenciales de correo para avisar. Ambas imágenes están fijadas por *digest*; no las cambies a un tag.
 
 **Prueba (después de instalar y antes de dar por terminado el paso 7).** Congela el worker de firma
-y mirá que el sistema lo recupera solo en menos de 2 minutos:
+y mirá que el sistema lo recupera solo en unos 2 minutos (en la prueba del 02/12/2026 tardó 136 s):
 
 ```bash
 C=$(gdi ps -q backend-worker)
@@ -921,10 +946,11 @@ documentos. La capacitación sigue funcionando, y cada capacitación genera **un
 ```bash
 gdi exec -T postgres psql -U postgres railway -At -c \
   "select schema_name from information_schema.schemata where schema_name ~ '^[0-9]{3}_' order by 1"
-# → un schema por instancia (por ejemplo 100_ab12cd = capacitación, 101_sigla = producción)
+# → dos schemas por instancia: el suyo y su _audit (por ejemplo 100_ab12cd y 100_ab12cd_audit =
+#   capacitación; 101_sigla y 101_sigla_audit = producción)
 gdi exec -T postgres psql -U postgres railway -At -c \
   "select count(*) from information_schema.tables where table_schema='<schema>'"
-# → 46
+# → 48 (en el schema principal, no en el _audit)
 gdi exec -T storage ls /srv/data
 # → gdi-avatars, gdi-assets, gdi-certificates y 4 buckets por instancia:
 #   gdi-<sigla>-oficial, -tosign, -preoficial y -publico
@@ -1099,22 +1125,34 @@ Un servidor perdido se recupera con **cinco** cosas:
 | Imágenes | el registro, o una copia local | si el token no está activo, no se puede reinstalar |
 
 ```bash
-cd /opt/gdi && mkdir -p backups && FECHA=$(date +%F)
+cd /opt/gdi && mkdir -p -m 700 backups && FECHA=$(date +%F)
 gdi exec -T postgres pg_dump -U postgres railway -Fc > backups/gdi-$FECHA.dump
 gdi stop storage     # unos segundos: que no entre un documento a medio guardar
 docker run --rm -v gdi_storage_data:/srv:ro -v /opt/gdi/backups:/backup valkey/valkey:8.1.11-alpine tar czf /backup/documentos-$FECHA.tar.gz -C /srv .
 gdi start storage
-tar czf backups/config-$FECHA.tar.gz .env license/ $( [ -f npm-admin.txt ] && echo npm-admin.txt )
+# sudo: license/registro.token es del usuario del BackOffice (uid 999) y solo él lo puede leer
+sudo tar czf backups/config-$FECHA.tar.gz .env license/ $( [ -f npm-admin.txt ] && echo npm-admin.txt ) \
+  && echo CONFIG OK || echo 'CONFIG FALLÓ: no sirve, repetir'
 # Solo al actualizar (una vez por versión):
 gdi images | awk 'NR>1 {print $2":"$3}' | sort -u > backups/imagenes-$FECHA.txt
 docker save $(cat backups/imagenes-$FECHA.txt) | gzip > backups/imagenes-$FECHA.tar.gz
+sudo chown "$USER": backups/*    # para poder copiarlos afuera sin sudo
+chmod 600 backups/*              # tienen las claves del .env: que no los lea otro usuario del servidor
 ls -lh backups/
 ```
 
 Esta es la copia **puntual**, la que se hace antes de actualizar (paso 12). Deja los archivos en
 `/opt/gdi/backups/` solo de paso: **copialos fuera del servidor** y borralos de acá.
 
-**CHECK:** ningún archivo pesa unos pocos KB. Un dump de 5 KB es un error, no un backup.
+**CHECK:**
+
+- Ningún comando mostró `Cannot open` ni `Permission denied`, y la copia de configuración dijo
+  `CONFIG OK`. Si `tar` muestra un error, el archivo se crea igual pero **le falta algo**: no sirve.
+- `tar tzf backups/config-$FECHA.tar.gz` lista `.env`, el `.lic` de `license/` y
+  `license/registro.token`. Sin `registro.token`, el servidor restaurado no puede dar de alta
+  municipios nuevos (es su clave ante el registro central de siglas) hasta que GDI Latam emita otra.
+- `ls -l backups/` muestra todos los archivos a nombre de tu usuario (no de `root`).
+- Ningún archivo pesa unos pocos KB. Un dump de 5 KB es un error, no un backup.
 
 Los documentos son archivos comunes (`data/<bucket>/<ruta>`) y sus datos (tipo de archivo, dueño,
 lectura pública) van al lado en `meta/`: un `tar` común alcanza, no hacen falta opciones especiales.
@@ -1184,7 +1222,7 @@ Cuando la solución dice `gdi up -d`, es ese comando: un `restart` **no** relee 
 | `migrator` en `Exited (1)` con `password authentication failed` después de restaurar | se instaló con los pasos 5 a 7 y después se restauró el `.env` del backup: la base tiene otra contraseña | `sudo ./scripts/restaurar.sh AAAA-MM-DD` (13.1): borra esa base y la crea con la del backup |
 | Después de volver atrás, ningún documento de un tipo se firma: `r2_worm_locked_numero_contaminado` | se restauró la base pero no se vació el almacenamiento: un PDF firmado después del backup tiene el número que la base vuelve a ofrecer | `sudo ./scripts/restaurar.sh AAAA-MM-DD` con el mismo backup (12.1) |
 | Los documentos quedan en «firmando» y no avanzan, pero la web anda | `backend-worker` está parado, o `unhealthy` y `autoheal` no lo reinició (es el que procesa la cola de firma, el webhook de TAD y los jobs nocturnos; si queda colgado, `autoheal` lo reinicia solo en ~2 min, [7.1](#71-reinicio-automatico-de-servicios-colgados-autoheal)) | `gdi ps backend-worker`; `gdi logs backend-worker \| tail -50`; `gdi up -d backend-worker`. Si se lo frenó con `gdi stop backend-worker`, al arrancarlo de nuevo las firmas vencidas se destraban solas en unos minutos. **No escalarlo a más de 1 réplica** |
-| Un servicio está `unhealthy` y no se reinicia solo (autoheal no reinicia), o llega el mail «INTENTO FALLIDO» (autoheal falla hace 15 min) | `autoheal` apagado (`AUTOHEAL_LABEL` cambiada, o parado), o el servicio está parado a mano, o Postgres no responde (en ese caso reiniciar no ayuda), o el proxy niega el reinicio (falta `scripts/autoheal-proxy.cfg` o es de una versión vieja) | Mientras tanto, `docker restart <contenedor>`. `gdi ps autoheal autoheal-proxy` (los dos `Up`); `gdi logs --tail=30 autoheal`; `gdi logs --tail=30 autoheal-proxy` (un `403` en `/restart` = el proxy lo niega: actualizar la instalación y `gdi up -d autoheal-proxy`); `grep AUTOHEAL .env`. Si el log dice `unix socket` o `Could not resolve` → `gdi up -d autoheal-proxy autoheal`. Con la base caída, primero levantar la base |
+| Un servicio está `unhealthy` y no se reinicia solo (autoheal no reinicia), o llega el mail «INTENTO FALLIDO» (autoheal falla hace 15 min) | `autoheal` apagado (`AUTOHEAL_LABEL` cambiada, o parado), o el servicio está parado a mano, o Postgres no responde (en ese caso reiniciar no ayuda), o el proxy niega el reinicio (falta `scripts/autoheal-proxy.cfg` o es de una versión vieja) | Mientras tanto, `docker restart <contenedor>`. `gdi ps autoheal autoheal-proxy` (`autoheal` en `healthy`, `autoheal-proxy` en `Up`); `gdi logs --tail=30 autoheal`; `gdi logs --tail=30 autoheal-proxy` (un `403` en `/restart` = el proxy lo niega: actualizar la instalación y `gdi up -d autoheal-proxy`); `grep AUTOHEAL .env`. Si el log dice `unix socket` o `Could not resolve` → `gdi up -d autoheal-proxy autoheal`. Con la base caída, primero levantar la base |
 | Llega el mail «URGENTE: … se reinició 3 veces» (o, cada hora, «SIGUE EN BUCLE: … lleva N reinicios») | el servicio vuelve a colgarse después de cada reinicio: la causa no es un cuelgue pasajero | `gdi logs --tail=200 <servicio>` y `docker inspect --format '{{json .State.Health}}' <contenedor>`; si no se entiende, escribirle a GDI con ese log. No apagar `autoheal` para «callar» el aviso |
 | Un contenedor en `Restarting` | falta una variable del `.env` | `gdi logs <servicio>` dice cuál; completarla y `gdi up -d` |
 | Fallan cosas sueltas (base, login) después de editar el `.env` desde Windows | fines de línea de Windows | `sed -i 's/\r$//' .env` y `gdi up -d` |
