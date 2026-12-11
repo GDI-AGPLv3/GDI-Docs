@@ -42,17 +42,19 @@ El script se conecta al Gateway de tu municipio con una **API Key de backup**, d
 
 ## Activación (una sola vez)
 
-### Paso 1 — Solicitar la API Key
+### Paso 1 — Generar la key del Sync
 
-Para activar Sync necesitás una **API Key de backup**, distinta de las claves de API comunes. La genera GDI Latam y se entrega de forma segura.
+Para activar Sync necesitás una **key del Sync**, distinta de las claves de API comunes. La genera un **administrador del municipio** en el BackOffice, sin pedírsela a nadie:
 
-Solicitala por mail a **info@gdilatam.com** con el asunto *"Solicitud API Key Sync"*, indicando tu municipio. Te van a enviar:
+1. Entrá al BackOffice, en **Sistema › Sync**, y tocá **«Generar key del Sync»**.
+2. Si la PC que va a guardar la copia tiene IP fija, cargala. Es opcional, pero sin IP cualquiera que tenga la key puede bajar todos los datos desde cualquier lugar.
+3. Te llega un **código de 6 números** a tu mail. Pegalo en la pantalla. Vale 10 minutos.
+4. La pantalla te muestra **una sola vez** el bloque para el `.env`: la **key** (empieza con `sk-gdi-...`) y la **URL del Gateway**. Copialo y guardalo.
 
-- La **API Key** (empieza con `sk-gdi-...`)
-- La **URL del Gateway** de tu municipio (por ejemplo `https://tu-municipio-gateway.gdilatam.com`)
+Ejemplo: Ana Prueba, administradora de la Municipalidad del Futuro, cambia la PC del archivo. Entra a Sistema › Sync, toca «Generar una nueva», copia el bloque y lo pega en el `.env` de la PC nueva. La PC vieja deja de poder bajar datos en el acto.
 
-!!! tip "También desde el BackOffice"
-    En el BackOffice, en la sección **Sync**, encontrás el botón para solicitar la activación y el enlace de descarga del cliente.
+!!! info "Una sola key por municipio"
+    Generar una nueva apaga la anterior. Se pueden generar hasta 5 por día. Cada vez que alguien genera o apaga la key, les llega un mail a todos los administradores del municipio. En la misma pantalla ves desde qué IP y con qué programa se usó la key en los últimos 30 días: si ves una IP que no conocés, generá una nueva.
 
 ### Paso 2 — Obtener el cliente
 
@@ -79,7 +81,7 @@ Necesitás tener **Python 3.8 o superior** instalado. No requiere instalar ningu
 
 ### Paso 3 — Configurar las credenciales
 
-Dentro de la carpeta, copia el archivo `config.example.env` a un nuevo archivo llamado **`.env`** y completalo con los datos que te entrego GDI Latam:
+Dentro de la carpeta, copia el archivo `config.example.env` a un nuevo archivo llamado **`.env`** y pegá el bloque que te mostró el BackOffice al generar la key:
 
 ```bash
 GDI_API_KEY=sk-gdi-xxxxxxxxxxxxxxxxxxxx
@@ -94,7 +96,7 @@ Opcionalmente podés cambiar donde se guarda la copia:
 ```
 
 !!! warning "Cuida tu API Key"
-    La API Key da acceso de lectura a toda la información de tu municipio. Tratala como una contraseña: no la compartas ni la subas a repositorios públicos.
+    La key del Sync da acceso de lectura a toda la información de tu municipio. Tratala como una contraseña: no la compartas ni la subas a repositorios públicos. Si se perdió o la viste donde no debía estar, generá una nueva en Sistema › Sync: la anterior deja de andar en el acto.
 
 ---
 
@@ -236,5 +238,5 @@ Podés programar el sync para que corra solo, por ejemplo una vez por día o por
 ??? question "Puedo mover la copia a otra carpeta o disco?"
     Sí. El archivo `backup.db` y la carpeta `pdfs/` son autocontenidos. Podés copiarlos, moverlos o respaldarlos donde quieras.
 
-??? question "La API Key se vence?"
-    La API Key puede tener fecha de vencimiento según como se configure. Si deja de funcionar, escribí a info@gdilatam.com para renovarla.
+??? question "La key del Sync se vence?"
+    No se vence sola. Deja de andar si alguien genera una nueva o apaga el Sync en Sistema › Sync (los administradores reciben un mail cada vez). Si deja de funcionar, entrá a esa pantalla, mirá el estado y, si hace falta, generá una nueva y pegala en el `.env`.
