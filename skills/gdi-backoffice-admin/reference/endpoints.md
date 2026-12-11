@@ -1814,7 +1814,7 @@ Body JSON:
 | `description` | string |  | Descripcion opcional |
 | `expires_at` | string |  | Fecha de expiracion ISO 8601 (null = no expira) |
 | `rate_limit_per_minute` | integer |  | Limite de requests por minuto Default: `60`. |
-| `key_type` | `api` \| `tad` |  | 'api' (default, Gateway REST comun) \| 'tad' habilita SOLO la superficie /api/v1/tad/* para el software del municipio). Inmutable post-creacion. Default: `"api"`. |
+| `key_type` | `api` \| `tad` \| `backoffice` |  | 'api' (default, Gateway REST comun) \| 'tad' habilita SOLO la superficie /api/v1/tad/* para el software del municipio) \| 'backoffice' (la UNICA que abre el BackOffice, para operar con IA; no abre el Gateway). Inmutable post-creacion. Default: `"api"`. |
 | `webhook_url` | string |  | URL de callback , evento documents.notified) |
 | `webhook_secret` | string |  | Secreto para firmar el webhook (HMAC X-GDI-Signature). Se guarda CIFRADO y nunca se devuelve en claro por la API. |
 | `allowed_origins` | lista de string |  | Origenes permitidos (CORS). Opcional (tambien para key_type='tad'). |

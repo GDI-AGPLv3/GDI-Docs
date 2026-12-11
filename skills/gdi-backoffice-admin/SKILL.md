@@ -38,7 +38,7 @@ pedíselos al administrador.
 | `GDI_BO_URL` | URL de la API del BackOffice del municipio (sin `/` al final) | La entrega GDI al habilitar la integración |
 | `GDI_BO_SCHEMA` | Identificador del municipio (ej. `101_ejemplo`) | Lo entrega GDI junto con la URL |
 | `GDI_BO_USER_ID` | UUID del usuario administrador que opera | Lo entrega GDI, o lo ve otro admin con acceso a la API |
-| `GDI_BO_API_KEY` | API Key (`sk-gdi-…`) | El admin la crea en BackOffice → **API Keys** y se autoriza a sí mismo en esa key |
+| `GDI_BO_API_KEY` | API Key (`sk-gdi-…`) de tipo **BackOffice** | El admin la crea en BackOffice → **API Keys**, tipo **BackOffice (operar con IA)**, y se autoriza a sí mismo en esa key. Una key de tipo API o TAD da 403 `API_KEY_TYPE_NOT_ALLOWED` |
 
 Reglas para la API Key:
 
@@ -190,6 +190,7 @@ Todas fueron probadas de punta a punta. Los `{…}` se reemplazan por IDs obteni
 | 400 | Falta un header o un dato mal formado (ej. UUID inválido) | Revisá los tres headers y el cuerpo |
 | 401 | API Key inválida o sin enviar | Revisá `GDI_BO_API_KEY` |
 | 403 `API Key desactivada` / `expirada` | La key ya no sirve | El admin genera otra en BackOffice → API Keys |
+| 403 `API_KEY_TYPE_NOT_ALLOWED` | La key no es de tipo BackOffice (por ejemplo, una del Gateway) | El admin crea una de tipo **BackOffice (operar con IA)** en BackOffice → API Keys |
 | 403 `Usuario no autorizado para esta API Key` | El usuario no está autorizado en esa key | En BackOffice → API Keys → la key → agregar al usuario |
 | 403 `API Key no autorizada para este tenant` | La key es de otro municipio | Revisá `GDI_BO_SCHEMA` |
 | 403 `NOT_ADMIN` | El usuario no tiene rol Administrador | Tiene que operar un administrador |
