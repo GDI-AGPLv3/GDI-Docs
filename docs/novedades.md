@@ -10,6 +10,29 @@ description: Novedades de GDI, mes por mes, con el link a la guía de cada funci
 
 Lo nuevo en GDI, mes por mes. Cada entrega tiene su nota completa en el [blog de Novedades](https://gdilatam.com/novedades) y cada novedad, el link a la guía que explica cómo se usa.
 
+<!-- BORRADOR (11/12/2026): Santiago lo revisa antes de publicar. Faltan las capturas y el link a la nota del blog de gdilatam.com. -->
+## 11 de diciembre de 2026: Licencias con firma «a cargo», revisor de firma y keys que maneja el municipio
+
+Diciembre 2026: un funcionario firma «a cargo» de la repartición de otro que está de licencia, un firmante elige quién revisa lo que le mandan a firmar, el administrador genera la key del GDI Sync y el BackOffice acepta solo keys de tipo BackOffice.
+
+- **Licencias: otro firma «a cargo» de la repartición** (Nueva funcionalidad). Cuando el titular de una repartición se va de licencia, el administrador pone a otra persona a cargo, en BackOffice › Organigrama. Los pedidos de firma del titular le llegan a esa persona. El documento lo dice: en la Municipalidad del Futuro, el PDF sale firmado por **María López · Secretario (A cargo) · Secretaría de Hacienda**. Cuando el titular vuelve, el administrador saca el «a cargo» y lo que no se firmó vuelve al titular. [Ver la guía](usuarios/documentos/a-cargo-temporalmente.md)
+
+    [CAPTURA: BackOffice › Organigrama, la repartición con el botón «Poner a alguien a cargo» y la marca «A cargo»]
+
+- **Revisor de firma: alguien lee el documento antes de que lo firmes** (Nueva funcionalidad). Si firmás muchos documentos, elegís hasta 5 personas que los revisen antes que vos. Tocás tu nombre, abajo a la izquierda, y en «Mi perfil» tocás **«Gestionar revisores de firma»**. Mientras nadie lo aprueba, el documento aparece **«En revisión»**, y lo podés firmar igual. El revisor aprueba o devuelve el documento: no firma y no sale en el PDF. Por ejemplo, en la Municipalidad del Futuro, Ana Gómez revisa lo que le mandan a firmar a Carlos Ruiz, secretario de Hacienda. Ana toca «Aprobar» y a Carlos le llega para firmar, con la marca «Revisado por Ana Gómez». [Ver la guía](usuarios/documentos/revisor-de-firma.md)
+
+    [CAPTURA: «Mi perfil», panel «Revisores de firma» con «Tus revisores» y el buscador «Sumar un revisor»]
+
+    [CAPTURA: Documentos › En proceso de firma, un documento con la etiqueta «En revisión»]
+
+- **La key del GDI Sync la genera el municipio** (Administración). Un administrador entra al BackOffice, en Sistema › Sync, y toca «Generar key del Sync». Le llega al mail un código de 6 números para confirmar. La pantalla muestra la key una sola vez: la copiás en la PC que guarda la copia del municipio. Si generás una nueva, la anterior deja de andar y todos los administradores reciben un mail. Las keys del Sync que ya andaban siguen andando. [Ver la guía](administradores/backups.md#paso-1-generar-la-key-del-sync)
+
+    [CAPTURA: BackOffice › Sistema › Sync, con el botón «Generar key del Sync»]
+
+- **Al BackOffice solo entran keys de tipo BackOffice** (Administración). Para operar el BackOffice por API, por ejemplo con un asistente de IA, hace falta una key de tipo **BackOffice**. Una key de tipo API, la del Gateway, ya no entra al BackOffice: la respuesta es un error 403. Si usabas una key de tipo API para el BackOffice, creá una nueva en BackOffice › API Keys › Nueva API Key, tipo «BackOffice (operar con IA)». Las keys de tipo API siguen andando en el Gateway, para documentos y expedientes. [Ver la guía](administradores/operar-por-api.md#paso-1-crear-la-api-key)
+
+    [CAPTURA: BackOffice › API Keys › Nueva API Key, con el tipo «BackOffice (operar con IA)» elegido]
+
 ## 27 de noviembre de 2026: Estado y cierre del expediente, Asistente de Búsqueda e Impresora GDI
 
 Noviembre 2026: estado y cierre del expediente con su Archivo, un Asistente de Búsqueda con chat, la Impresora GDI para mandar a GDI desde cualquier programa y el panel de atributos del expediente.
