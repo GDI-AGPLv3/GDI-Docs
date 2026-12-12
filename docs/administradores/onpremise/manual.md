@@ -1051,6 +1051,10 @@ set -a; . ./npm-admin.txt; set +a
 - **El `comm` del punto 3 lista algo** → el aviso de la versión dice qué valor lleva cada
   variable nueva. Agregala al `.env` con `nano .env` antes del punto 5. Si no lista nada, no hay
   variables nuevas.
+- **Lista `NOTARY_INTERNAL_HMAC_SECRET`** (instalaciones anteriores a la firma interna
+  obligatoria) → no la escribas a mano: `sudo ./scripts/generar-claves.sh` la genera y no toca
+  las claves que ya tienen valor. Después, `gdi up -d`. Sin ella, `gdi up -d` corta con `falta
+  NOTARY_INTERNAL_HMAC_SECRET en el .env` y no levanta nada (ver 14, Instalación).
 - **El `pull` falla a la mitad** (red, token vencido) → todavía no cambió nada que importe: los
   servicios siguen con la versión anterior. Repetí `gdi pull` hasta que termine. Si no se puede
   hoy, dejá todo como estaba: `docker run --rm <IMAGEN_INSTALADOR>:<la anterior> | tar x -C /opt/gdi`
@@ -1225,6 +1229,7 @@ Cuando la solución dice `gdi up -d`, es ese comando: un `restart` **no** relee 
 | Un servicio está `unhealthy` y no se reinicia solo (autoheal no reinicia), o llega el mail «INTENTO FALLIDO» (autoheal falla hace 15 min) | `autoheal` apagado (`AUTOHEAL_LABEL` cambiada, o parado), o el servicio está parado a mano, o Postgres no responde (en ese caso reiniciar no ayuda), o el proxy niega el reinicio (falta `scripts/autoheal-proxy.cfg` o es de una versión vieja) | Mientras tanto, `docker restart <contenedor>`. `gdi ps autoheal autoheal-proxy` (`autoheal` en `healthy`, `autoheal-proxy` en `Up`); `gdi logs --tail=30 autoheal`; `gdi logs --tail=30 autoheal-proxy` (un `403` en `/restart` = el proxy lo niega: actualizar la instalación y `gdi up -d autoheal-proxy`); `grep AUTOHEAL .env`. Si el log dice `unix socket` o `Could not resolve` → `gdi up -d autoheal-proxy autoheal`. Con la base caída, primero levantar la base |
 | Llega el mail «URGENTE: … se reinició 3 veces» (o, cada hora, «SIGUE EN BUCLE: … lleva N reinicios») | el servicio vuelve a colgarse después de cada reinicio: la causa no es un cuelgue pasajero | `gdi logs --tail=200 <servicio>` y `docker inspect --format '{{json .State.Health}}' <contenedor>`; si no se entiende, escribirle a GDI con ese log. No apagar `autoheal` para «callar» el aviso |
 | Un contenedor en `Restarting` | falta una variable del `.env` | `gdi logs <servicio>` dice cuál; completarla y `gdi up -d` |
+| Después de actualizar, `gdi up -d` corta con `required variable NOTARY_INTERNAL_HMAC_SECRET is missing a value: falta NOTARY_INTERNAL_HMAC_SECRET en el .env (correr scripts/generar-claves.sh)` y no levanta nada | desde esta versión la firma interna entre servicios es obligatoria: Notary corre en modo `prd` y exige esa clave, y un `.env` anterior no la tiene | `sudo ./scripts/generar-claves.sh` (agrega la que falta; las que ya tienen valor no se tocan) y después `gdi up -d` |
 | Fallan cosas sueltas (base, login) después de editar el `.env` desde Windows | fines de línea de Windows | `sed -i 's/\r$//' .env` y `gdi up -d` |
 
 ### Licencia
