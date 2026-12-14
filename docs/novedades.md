@@ -17,7 +17,6 @@ Diciembre 2026: un documento se relaciona con otros documentos oficiales, el PDF
 - **Documentos relacionados** (Nueva funcionalidad). Al redactar, en la caja «Relacionar documento», elegís los documentos oficiales con los que se relaciona el tuyo, hasta 30. Se ven en Previsualizar, en la firma y en el documento firmado, como «Relación con:» y «Relación desde:». Si podés abrir un documento firmado, podés abrir sus relacionados. Los reservados y los memos no se relacionan. Por ejemplo, en la Municipalidad del Futuro, Laura Méndez relaciona su informe con el decreto que llamó a licitación: quien abre el decreto ve «Relación desde:» con el informe. [Ver la guía](usuarios/documentos/documentos-relacionados.md)
 - **Importar un PDF de hasta 20 MB** (Mejora). Al importar un documento por pantalla, el PDF puede pesar hasta 20 MB (antes, 10 MB). [Ver la guía](usuarios/documentos/documento-importado.md)
 - **El Sync, con un agente de IA** (Administración). En BackOffice › Sistema › Sync, el bloque «Con un agente de IA» trae el texto para copiarle a un agente de IA en la PC del municipio, que instala y corre el Sync. La key no va en el texto: la pegás vos en el `.env`. [Ver la guía](administradores/backups.md#paso-2-obtener-el-cliente)
-- **Arreglos.** En Legajos, el filtro por familia ahora filtra. En el editor de documentos de texto, el botón de imagen aparece siempre.
 
 ## 11 de diciembre de 2026: Licencias con firma «a cargo», revisor de firma y keys que maneja el municipio
 
