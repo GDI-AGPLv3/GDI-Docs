@@ -19,11 +19,11 @@ Diciembre 2026: un funcionario firma «a cargo» de la repartición de otro que 
 
     [CAPTURA: BackOffice › Organigrama, la repartición con el botón «Poner a alguien a cargo» y la marca «A cargo»]
 
-- **Revisor de firma: alguien lee el documento antes de que lo firmes** (Nueva funcionalidad). Si firmás muchos documentos, elegís hasta 5 personas que los revisen antes que vos. Tocás tu nombre, abajo a la izquierda, y en «Mi perfil» tocás **«Gestionar revisores de firma»**. Mientras nadie lo aprueba, el documento aparece **«En revisión»**, y lo podés firmar igual. El revisor aprueba o devuelve el documento: no firma y no sale en el PDF. Por ejemplo, en la Municipalidad del Futuro, Ana Gómez revisa lo que le mandan a firmar a Carlos Ruiz, secretario de Hacienda. Ana toca «Aprobar» y a Carlos le llega para firmar, con la marca «Revisado por Ana Gómez». [Ver la guía](usuarios/documentos/revisor-de-firma.md)
+- **Revisor de firma: alguien lee el documento antes de que lo firmes** (Nueva funcionalidad). Si firmás muchos documentos, elegís hasta 5 personas que los revisen antes que vos. Tocás tu nombre, abajo a la izquierda, y en «Mi perfil» tocás **«Gestionar revisores de firma»**. Mientras nadie lo aprueba, el documento está en «A mi firma» con la etiqueta **«En revisión»**, y lo podés firmar igual. El revisor aprueba o devuelve el documento: no firma y no sale en el PDF. Por ejemplo, en la Municipalidad del Futuro, Ana Gómez revisa lo que le mandan a firmar a Carlos Ruiz, secretario de Hacienda. Ana toca «Aprobar» y a Carlos le llega para firmar, con la marca «Revisado por Ana Gómez». [Ver la guía](usuarios/documentos/revisor-de-firma.md)
 
     [CAPTURA: «Mi perfil», panel «Revisores de firma» con «Tus revisores» y el buscador «Sumar un revisor»]
 
-    [CAPTURA: Documentos › En proceso de firma, un documento con la etiqueta «En revisión»]
+    [CAPTURA: Documentos › A mi firma, un documento con las etiquetas «Firmar ahora» y «En revisión · Ana Gómez»]
 
 - **La key del GDI Sync la genera el municipio** (Administración). Un administrador entra al BackOffice, en Sistema › Sync, y toca «Generar key del Sync». Le llega al mail un código de 6 números para confirmar. La pantalla muestra la key una sola vez: la copiás en la PC que guarda la copia del municipio. Si generás una nueva, la anterior deja de andar y todos los administradores reciben un mail. Las keys del Sync que ya andaban siguen andando. [Ver la guía](administradores/backups.md#paso-1-generar-la-key-del-sync)
 

@@ -18,12 +18,14 @@ La revisión **no es una firma**. No sale en el PDF, no lleva sello y no usa cer
 
 Los revisores los elegís vos, en tu cuenta. El administrador no los carga.
 
-1. Tocá tu nombre, abajo a la izquierda.
-2. Buscá el bloque **Revisores de mi firma**.
-3. Sumá a las personas que quieras. Podés elegir **hasta 5**.
-4. Guardá.
+1. Tocá tu nombre, abajo a la izquierda. Se abre tu perfil.
+2. En la tarjeta **Revisores de mi firma**, tocá **Gestionar revisores de firma**. A la derecha se abre el panel **Revisores de firma**.
+3. En **Sumar un revisor**, buscá a la persona por su nombre y tocá **Agregar**. Podés elegir **hasta 5**.
+4. Los cambios se guardan solos. Tocá **Listo** para cerrar.
 
-Para sacar a alguien, entrás al mismo bloque y lo quitás.
+En **Tus revisores** ves a quiénes elegiste. Para sacar a alguien, tocá **Quitar** al lado de su nombre.
+
+Más abajo, **Revisás la firma de** te muestra de quiénes sos revisor. Esa lista es solo para leer: la arma cada firmante.
 
 !!! warning "Los revisores también ven los documentos reservados"
     Tus revisores ven todo lo que te mandan a firmar, incluso los documentos de tipo reservado. Los ven solo mientras les toca revisar.
@@ -41,7 +43,7 @@ Al abrirlo, lo ve como siempre, pero en vez de **Firmar** tiene dos botones:
 
 | Botón | Qué hace |
 |-------|----------|
-| **Aprobar** | Da el documento por revisado. Le aparece al firmante para firmar, con la marca **Revisado por** y el nombre del revisor |
+| **Aprobar** | Da el documento por revisado. Al firmante se le va la etiqueta **En revisión** y le aparece la marca **Revisado por**, con el nombre del revisor |
 | **Devolver** | Hay que escribir el motivo. El documento vuelve a quien lo creó, igual que un [rechazo](rechazar-y-subsanar.md). Esa persona lee, por ejemplo, «Devuelto por Ana Gómez (revisora de Carlos Ruiz)» |
 
 Si el firmante tiene varios revisores, **alcanza con que apruebe uno**. A los demás el documento les desaparece de la lista.
@@ -54,14 +56,15 @@ El revisor ve el documento **solo mientras le toca revisar**. No lo encuentra en
 
 ## Qué ve el firmante
 
-Mientras el documento está en revisión, no aparece en **A mi firma**. Lo ves en **En proceso de firma**, con la etiqueta **En revisión**.
+El documento te aparece en **A mi firma** desde el primer momento, como cualquier otro. Mientras nadie lo aprobó, lleva 2 etiquetas: **Firmar ahora** y **En revisión**, con el nombre de tus revisores. Por ejemplo: **En revisión · Ana Gómez o Luis Pérez**.
 
-**Podés firmarlo sin esperar.** Abrilo y firmalo como siempre. La revisión no te frena.
+**Podés firmarlo sin esperar.** Al abrirlo ves el aviso «En revisión por Ana Gómez o Luis Pérez. Podés firmar igual» y el botón **Firmar** de siempre. La revisión no te frena.
 
-Cuando un revisor lo aprueba, pasa a **A mi firma** para firmar, con la marca **Revisado por** y quién lo revisó.
+Cuando un revisor lo aprueba, se va la etiqueta **En revisión** y aparece la marca **Revisado por**, con quién lo revisó y cuándo. Por ejemplo: **Revisado por Ana Gómez, 03/12 10:15**.
 
-!!! info "La firma en tanda no incluye los documentos en revisión"
-    Si firmás varios documentos juntos, los que están **En revisión** no entran en la tanda. Esos los firmás de a uno, o esperás que los aprueben.
+Si lo firmaste antes de que lo aprueben, en la caja **Firmantes** queda la marca **Firmó sin esperar la revisión**.
+
+Los documentos en revisión cuentan en todos lados igual que los demás: en **Esperando tu firma** del Inicio, en el número del menú, en la firma en tanda y en el celular.
 
 ---
 
@@ -78,7 +81,7 @@ Cuando un revisor lo aprueba, pasa a **A mi firma** para firmar, con la marca **
 ## Preguntas frecuentes
 
 **¿Puedo firmar sin esperar al revisor?**
-Sí. Lo ves en **En proceso de firma** como **En revisión** y lo podés firmar igual.
+Sí. Lo ves en **A mi firma** con la etiqueta **En revisión** y lo podés firmar igual, también en tanda.
 
 **¿La revisión sale en el PDF?**
 No. La revisión no es una firma: no lleva sello ni aparece en el documento firmado.
