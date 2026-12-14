@@ -45,19 +45,20 @@ de endpoints actual.
 ## Paso 1: crear la API Key
 
 1. En el BackOffice, entrá a **API Keys** → **Nueva API Key**.
-2. Tipo **API**. Nombre que identifique el uso, por ejemplo *"Asistente IA — Ana Pérez"*.
+2. Tipo **BackOffice (operar con IA)**. Nombre que identifique el uso, por ejemplo
+   *"Asistente IA — Ana Pérez"*. Una key de otro tipo (API, TAD) no entra al BackOffice.
 3. Poné **fecha de vencimiento** (recomendado: 90 días). Si la key se filtra, vence sola.
 4. Copiá la key (`sk-gdi-…`): **se muestra una sola vez**. Guardala en un gestor de
    contraseñas.
 5. Abrí la key recién creada y, en **Usuarios autorizados**, agregate **a vos mismo**.
    Sin este paso la API responde *"Usuario no autorizado para esta API Key"*.
 
-!!! danger "Una API Key abre más que el BackOffice"
-    La misma key sirve también para la [API del Gateway](../desarrollo/gateway/autenticacion.md)
-    (documentos y expedientes) con los usuarios que autorices en ella. Por eso:
+!!! danger "Esta key administra tu municipio"
+    Una key de tipo BackOffice solo sirve para el BackOffice: no abre la
+    [API del Gateway](../desarrollo/gateway/autenticacion.md) (documentos y expedientes). Pero
+    quien la tenga puede hacer todo lo que hace un administrador. Por eso:
 
-    - Creá una key **exclusiva** para el asistente, autorizá **solo a tu usuario** y no la
-      reutilices para otras integraciones.
+    - Creá una key **exclusiva** para el asistente y autorizá **solo a tu usuario**.
     - **Desactivala** cuando no la uses y borrala si dejás el cargo.
     - Nunca la pegues en documentos compartidos, mails ni capturas de pantalla.
 
@@ -128,6 +129,7 @@ tabla de errores y le explica a Claude qué revisar; los más comunes:
 | `NOT_ADMIN` | El `GDI_BO_USER_ID` no es de un administrador |
 | `API Key no autorizada para este tenant` | `GDI_BO_SCHEMA` no corresponde a tu municipio |
 | `API Key desactivada` / `expirada` | Generá una nueva (paso 1) |
+| `API_KEY_TYPE_NOT_ALLOWED` | La key no es de tipo BackOffice. Creá una de ese tipo (paso 1) |
 
 ---
 

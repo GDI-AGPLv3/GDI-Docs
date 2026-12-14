@@ -137,6 +137,8 @@ nav:
           - Previsualizar Documento: usuarios/documentos/previsualizar-documento.md
           - Proceso de Firma: usuarios/documentos/proceso-de-firma.md
           - Firmar con Token (FirmadorGDI): usuarios/documentos/firmar-con-token.md
+          - Revisor de Firma: usuarios/documentos/revisor-de-firma.md
+          - "Licencias: a cargo temporalmente": usuarios/documentos/a-cargo-temporalmente.md
           - Rechazar y Subsanar: usuarios/documentos/rechazar-y-subsanar.md
       - Expedientes:
           - usuarios/expedientes/index.md
