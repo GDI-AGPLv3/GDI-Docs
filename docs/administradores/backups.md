@@ -51,6 +51,8 @@ Para activar Sync necesitás una **key del Sync**, distinta de las claves de API
 3. Te llega un **código de 6 números** a tu mail. Pegalo en la pantalla. Vale 10 minutos.
 4. La pantalla te muestra **una sola vez** el bloque para el `.env`: la **key** (empieza con `sk-gdi-...`) y la **URL del Gateway**. Copialo y guardalo.
 
+![BackOffice › Sync, con el botón «Generar key del Sync»](../usuarios/capturas/novedades-1112-sync-generar-key.png)
+
 Ejemplo: Ana Prueba, administradora de la Municipalidad del Futuro, cambia la PC del archivo. Entra a Sistema › Sync, toca «Generar una nueva», copia el bloque y lo pega en el `.env` de la PC nueva. La PC vieja deja de poder bajar datos en el acto.
 
 !!! info "Una sola key por municipio"
@@ -99,6 +101,17 @@ Opcionalmente podés cambiar donde se guarda la copia:
     La key del Sync da acceso de lectura a toda la información de tu municipio. Tratala como una contraseña: no la compartas ni la subas a repositorios públicos. Si se perdió o la viste donde no debía estar, generá una nueva en Sistema › Sync: la anterior deja de andar en el acto.
 
 ---
+
+### Ver quién usó la key
+
+Con el Sync activo, la pantalla **Sistema › Sync** muestra el **Estado**, el **Último acceso del Sync** y desde qué IP fue.
+
+Más abajo, **Últimos accesos con la key** lista cada vez que una PC bajó datos en los últimos 30 días: **Día**, **Horario**, IP, **Programa**, cuántos **Pedidos** hizo y **Qué bajó**.
+
+- Si la copia se hace todos los días, vas a ver una fila por día. Si falta un día, la PC no corrió el programa.
+- Si ves una IP que no conocés, generá una key nueva: la anterior deja de andar en el acto.
+- Para que la key ande solo desde la PC del municipio, cargá su IP en **IP permitida** (botón **Cargar IP**). Podés poner varias, separadas por coma. Para confirmar, te llega un código de 6 números al mail.
+- **Apagar el Sync** corta la key. Para volver a usarlo, generás una nueva.
 
 ## Uso cotidiano
 
