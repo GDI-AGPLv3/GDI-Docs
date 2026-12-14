@@ -81,6 +81,15 @@ Hay dos formas de bajarlo, y **no dan lo mismo**:
 
 Necesitás tener **Python 3.8 o superior** instalado. No requiere instalar ninguna librería adicional.
 
+!!! tip "Con un agente de IA"
+    Si en la PC del municipio usás un agente de IA que trabaja en la terminal, el BackOffice te da el texto listo para pegarle. En **Sistema › Sync**, en la tarjeta **«Instalar en la PC»**, abajo de los pasos, está el bloque **«Con un agente de IA»** con el botón **Copiar**. Se ve con el Sync activo y sin activar.
+
+    El texto le pide al agente que revise que haya Python 3.8 o más nuevo, que baje el cliente en la carpeta que le digas, que arme el `.env` con la URL del Gateway del municipio, que corra el Sync y lo programe una vez por día dentro del horario permitido, y que al final te informe qué copió y dónde.
+
+    **El texto no trae la key.** El agente te pide que la pegues vos en el `.env` y solo revisa que esté cargada, sin mostrarla. No le pases la key por el chat.
+
+    Ejemplo: Ana Prueba, administradora de la Municipalidad del Futuro, toca **Copiar**, pega el texto en el agente de la PC del archivo y, cuando el agente se lo pide, pega la key en el `.env`. El agente corre la primera copia y la deja programada para todos los días.
+
 ### Paso 3 — Configurar las credenciales
 
 Dentro de la carpeta, copia el archivo `config.example.env` a un nuevo archivo llamado **`.env`** y pegá el bloque que te mostró el BackOffice al generar la key:

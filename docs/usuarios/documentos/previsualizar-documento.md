@@ -79,6 +79,7 @@ El panel lateral en la previsualización es de **solo lectura** y muestra un res
 | **Tipo de documento** | Nombre del tipo seleccionado (ej: "Informe") | No |
 | **Firmantes** | Lista de firmantes con indicador de numerador | No |
 | **Propuesto para vincular a** | Expedientes propuestos para vinculación | No |
+| **Relación con:** | Documentos oficiales relacionados con el borrador, con la cantidad y el link a cada uno. Solo aparece si el borrador tiene relacionados. Ver [Documentos relacionados](documentos-relacionados.md) | No |
 
 ### Firmantes en la previsualización
 
