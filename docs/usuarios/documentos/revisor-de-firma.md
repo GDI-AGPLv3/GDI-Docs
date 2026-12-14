@@ -23,6 +23,10 @@ Los revisores los elegís vos, en tu cuenta. El administrador no los carga.
 3. En **Sumar un revisor**, buscá a la persona por su nombre y tocá **Agregar**. Podés elegir **hasta 5**.
 4. Los cambios se guardan solos. Tocá **Listo** para cerrar.
 
+![Tu perfil, con el botón «Gestionar revisores de firma»](../capturas/novedades-1112-perfil-gestionar-revisores.png)
+
+![Panel «Revisores de firma»: Ana Gómez en «Tus revisores» y el buscador «Sumar un revisor»](../capturas/novedades-1112-panel-revisores-de-firma.png)
+
 En **Tus revisores** ves a quiénes elegiste. Para sacar a alguien, tocá **Quitar** al lado de su nombre.
 
 Más abajo, **Revisás la firma de** te muestra de quiénes sos revisor. Esa lista es solo para leer: la arma cada firmante.
@@ -57,6 +61,8 @@ El revisor ve el documento **solo mientras le toca revisar**. No lo encuentra en
 ## Qué ve el firmante
 
 El documento te aparece en **A mi firma** desde el primer momento, como cualquier otro. Mientras nadie lo aprobó, lleva 2 etiquetas: **Firmar ahora** y **En revisión**, con el nombre de tus revisores. Por ejemplo: **En revisión · Ana Gómez o Luis Pérez**.
+
+![A mi firma: un informe con las etiquetas «Firmar ahora» y «En revisión · Ana Gómez»](../capturas/novedades-1112-a-mi-firma-en-revision.png)
 
 **Podés firmarlo sin esperar.** Al abrirlo ves el aviso «En revisión por Ana Gómez o Luis Pérez. Podés firmar igual» y el botón **Firmar** de siempre. La revisión no te frena.
 
