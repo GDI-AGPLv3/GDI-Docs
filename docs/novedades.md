@@ -10,10 +10,9 @@ description: Novedades de GDI, mes por mes, con el link a la guía de cada funci
 
 Lo nuevo en GDI, mes por mes. Cada entrega tiene su nota completa en el [blog de Novedades](https://gdilatam.com/novedades) y cada novedad, el link a la guía que explica cómo se usa.
 
-<!-- BORRADOR (11/12/2026): Santiago lo revisa antes de publicar. Falta el link a la nota del blog de gdilatam.com. -->
 ## 11 de diciembre de 2026: Licencias con firma «a cargo», revisor de firma y keys que maneja el municipio
 
-Diciembre 2026: un funcionario firma «a cargo» de la repartición de otro que está de licencia, un firmante elige quién revisa lo que le mandan a firmar, el administrador genera la key del GDI Sync y el BackOffice acepta solo keys de tipo BackOffice.
+Diciembre 2026: un funcionario firma «a cargo» de la repartición de otro que está de licencia, un firmante elige quién revisa lo que le mandan a firmar, el administrador genera la key del GDI Sync y el BackOffice acepta solo keys de tipo BackOffice. [Leer la nota en el blog](https://gdilatam.com/novedades/2026-12-licencias-revisor-de-firma-key-del-sync).
 
 - **Licencias: otro firma «a cargo» de la repartición** (Nueva funcionalidad). Cuando el titular de una repartición se va de licencia, el administrador pone a otra persona a cargo, en BackOffice › Organigrama. Los pedidos de firma del titular le llegan a esa persona. El documento lo dice: en la Municipalidad del Futuro, Ana López, secretaria de Hacienda, se va de licencia y María Rodríguez queda a cargo: el PDF sale firmado por **María Rodríguez · Secretario (A cargo) · Secretaría de Hacienda**. Cuando el titular vuelve, el administrador saca el «a cargo» y lo que no se firmó vuelve al titular. [Ver la guía](usuarios/documentos/a-cargo-temporalmente.md)
 
