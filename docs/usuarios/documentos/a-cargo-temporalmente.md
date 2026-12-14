@@ -45,7 +45,9 @@ Para terminar, tocá **Sacar «a cargo»**. GDI te dice cuántos pedidos volvier
 - En la caja **Firmantes** del documento se lee **en reemplazo de Juan Pérez**.
 - Lo que firma por la repartición queda guardado en esa repartición, no en la suya.
 
-Si María también tiene que firmar el mismo documento por su propia repartición, aparece **2 veces** en la lista de firmantes: una por Gobierno y otra por Hacienda. Firma primero una y después la otra.
+Si María también tiene que firmar el mismo documento por su propia repartición, aparece **2 veces** en la lista de firmantes: una por Gobierno y otra por Hacienda. Son 2 firmas distintas.
+
+Si le tocan las 2 a la vez, al tocar **Firmar** GDI le pregunta **Vas a firmar como:** y le muestra las 2 opciones. Por ejemplo, «Secretario · Secretaría de Hacienda — en reemplazo de Juan Pérez». Elige una, firma, y después firma la otra. En la firma en tanda no hay pregunta: firma primero la que está antes en la lista.
 
 Si la fecha **Hasta** ya pasó, el cartel lo avisa. Si la licencia terminó, avisale al administrador para que saque el «a cargo».
 
@@ -61,7 +63,7 @@ Si la fecha **Hasta** ya pasó, el cartel lo avisa. Si la licencia terminó, avi
 
 ## Qué ven los demás
 
-Al elegir firmantes, si alguien está de licencia, el buscador avisa: «Juan Pérez está de licencia. Firma en su lugar María López (Secretaría de Hacienda)». Se lo puede elegir igual: al guardar, el pedido le llega a María.
+Al elegir firmantes, Juan Pérez aparece en el buscador como siempre y se lo puede elegir. Mientras está de licencia, el pedido le llega a María. En la caja **Firmantes** del documento se lee **en reemplazo de Juan Pérez**.
 
 ---
 
