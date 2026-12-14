@@ -22,6 +22,8 @@ Cuando el titular de una repartición se va de licencia, el municipio designa a 
 
 Al confirmar, GDI te dice cuántos pedidos de firma pasaron a esa persona. En el árbol de reparticiones aparece la marca **A cargo**.
 
+![BackOffice › Organigrama: Hacienda con la marca «A cargo» y «A cargo temporalmente: María Rodríguez»](../capturas/novedades-1112-organigrama-a-cargo.png)
+
 Para terminar, tocá **Sacar «a cargo»**. GDI te dice cuántos pedidos volvieron al titular.
 
 !!! info "Lo que la persona a cargo conserva"
