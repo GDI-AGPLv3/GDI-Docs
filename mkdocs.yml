@@ -135,6 +135,7 @@ nav:
           - Documento tipo NOTA: usuarios/documentos/documento-nota.md
           - Documento FFCC (Formulario Controlado): usuarios/documentos/documento-ffcc.md
           - Previsualizar Documento: usuarios/documentos/previsualizar-documento.md
+          - Documentos Relacionados: usuarios/documentos/documentos-relacionados.md
           - Proceso de Firma: usuarios/documentos/proceso-de-firma.md
           - Firmar con Token (FirmadorGDI): usuarios/documentos/firmar-con-token.md
           - Revisor de Firma: usuarios/documentos/revisor-de-firma.md
