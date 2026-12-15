@@ -10,6 +10,10 @@ Un legajo es una ficha digital que agrupa campos de datos verificables sobre un 
 
 El listado muestra cada legajo como una **card** con la siguiente información en una sola fila: código de familia, nombre del legajo, estado, número oficial (con botón para copiar), próxima fecha de vencimiento (en amarillo si vence en 30 días o menos) y fecha de última actualización. Si el legajo tiene un resumen generado por IA, aparece en itálica debajo del nombre.
 
+### Filtro por familia
+
+Al elegir una familia arriba del listado, la lista muestra solo los legajos de esa familia y el total baja. Ejemplo: en la **Municipalidad del Futuro** hay 120 legajos, 30 de la familia *Ordenanzas*. Elegís *Ordenanzas* y quedan 30.
+
 ### Filtro «Estado»
 
 El filtro **Estado** del listado muestra los estados de la familia que elegiste. Cada familia tiene los suyos (ver [Estados de un legajo](#estados-de-un-legajo)). Si no elegiste ninguna familia, muestra los estados de todas las familias que podés ver, juntos.

@@ -57,13 +57,13 @@ La zona central muestra el título **"Importar PDF"** con el texto descriptivo: 
 | Propiedad | Valor |
 |-----------|-------|
 | **Formato aceptado** | PDF únicamente |
-| **Tamaño máximo** | 10 MB |
+| **Tamaño máximo** | 20 MB |
 | **Drag & drop** | Sí (arrastrar archivo desde el explorador de archivos) |
 | **Click para seleccionar** | Sí (abre el selector de archivos del sistema operativo) |
 | **Icono** | Flecha de carga (upload) |
 | **Texto principal** | *"Arrastra un archivo PDF aquí"* |
 | **Texto secundario** | *"o haz clic para seleccionar"* |
-| **Indicador de límite** | *"Máximo 10 MB"* |
+| **Indicador de límite** | *"Máximo 20 MB"* |
 
 Mientras se sube el archivo, la pantalla muestra *"Subiendo PDF... N%"* y después *"Procesando PDF..."*.
 
@@ -97,7 +97,7 @@ Algunos tipos de documento importado aceptan **archivos adjuntos**: planillas, f
 |-----------|-------|
 | **Formatos** | PDF, Excel, Word, ODT/ODS, CSV, TXT, imágenes o DXF |
 | **Tamaño por archivo** | Hasta 10 MB |
-| **Tamaño total** | Hasta 10 MB entre todos los adjuntos del documento |
+| **Tamaño total** | Hasta 10 MB entre todos los adjuntos del documento. Además, el PDF principal más los adjuntos no pueden pasar de 25 MB |
 | **Cantidad** | Hasta 10 adjuntos por documento. Al llegar al tope, la zona dice *"Alcanzaste el máximo de adjuntos"* |
 
 Cada adjunto de la lista tiene un botón para descargarlo y otro para quitarlo.
@@ -251,8 +251,8 @@ Guarda automáticamente y navega a la vista previa del documento en formato PDF.
 
 ## Preguntas frecuentes
 
-??? question "Qué pasa si el archivo PDF supera los 10 MB?"
-    El sistema no permite cargar archivos que excedan el límite de 10 MB. Muestra el aviso *"El archivo pesa N MB y el máximo es 10 MB."* Se debe reducir el tamaño del archivo (por ejemplo, comprimiendo imágenes o eliminando páginas innecesarias) antes de intentar subirlo nuevamente.
+??? question "¿Qué pasa si el archivo PDF supera los 20 MB?"
+    El sistema no permite cargar archivos que excedan el límite de 20 MB. Muestra el aviso *"El archivo pesa N MB y el máximo es 20 MB."* Se debe reducir el tamaño del archivo (por ejemplo, comprimiendo imágenes o eliminando páginas innecesarias) antes de intentar subirlo nuevamente.
 
 ??? question "Puedo reemplazar el PDF después de cargarlo?"
     Sí, con el botón **"Reemplazar PDF"**, mientras el documento está en edición o rechazado. Ver [Reemplazar el PDF](#reemplazar-el-pdf).
