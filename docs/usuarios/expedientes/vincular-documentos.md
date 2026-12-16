@@ -163,6 +163,17 @@ Más abajo se configuran los **Firmantes** y, cuando todo está listo, se presio
 !!! warning "El expediente de origen no se puede quitar"
     Cuando el documento se crea **desde el expediente** (pestaña "Nuevo Documento"), el expediente de origen queda fijo en la lista: no se puede quitar ni se pueden agregar otros. Lo único que se puede cambiar es el checkbox.
 
+#### Documentos reservados
+
+Si creás un documento **reservado** desde **Documentos › Crear documento**, la caja **«Proponer vinculación»** aparece gris, con el texto *«No disponible para reservados»*. No se puede elegir un expediente desde ahí.
+
+Un documento reservado solo puede ir dentro de un expediente reservado. Tenés dos caminos:
+
+- **Crearlo desde el expediente reservado**, con **Vincular › Nuevo Documento**. El expediente ya viene cargado y fijo.
+- **Vincularlo cuando ya está firmado**, desde el expediente reservado.
+
+Si un borrador reservado ya tenía un expediente propuesto, lo seguís viendo y lo podés quitar, pero no podés agregar otro.
+
 ### 3. Confirmación en el paso de firma
 
 ![Firma con vinculacion automatica](../capturas/firmar-vinculacion-automatica.png)
