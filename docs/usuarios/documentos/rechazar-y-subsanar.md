@@ -93,7 +93,7 @@ Comenzar proceso de firma (nuevo ciclo)
 
 | Estado | Descripción | Editable |
 |--------|-------------|:--------:|
-| **En proceso de firma** | Estado previo al rechazo. Los firmantes van firmando en orden | No |
+| **En proceso de firma** | Estado previo al rechazo. Cada firmante firma cuando le toca | No |
 | **Rechazado** | El documento fue devuelto para correcciones. Todas las firmas se eliminaron | Sí |
 | **En edición** | Después de editar el documento rechazado, vuelve a este estado | Sí |
 | **En proceso de firma** | Al reenviar a firma, se reinicia el ciclo completo | No |
