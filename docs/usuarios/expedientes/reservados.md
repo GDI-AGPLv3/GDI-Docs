@@ -76,6 +76,8 @@ Ser del sector que lo firmó o tener permiso de búsqueda global **no alcanza**.
 
 Un documento reservado **solo puede ir dentro de un expediente reservado**. Por eso, al vincular documentos en un expediente que **no** es reservado, los documentos reservados directamente no aparecen en el buscador (ver [Vincular Documentos](vincular-documentos.md)).
 
+Al redactar un documento reservado, las cajas **«Proponer vinculación»** y **«Relacionar documento»** aparecen grises, con el texto *«No disponible para reservados»*. Para sumarlo a un expediente reservado, ver [Documentos reservados](vincular-documentos.md#documentos-reservados).
+
 ---
 
 ## Reservados e inteligencia artificial
