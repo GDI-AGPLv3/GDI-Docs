@@ -228,7 +228,11 @@ El pedido típico es *"habilitá Acta para Tránsito"*. Hay 3 casos; **siempre l
      `enabled_sector_ids` (solo los IDs).
 3. **Si el admin quiere restringir** (*"que Acta la use solo Legales"*): es una restricción ⚠️.
    Mostrale cuántos sectores lo usan hoy y cuáles lo van a seguir usando, y pedí un "sí" claro.
-4. Volvé a leer el tipo y mostrá cómo quedó.
+4. **El admin nombra reparticiones; la API habilita sectores.** Si dice *"para Legales"*,
+   buscá la repartición (`GET /admin/departments`, por nombre o sigla) y sus sectores.
+   Preguntale cuáles entran: ¿solo la MESA o también el sector privado del titular (PRIV)?
+   Si restringís a la MESA sola, avisale que el titular, desde su sector privado, deja de poder usarlo.
+5. Volvé a leer el tipo y mostrá cómo quedó.
 
 ### Habilitar un tipo de documento del catálogo global
 
@@ -247,7 +251,8 @@ El pedido típico es *"habilitá Acta para Tránsito"*. Hay 3 casos; **siempre l
 
 ### ¿Qué tipos de documento puede usar un sector?
 
-No hay un pedido directo. Recorré los tipos activos:
+No hay un pedido directo: lleva **una llamada por tipo** (con 50 tipos, casi un minuto, cerca del
+tope de 60 pedidos por minuto). Avisale al admin que tarda. Recorré los tipos activos:
 
 1. `GET /admin/document-types` → los activos.
 2. Por cada uno, `GET /admin/document-types/{id}` (de a uno por segundo): el sector puede usarlo si
@@ -263,7 +268,11 @@ pedí las tablas explícitamente:
 GET /admin/audit?tables=departments&tables=sectors&tables=ranks&tables=users&tables=user_roles&tables=user_seals&tables=user_sector_permissions&from=2026-01-01&to=2026-01-07&limit=500
 ```
 
-- `from` / `to` en formato `AAAA-MM-DD`, ambos incluidos.
+- `from` / `to` en formato `AAAA-MM-DD`, ambos incluidos. *"Últimos 7 días"* = `from` hace 7 días
+  y `to` hoy (decí las fechas que usaste).
+- **Qué no registra:** la auditoría cubre el organigrama y las personas (las 7 tablas de arriba).
+  Los cambios en tipos de documento, tipos de expediente, API Keys y configuración **no quedan
+  ahí**. Si el admin pide "todo", decíselo: no contestes "esto es todo lo que cambió".
 - La respuesta viene en `items` (y `total`). En cada uno: `author_name` / `author_email` (quién),
   la tabla, la acción, `changed_fields` y `changes` (antes → después).
 - `auth_source` dice desde dónde: `jwt` = desde la pantalla; `api_key` = por API (una IA o una
