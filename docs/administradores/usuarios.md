@@ -198,7 +198,7 @@ Lista de sectores adicionales a los que el usuario tiene acceso, además de su s
 !!! info "Antes se llamaban «Búsqueda global»"
     Son los mismos permisos de siempre, con otro nombre. El nombre nuevo dice lo que hacen: no solo dejan encontrar, también dejan abrir.
 
-Sin el permiso **Archivo**, nadie ve un expediente cerrado: ni el sector que lo administraba ni quienes trabajaron en él, tampoco por número. Dáselo a quien tenga que consultar o reabrir expedientes terminados (por ejemplo, la persona a cargo del archivo de Mesa de Entradas). Si se lo sacás, deja de ver los cerrados desde ese mismo momento.
+Sin el permiso **Archivo**, un expediente cerrado lo puede leer solo el sector que lo administraba cuando se cerró, que lo encuentra con el buscador. No lo puede reabrir. Quienes trabajaron en él desde otro sector no lo ven. Dáselo a quien tenga que consultar los cerrados de todo el municipio o reabrirlos (por ejemplo, la persona a cargo del archivo de Mesa de Entradas). Si se lo sacás, deja de ver los cerrados de los demás sectores desde ese mismo momento.
 
 !!! warning "Reservados cerrados"
     Un expediente [reservado](reservados.md) cerrado lo ve solo quien tiene el permiso **Archivo** y además es **titular de la repartición que lo cerró**. Un titular sin este permiso no encuentra los reservados que cerró su repartición. Y alguien con el permiso que no es el titular, tampoco.

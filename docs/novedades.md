@@ -10,6 +10,16 @@ description: Novedades de GDI, mes por mes, con el link a la guía de cada funci
 
 Lo nuevo en GDI, mes por mes. Cada entrega tiene su nota completa en el [blog de Novedades](https://gdilatam.com/novedades) y cada novedad, el link a la guía que explica cómo se usa.
 
+## 16 de diciembre de 2026: un buscador que entiende más y los expedientes archivados de tu sector
+
+Diciembre 2026: el Asistente de Búsqueda entiende números a medias, fechas y plurales, te lleva directo a las pantallas y te dice por qué no podés abrir un expediente. Además, cada sector puede leer los expedientes que archivó.
+
+- **Buscá un número como te salga** (Mejora). El Asistente de Búsqueda encuentra el expediente aunque escribas el número sin los ceros, con espacios o solo el número y el año. Por ejemplo, en la Municipalidad del Futuro, `EE 2026 414` y `414/2026` encuentran `EE-2026-000414-MUNDEV-HABI`. [Ver la guía](usuarios/busqueda/buscador-general.md#que-podes-escribir)
+- **Buscá por fecha, en singular o en plural** (Mejora). Si escribís `16/12/2026`, la lista trae los expedientes creados y los documentos firmados ese día que podés ver. *«Subsidios»* también encuentra *«subsidio»*. Si parece un error de tipeo, el chat te pregunta *«¿Quisiste decir…?»*. [Ver la guía](usuarios/busqueda/buscador-general.md#una-fecha)
+- **Escribí la acción y entrá directo** (Nueva funcionalidad). Escribís *«crear nota»* o *«mis expedientes»* y arriba de los resultados aparece un botón que te lleva a esa pantalla. [Ver la guía](usuarios/busqueda/buscador-general.md#atajos-a-pantallas)
+- **Si no lo podés abrir, te dice por qué** (Mejora). Un expediente de otro sector sale como una ficha con candado, que dice qué sector lo tiene y qué pedirle. Los reservados que no podés ver no aparecen nunca. Y cuando no hay resultados, el chat te sugiere qué probar. [Ver la guía](usuarios/busqueda/buscador-general.md#ficha-lo-que-no-podes-abrir)
+- **Tu sector lee los expedientes que archivó** (Nueva funcionalidad). El sector que administraba un expediente cuando se cerró lo encuentra en Expedientes, por número o por texto, con la marca **Archivado**, y lo lee completo. Para reabrirlo hace falta el permiso **Archivo**. Por ejemplo, Ana, de Habilitaciones, busca un expediente que su sector cerró y lee sus documentos. [Ver la guía](usuarios/expedientes/archivo.md)
+
 ## 14 de diciembre de 2026: Documentos relacionados, PDF importado de hasta 20 MB y el Sync con un agente de IA
 
 Diciembre 2026: un documento se relaciona con otros documentos oficiales, el PDF importado sube a 20 MB y el BackOffice da el texto para que un agente de IA instale el GDI Sync.

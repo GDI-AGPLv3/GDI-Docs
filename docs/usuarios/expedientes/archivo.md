@@ -8,10 +8,14 @@ No es una oficina ni un sector: el expediente no se mueve a ningún lado. El Arc
 
 ## Quién lo ve
 
-Solo las personas que tienen el permiso **Archivo**. Lo da el administrador del municipio en el BackOffice, en la ficha del usuario (ver [Usuarios](../../administradores/usuarios.md#permisos-para-ver)).
+La pantalla **Archivo** la ven solo las personas que tienen el permiso **Archivo**. Lo da el administrador del municipio en el BackOffice, en la ficha del usuario (ver [Usuarios](../../administradores/usuarios.md#permisos-para-ver)).
 
 - Con el permiso, ves en el menú la opción **Archivo** y encontrás **todos** los cerrados del municipio, de cualquier secretaría.
-- Sin el permiso, no ves la opción en el menú y un expediente cerrado no aparece en ningún buscador, tampoco con el número exacto. Pasa lo mismo con el sector que lo administraba y con quienes trabajaron en él.
+- Si sos del **sector que lo administraba** cuando se cerró, no necesitás el permiso para leerlo. No aparece en tus listados: buscalo en **Expedientes** por número o por texto. Sale con la marca **Archivado**. Lo leés completo, pero no lo podés modificar ni reabrir.
+- Si trabajaste en el expediente desde **otro sector** y no tenés el permiso, no lo podés abrir.
+- Cualquier otra persona lo encuentra en el **Asistente de Búsqueda** como **ficha**, buscando el número o la referencia. La ficha muestra el número, la referencia, el tipo de trámite, la fecha, los sectores por los que pasó y un resumen corto, y avisa *«No podés abrirlo: está archivado»*. No se abre: para leerlo hace falta el permiso **Archivo**, que lo da el administrador de GDI de tu municipio. Los expedientes reservados no aparecen ni como ficha.
+
+Por ejemplo, Ana es de Habilitaciones, el sector que cerró `EE-2026-000414-MUNDEV-HABI`. Escribe el número en el buscador de Expedientes, lo encuentra con la marca **Archivado** y lee sus documentos.
 
 !!! warning "Expedientes reservados"
     Un expediente [reservado](reservados.md) cerrado lo ve solo quien tiene el permiso **Archivo** y además es **titular de la repartición que lo cerró**. Si cambia el titular, lo ve el nuevo. Tener el permiso sin ser titular no alcanza, y ser titular sin el permiso tampoco.
@@ -46,7 +50,7 @@ Un expediente del Archivo se abre y se lee completo, sin reabrirlo:
 
 **Tu Asistente** también funciona: le podés preguntar, por ejemplo, *"¿por qué se cerró este expediente?"* o *"¿qué dijo el informe de Bromatología?"*.
 
-Todos los botones de acción están apagados. Lo único que se puede hacer es **reabrirlo** (y vincular un legajo).
+Todos los botones de acción están apagados. Lo único que se puede hacer es vincular un legajo y, si tenés el permiso **Archivo**, **reabrirlo**.
 
 ---
 
@@ -67,10 +71,10 @@ Por ejemplo, el vecino de la panadería pide ampliar la habilitación. Lucía re
 ## Preguntas frecuentes
 
 ??? question "Trabajé en un expediente y ahora no lo encuentro. ¿Se borró?"
-    No. Seguramente se cerró y está en el Archivo. Pedíselo a alguien con permiso de Archivo de tu municipio.
+    No. Seguramente se cerró y está en el Archivo. Si tu sector lo administraba, buscalo en Expedientes por número o por texto. Si no, buscalo por número en el **Asistente de Búsqueda**: aparece como ficha, con la marca de archivado. Para leerlo, pedíselo a alguien con permiso de Archivo de tu municipio.
 
 ??? question "¿Puedo sacar un expediente del Archivo solo para mirarlo?"
-    No hace falta. Con el permiso Archivo lo abrís y lo leés completo sin reabrirlo.
+    No hace falta. Con el permiso Archivo, o si tu sector lo administraba, lo abrís y lo leés completo sin reabrirlo.
 
 ??? question "Soy titular de la repartición y no encuentro un reservado que cerramos."
     Para verlo necesitás las dos cosas: ser titular de esa repartición y tener el permiso Archivo. Pedile el permiso al administrador del municipio.
