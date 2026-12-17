@@ -20,7 +20,7 @@ Las relaciones se arman **solo mientras el documento está en edición**.
 | **Solo lo que podés abrir** | Solo podés elegir documentos que ves con tus permisos de siempre |
 | **Tope** | Hasta **30** documentos relacionados por documento. Al llegar, la caja dice *«Llegaste al tope de 30 documentos.»* |
 | **Sin repetidos** | Si elegís uno que ya está, el sistema avisa *«Ese documento ya está relacionado.»* |
-| **Reservados y memos, no** | Un documento reservado o un memo no puede tener relaciones (la caja no aparece) y tampoco se puede elegir como relacionado |
+| **Reservados y memos, no** | Un documento reservado o un memo no puede tener relaciones y tampoco se puede elegir como relacionado. En un reservado, la caja aparece gris, con el texto *«No disponible para reservados»*. En un memo, la caja no aparece |
 
 !!! warning "Al mandar a firma, las relaciones quedan fijas"
     Desde que el documento se manda a firmar, ya no se agregan ni se quitan relaciones. Si hace falta cambiarlas, el documento tiene que volver a edición (por ejemplo, si un firmante lo rechaza).

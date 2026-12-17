@@ -83,7 +83,7 @@ Siguiendo el ejemplo: sale el certificado de habilitación. Lucía cierra `EE-20
 
 - **No admite nada:** ni pases, ni asignaciones, ni tareas, ni comentarios, ni documentos nuevos. La única excepción es **vincular un legajo**.
 - **Sale de los listados** de todos los sectores y de Inicio. Ni el sector que lo administraba ni quienes trabajaron en él lo encuentran, tampoco por número.
-- **Va al [Archivo](archivo.md).** Lo ven solo las personas que tienen el permiso **Archivo**. Desde ahí se puede leer y, si hace falta, reabrir.
+- **Va al [Archivo](archivo.md).** Sale de los listados. Lo pueden leer las personas que tienen el permiso **Archivo** y el sector que lo administraba, que lo encuentra con el buscador. Reabrirlo, solo quien tiene el permiso **Archivo**.
 
 Por ejemplo, Tomás, de Bromatología, hizo la inspección de la panadería. Con el expediente cerrado, Tomás ya no lo ve en sus listados. Si necesita consultarlo, se lo pide a alguien con permiso de Archivo.
 

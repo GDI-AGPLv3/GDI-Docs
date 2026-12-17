@@ -567,7 +567,7 @@ curl -X POST "https://gateway.your-domain.com/api/v1/documents/import" \
     - `La firma de este PDF está rota o el documento fue modificado después de firmarse...`: subir el archivo original, sin comprimirlo ni editarlo.
     - `El PDF dice venir certificado, pero ninguna de sus firmas respalda esa certificación...`: volver a exportar el PDF desde su origen.
     - `El PDF está protegido con contraseña para abrirse...`: subir una copia sin contraseña de apertura.
-    - `El PDF trae firmas digitales que no se pudieron leer...`: volver a exportar el PDF desde su origen.
+    - `No se pudo leer bien el PDF por dentro (archivo dañado o firmas incompletas)...`: volver a exportar el PDF desde su origen.
 
 ---
 
