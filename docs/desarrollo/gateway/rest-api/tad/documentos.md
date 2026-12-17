@@ -353,7 +353,7 @@ escalarlo con el `session_id`.
 | `import_certification_broken` | La firma de certificación del PDF está rota, o el PDF se modificó después de firmarse | Pedirle al vecino el archivo original, sin comprimir ni editar |
 | `import_certification_inconsistent` · `pdf_certification_inconsistent` | El PDF dice venir certificado, pero ninguna firma respalda esa certificación | Volver a exportar el PDF desde su origen |
 | `import_pdf_encrypted_password` · `pdf_encrypted_password` | El PDF tiene contraseña de apertura | Mandar una copia sin contraseña |
-| `import_signatures_unreadable` · `pdf_signatures_unreadable` | El PDF trae firmas digitales que no se pudieron leer | Volver a exportar el PDF desde su origen |
+| `import_signatures_unreadable` · `pdf_signatures_unreadable` | No se pudo leer bien el PDF por dentro: el archivo está dañado o trae firmas incompletas | Volver a exportar el PDF desde su origen |
 | `pdf_certified` | El servicio de firma recibió un PDF certificado que no se podía firmar | **No reintentar igual**: escalar con el `session_id` |
 | `certified_hash_mismatch` | El PDF certificado cambió entre la verificación y la numeración | Rehacer el alta; si se repite, escalar |
 | `certified_check_retry` | GDI no pudo comprobar el PDF certificado en ese momento | Reintentar |

@@ -274,6 +274,9 @@ El **firmante numerador** es quien otorga el número oficial al documento. Se id
 4. Hacer click en un expediente para proponerlo como vinculación
 5. El expediente aparece en la lista "Expedientes vinculados" con su número y referencia
 
+!!! warning "En un documento reservado no está disponible"
+    La caja **«Proponer vinculación»** aparece gris, con el texto *«No disponible para reservados»*, y no se abre. Para sumarlo a un expediente reservado, ver [Documentos reservados](../expedientes/vincular-documentos.md#documentos-reservados).
+
 #### Eliminar vinculación propuesta
 
 Click en el icono de papelera junto al expediente.
