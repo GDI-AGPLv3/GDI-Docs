@@ -28,7 +28,9 @@ OUT = os.path.join("skills", "gdi-backoffice-admin", "reference", "endpoints.md"
 #   - MCP Server: es otra interfaz (solo lectura), no REST.
 #   - Aprobar/rechazar propuestas de catalogo: escribe en el catalogo GLOBAL,
 #     compartido por todos los municipios. No es tarea de un admin de municipio.
-EXCLUDED_TAGS = {"Onboarding", "Super Admin", "MCP Server", "System"}
+EXCLUDED_TAGS = {
+    "Onboarding", "Super Admin", "Super Admin - Catalog Proposals", "MCP Server", "System",
+}
 EXCLUDED_OPS = {
     ("POST", "/admin/catalog/proposals/{proposal_id}/approve"),
     ("POST", "/admin/catalog/proposals/{proposal_id}/reject"),
@@ -52,6 +54,7 @@ TAGS = [
     ("Admin - Audit", "Auditoría"),
     ("Admin - Organigrama", "Organigrama"),
     ("Admin - Catalog Proposals", "Propuestas al catálogo global"),
+    ("Admin - Sync", "Sync (copia de los datos del municipio)"),
 ]
 
 # Operaciones que borran o cortan acceso: la skill exige confirmacion explicita.
@@ -90,11 +93,26 @@ def type_of(spec, schema):
 
 # Referencias internas (tickets, decisiones) que no le sirven al lector.
 INTERNAL = re.compile(
-    r"\(?\bGDI-\d+(?: F\d+)?\)?:?\s*|Regla decidida por [^:]+:\s*|Optimizacion S\d+-\d+:?\s*"
+    # Los codigos de card llevan la letra de la PC (GDI-887A): se borra con la letra,
+    # si no el texto queda cortado («Permiso Archivo A).»).
+    r"\(?\bGDI-\d+[A-Z]?(?: F\d+)?\)?:?\s*|Regla decidida por [^:]+:\s*|Optimizacion S\d+-\d+:?\s*"
     r"|\s*\(Fernet \+ CERT_MASTER_KEY\)"
 )
 # Casillas internas del equipo: la guarda de publicacion no las deja pasar.
 TEAM_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@gdilatam\.com")
+# En GDI-Docs no se nombran proveedores (D-162B): el de autenticacion va generico.
+PROVIDERS = [
+    (re.compile(r"\b(?:el |del )?ticket de Auth0\b"), "enlace del proveedor de autenticación"),
+    (re.compile(r"\b(identidad|usuario|flujo) Auth0(?: Database)?\b"), r"\1 del proveedor de autenticación"),
+    (re.compile(r"\bde(?:l)? Auth0\b"), "del proveedor de autenticación"),
+    (re.compile(r"\b(?:el )?Auth0(?: Database)?\b"), "el proveedor de autenticación"),
+]
+
+
+def no_providers(text):
+    for pattern, repl in PROVIDERS:
+        text = pattern.sub(repl, text)
+    return text
 # Texto repetido en casi todos los endpoints: ya lo dice el encabezado.
 BOILERPLATE = re.compile(
     r"\*\*Endpoint exclusivo para Administradores del BackOffice\.\*\*\s*"
@@ -103,7 +121,7 @@ BOILERPLATE = re.compile(
 
 
 def clean(text):
-    text = TEAM_EMAIL.sub("el equipo de GDI", INTERNAL.sub("", text or ""))
+    text = no_providers(TEAM_EMAIL.sub("el equipo de GDI", INTERNAL.sub("", text or "")))
     return " ".join(text.split()).replace("|", "\\|")
 
 
@@ -115,7 +133,7 @@ def clean_block(text):
     # FastAPI deja la 1a linea sin sangria y el resto con la del docstring.
     first, _, rest = text.partition("\n")
     text = first.strip() + ("\n" + textwrap.dedent(rest) if rest else "")
-    text = TEAM_EMAIL.sub("el equipo de GDI", BOILERPLATE.sub("", INTERNAL.sub("", text)))
+    text = no_providers(TEAM_EMAIL.sub("el equipo de GDI", BOILERPLATE.sub("", INTERNAL.sub("", text))))
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
