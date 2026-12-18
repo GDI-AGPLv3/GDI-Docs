@@ -60,6 +60,11 @@ TAGS = [
 # Operaciones que borran o cortan acceso: la skill exige confirmacion explicita.
 DESTRUCTIVE_HINTS = ("DELETE",)
 DESTRUCTIVE_PATH_HINTS = ("/deactivate", "/archive", "/admin-role", "/email", "/auth-method")
+# Por metodo y ruta: cortan el Sync que este andando y devuelven la key una sola vez.
+DESTRUCTIVE_OPS = {
+    ("POST", "/admin/sync"),
+    ("PATCH", "/admin/sync"),
+}
 
 
 def resolve(spec, schema):
@@ -106,6 +111,8 @@ PROVIDERS = [
     (re.compile(r"\b(identidad|usuario|flujo) Auth0(?: Database)?\b"), r"\1 del proveedor de autenticación"),
     (re.compile(r"\bde(?:l)? Auth0\b"), "del proveedor de autenticación"),
     (re.compile(r"\b(?:el )?Auth0(?: Database)?\b"), "el proveedor de autenticación"),
+    (re.compile(r"\b(?:de|en) R2\b"), "en el almacenamiento"),
+    (re.compile(r"\bR2\b"), "el almacenamiento"),
 ]
 
 
@@ -138,7 +145,8 @@ def clean_block(text):
 
 
 def is_destructive(method, path):
-    return method in DESTRUCTIVE_HINTS or any(path.endswith(h) for h in DESTRUCTIVE_PATH_HINTS)
+    return (method in DESTRUCTIVE_HINTS or (method, path) in DESTRUCTIVE_OPS
+            or any(path.endswith(h) for h in DESTRUCTIVE_PATH_HINTS))
 
 
 def render_fields(spec, schema, lines):
