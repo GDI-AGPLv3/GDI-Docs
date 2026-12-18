@@ -323,7 +323,7 @@ GET /admin/audit?tables=departments&tables=sectors&tables=ranks&tables=users&tab
   (403 `API_KEYS_SOLO_SESION`). Así, si una key se filtra, no sirve para crearse otra.
 - **Acciones que permiten quedarse con una cuenta** (403 `USUARIOS_SOLO_SESION`): dar o quitar
   el rol Administrador, cambiar el email o el método de ingreso de un usuario, pedir el link de
-  activación, y desactivar, archivar o borrar a un **administrador**. A los usuarios comunes se
+  activación, y desactivar, archivar, borrar o reinvitar a un **administrador**. A los usuarios comunes se
   los sigue creando, editando, desactivando y reinvitando por acá.
 - **Certificados de firma** (subir, generar el pedido, terminar y borrar): solo desde la pantalla
   (403 `CERTIFICADOS_SOLO_SESION`). El logo conviene subirlo desde la pantalla.
