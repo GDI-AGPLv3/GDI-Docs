@@ -195,6 +195,7 @@ Todas fueron probadas de punta a punta. Los `{…}` se reemplazan por IDs obteni
 | 403 `API Key no autorizada para este tenant` | La key es de otro municipio | Revisá `GDI_BO_SCHEMA` |
 | 403 `NOT_ADMIN` | El usuario no tiene rol Administrador | Tiene que operar un administrador |
 | 403 `USER_INACTIVE` | El usuario que opera está desactivado | Usar otro administrador |
+| 403 `API_KEYS_SOLO_SESION` / `USUARIOS_SOLO_SESION` / `CERTIFICADOS_SOLO_SESION` | Esa acción no se hace con una API Key (ver sección 7) | Que la haga el administrador desde la pantalla, con su usuario |
 | 403 por licencia | La licencia del municipio no está operativa | Contactar a GDI |
 | 404 | No existe (o el usuario de `X-User-ID` no está en el municipio) | Volvé a buscar el ID con un `GET` |
 | 409 | Conflicto de negocio (ej. sigla repetida, usuario con actividad, sector con usuarios) | Leé `detail`: dice qué resolver primero |
@@ -207,7 +208,13 @@ Todas fueron probadas de punta a punta. Los `{…}` se reemplazan por IDs obteni
 - **Aprobar propuestas al catálogo global**: es tarea de GDI, no del municipio.
 - **Documentos y expedientes** (crear, firmar, asignar): no son del BackOffice; van por la API
   del Gateway, que es otra integración.
-- **Subir certificados de firma y el logo**: existen en la API pero conviene hacerlo desde la
-  pantalla (llevan archivos y contraseñas).
+- **Ver, crear, cambiar o borrar API Keys**: con una key no se puede, ni siquiera ver la lista
+  (403 `API_KEYS_SOLO_SESION`). Así, si una key se filtra, no sirve para crearse otra.
+- **Acciones que permiten quedarse con una cuenta** (403 `USUARIOS_SOLO_SESION`): dar o quitar
+  el rol Administrador, cambiar el email o el método de ingreso de un usuario, pedir el link de
+  activación, y desactivar, archivar o borrar a un **administrador**. A los usuarios comunes se
+  los sigue creando, editando, desactivando y reinvitando por acá.
+- **Certificados de firma** (subir, generar el pedido, terminar y borrar): solo desde la pantalla
+  (403 `CERTIFICADOS_SOLO_SESION`). El logo conviene subirlo desde la pantalla.
 - **Borrar una repartición que alguna vez tuvo un sector de trabajo**: hoy la API lo rechaza
   aunque el sector esté desactivado. Si el admin lo necesita, que contacte a GDI.

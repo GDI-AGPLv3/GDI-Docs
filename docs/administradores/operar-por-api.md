@@ -137,14 +137,24 @@ tabla de errores y le explica a Claude qué revisar; los más comunes:
 
 | Puede | No puede |
 |---|---|
-| Usuarios: alta, edición, sellos, permisos, rol Administrador, desactivar, archivar, reenviar invitación | Crear el municipio, el onboarding y la licencia |
+| Usuarios: alta, edición, sellos, permisos, desactivar, archivar, reenviar invitación | Crear el municipio, el onboarding y la licencia |
 | Organigrama: reparticiones, sectores, titulares, rangos, sellos | Borrar una repartición que alguna vez tuvo un sector de trabajo (hoy la API lo rechaza) |
 | Tipos de documento y de expediente: habilitar desde el catálogo, configurar | Crear, firmar o asignar documentos y expedientes (eso es la API del Gateway) |
 | Familias de legajos, ciudadanos de la Base TAD, configuración del municipio | Aprobar propuestas al catálogo global (lo hace GDI) |
-| API Keys, estadísticas, auditoría, organigrama en Excel | |
+| Estadísticas, auditoría, organigrama en Excel | Ver, crear, cambiar o borrar API Keys |
+| | Dar o quitar el rol Administrador; cambiar el email o el método de ingreso de un usuario; pedir su link de activación |
+| | Desactivar, archivar o borrar a un administrador |
+| | Subir, generar o borrar certificados de firma |
 
-Los certificados de firma y el logo del municipio se pueden subir por API, pero conviene
-hacerlo desde la pantalla: llevan archivos y contraseñas.
+**Por qué hay cosas que solo se hacen con tu usuario.** Si una API Key se filtra, quien la
+tenga no puede crearse otra key, darse el rol de administrador ni quedarse con una cuenta: esas
+acciones dan error 403 y se hacen solo desde la pantalla, con tu usuario.
+
+**Lo que sí queda abierto con una key:** crear usuarios comunes y darles permisos. Cada cosa que
+se hace con una key queda en la auditoría como hecha «por API Key». Si sospechás que una key se
+filtró, desactivala en BackOffice → API Keys y revisá la auditoría.
+
+El logo del municipio se puede subir por API, pero conviene hacerlo desde la pantalla.
 
 ## Opcional: instalarla como skill
 
