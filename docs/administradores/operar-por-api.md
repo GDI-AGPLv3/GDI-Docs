@@ -9,7 +9,7 @@ Por ejemplo:
 - *"Dá de alta a estas 12 personas de la planilla en el sector MESA de Obras Públicas."*
 - *"Creá la Dirección de Tránsito dentro de la Secretaría de Gobierno, con un sector MESA, y poné de titular a Juan Gómez."*
 - *"¿Quién cambió el organigrama la semana pasada?"*
-- *"Habilitá el tipo de documento Acta para Legales y que solo lo firmen Directores."*
+- *"Sumá el tipo de documento Dictamen del catálogo y que solo lo firmen Directores."*
 
 Para eso GDI publica una **skill**: las instrucciones que le enseñan a Claude cómo funciona el
 BackOffice, qué reglas de cuidado seguir y cómo resolver las tareas más comunes. No hace falta
@@ -22,6 +22,13 @@ de endpoints actual.
 [:material-download: Descargar la skill (.txt)](../descargas/gdi-backoffice-admin-prompt.txt){ .md-button .md-button--primary }
 [:material-file-document-outline: Referencia de endpoints (.txt)](../descargas/gdi-backoffice-admin-referencia.txt){ .md-button }
 [:material-book-open-variant: Ver los endpoints](operar-por-api-referencia.md){ .md-button }
+
+!!! success "Probado con un agente desde cero"
+    El 04/12/2026 un agente de IA que no sabía nada de GDI siguió esta guía en un municipio de
+    prueba: se conectó, revisó la auditoría, creó una repartición con su sector y consultó los
+    tipos de documento. Con lo que encontró se mejoró la skill: los cuerpos con tildes van en un
+    archivo, la auditoría incluye los cambios de personas y, antes de habilitar un tipo de
+    documento para un sector, la IA revisa si ya lo usan todos, para no restringirlo sin querer.
 
 !!! warning "Todo lo que haga la IA queda a tu nombre"
     La IA opera con **tu usuario de administrador**. Cada cambio queda en la auditoría del
