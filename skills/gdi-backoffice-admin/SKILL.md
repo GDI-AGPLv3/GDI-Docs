@@ -1,6 +1,6 @@
 ---
 name: gdi-backoffice-admin
-description: Administra el BackOffice de GDI (Gestión Documental Inteligente) de un municipio por su API REST — usuarios, reparticiones, sectores, sellos, rangos, tipos de documento y de expediente, familias de legajos, configuración, API Keys, estadísticas y auditoría. Usala cuando el administrador pida dar de alta o de baja empleados, armar o cambiar el organigrama, habilitar tipos de documento, revisar quién hizo qué o consultar métricas del municipio en GDI.
+description: Administra el BackOffice de GDI (Gestión Documental Inteligente) de un municipio por su API REST — usuarios, reparticiones, sectores, sellos, rangos, tipos de documento y de expediente, familias de legajos, configuración, estadísticas y auditoría (las API Keys no: solo desde la pantalla). Usala cuando el administrador pida dar de alta o de baja empleados, armar o cambiar el organigrama, habilitar tipos de documento, revisar quién hizo qué o consultar métricas del municipio en GDI.
 ---
 
 # Administrar el BackOffice de GDI por API
@@ -109,8 +109,9 @@ curl -sS -X POST "$GDI_BO_URL/admin/departments" \
    registro (nombre, no solo UUID) y con qué valores. Si el pedido deja datos sin definir
    (de qué repartición depende, qué rango), proponé el más razonable y decí que lo elegiste vos.
 3. **Confirmación explícita para lo marcado ⚠️** (en la referencia y en estas recetas): borrar,
-   desactivar, archivar, quitar el rol de Administrador, cambiar el email o el método de acceso,
-   borrar API Keys o certificados, **restringir quién usa un tipo de documento**. Repetí qué se
+   desactivar o archivar, **restringir quién usa un tipo de documento**. (Quitar el rol de
+   Administrador, cambiar el email o el método de acceso, y todo lo de API Keys y certificados
+   no se puede con tu key: ver la sección 7.) Repetí qué se
    pierde y pedí un "sí" claro. Un "dale" dicho antes para otra cosa no cuenta.
 4. **Las listas se reemplazan enteras.** Cuando un campo es una lista (`enabled_sector_ids`,
    `allowed_rank_ids`, permisos), lo que mandás **reemplaza** lo que había, no se suma. Para
@@ -123,9 +124,10 @@ curl -sS -X POST "$GDI_BO_URL/admin/departments" \
 7. **Nunca le quites el rol de Administrador a quien está operando**, ni dejes al municipio
    sin ningún administrador activo.
 8. **Links de activación**: funcionan como una contraseña (sirven una vez, vencen a los 5 días).
-   Pueden venir en `POST /admin/users/{id}/activation-link` o en el campo `activation_url` de un
-   usuario. Dáselo solo al administrador cuando lo pida para ese usuario; **nunca lo pongas en un
-   listado, un resumen ni un archivo**.
+   Con tu key **no podés pedirlos** (`POST /admin/users/{id}/activation-link` da 403
+   `USUARIOS_SOLO_SESION`): si el administrador lo necesita, lo genera él desde la pantalla. Si
+   alguna vez ves un `activation_url` en una respuesta, **nunca lo pongas en un listado, un
+   resumen ni un archivo**.
 
 ## 4. Cómo está organizado un municipio en GDI
 
@@ -181,9 +183,9 @@ Los `{…}` se reemplazan por IDs obtenidos con `GET`. Los cuerpos van en archiv
    ```
    `auth_method`: `social` si entra con su cuenta de Google o Microsoft; `database` si entra
    con email y contraseña (recibe un mail para crearla).
-5. Si no le llega el mail: `POST /admin/users/{id}/reinvite`, o
-   `POST /admin/users/{id}/activation-link` para darle el link por otro canal (solo `database`;
-   ver la regla 8).
+5. Si no le llega el mail: `POST /admin/users/{id}/reinvite` (a un **administrador** no se lo
+   reinvita con tu key: da 403). Para darle el link por otro canal, el administrador lo genera
+   desde la pantalla (con tu key da 403; ver la regla 8).
 
 ### Crear una repartición con su sector y su titular
 
@@ -208,6 +210,9 @@ Los `{…}` se reemplazan por IDs obtenidos con `GET`. Los cuerpos van en archiv
    - **Archivar** (`POST …/archive`): para ex empleados; además desaparece del listado.
      Se revierte con `…/unarchive`.
    - **Borrar** (`DELETE /admin/users/{id}`): definitivo, y solo si nunca tuvo actividad.
+
+   Si la persona es **administrador**, las tres dan 403 `USUARIOS_SOLO_SESION` con tu key: lo
+   hace el administrador desde la pantalla.
 3. Si era titular de una repartición, quitalo antes (`PATCH …/head` con `null`) o proponé
    reemplazo.
 

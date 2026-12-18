@@ -151,6 +151,8 @@ Body JSON:
 
 ### `DELETE /admin/users/{user_id}` ⚠️ requiere confirmación
 
+> 🔒 Si el usuario es **administrador**: solo con sesión de persona (403 `USUARIOS_SOLO_SESION` con key).
+
 Borrar usuario definitivamente
 
 Hard delete de un usuario. - Sin actividad -> se borra (BD + identidad database del proveedor de autenticación si corresponde).
@@ -163,6 +165,8 @@ Proveedor de autenticación: solo se elimina la identidad si `auth_method='datab
 | `user_id` | path | string | sí | UUID del usuario a borrar |
 
 ### `PATCH /admin/users/{user_id}/email` ⚠️ requiere confirmación
+
+> 🔒 **Solo con sesión de persona** (403 `USUARIOS_SOLO_SESION` con key).
 
 Cambiar email de login
 
@@ -185,6 +189,8 @@ Body JSON:
 | `new_email` | string (email) | sí | Nuevo email de login (unico en el schema) |
 
 ### `PATCH /admin/users/{user_id}/auth-method` ⚠️ requiere confirmación
+
+> 🔒 **Solo con sesión de persona** (403 `USUARIOS_SOLO_SESION` con key).
 
 Cambiar metodo de acceso (social/database)
 
@@ -296,6 +302,8 @@ Body JSON:
 
 ### `POST /admin/users/{user_id}/admin-role` ⚠️ requiere confirmación
 
+> 🔒 **Solo con sesión de persona** (403 `USUARIOS_SOLO_SESION` con key).
+
 Asignar rol Administrador a un usuario
 
 Asigna el rol de Administrador a un usuario activo.
@@ -308,6 +316,8 @@ Asigna el rol de Administrador a un usuario activo.
 | `user_id` | path | string | sí | UUID del usuario |
 
 ### `DELETE /admin/users/{user_id}/admin-role` ⚠️ requiere confirmación
+
+> 🔒 **Solo con sesión de persona** (403 `USUARIOS_SOLO_SESION` con key).
 
 Quitar rol Administrador a un usuario
 
@@ -322,6 +332,8 @@ Quita el rol de Administrador a un usuario.
 | `user_id` | path | string | sí | UUID del usuario |
 
 ### `POST /admin/users/{user_id}/deactivate` ⚠️ requiere confirmación
+
+> 🔒 Si el usuario es **administrador**: solo con sesión de persona (403 `USUARIOS_SOLO_SESION` con key).
 
 Desactivar usuario
 
@@ -358,6 +370,8 @@ crear nuevos documentos si es necesario.
 
 ### `POST /admin/users/{user_id}/archive` ⚠️ requiere confirmación
 
+> 🔒 Si el usuario es **administrador**: solo con sesión de persona (403 `USUARIOS_SOLO_SESION` con key).
+
 Archivar usuario
 
 Archiva un usuario (estado=5). El archivado desaparece del listado default; se ve solo en busqueda por texto con badge 'Archivado' y no puede loguear. Uso tipico: ex-empleados con actividad que no se pueden borrar.
@@ -378,6 +392,8 @@ Desarchiva un usuario (estado=5 -> estado=1). Vuelve a listado y login.
 
 ### `POST /admin/users/{user_id}/reinvite`
 
+> 🔒 Si el usuario es **administrador**: solo con sesión de persona (403 `USUARIOS_SOLO_SESION` con key).
+
 Reenviar invitacion o email de bienvenida
 
 Reenvia la comunicacion al usuario segun su auth_method:
@@ -392,6 +408,8 @@ Util cuando el usuario no recibio el email o necesita las instrucciones de acces
 | `user_id` | path | string | sí | UUID del usuario |
 
 ### `POST /admin/users/{user_id}/activation-link`
+
+> 🔒 **Solo con sesión de persona** (403 `USUARIOS_SOLO_SESION` con key). El admin lo genera desde la pantalla.
 
 Generar link de activacion para entrega manual
 
@@ -1789,6 +1807,8 @@ Body JSON:
 
 ## API Keys
 
+> 🔒 **Todas las rutas de esta sección son solo con sesión de persona** (403 `API_KEYS_SOLO_SESION` con key), también las de lectura. Se listan como referencia; con tu key no se usan.
+
 ### `GET /admin/api-keys`
 
 Listar API Keys del municipio
@@ -1894,6 +1914,8 @@ Elimina una API Key y todos sus usuarios autorizados.
 | `key_id` | path | string | sí | UUID de la API Key |
 
 ## Certificados de firma
+
+> 🔒 Subir (`POST /admin/certificates`), `generate-csr`, `finalize` y `DELETE` son **solo con sesión de persona** (403 `CERTIFICADOS_SOLO_SESION` con key). Ver y `send-instructions` siguen con key.
 
 ### `GET /admin/certificates`
 
