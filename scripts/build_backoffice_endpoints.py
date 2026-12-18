@@ -192,6 +192,44 @@ def render_op(spec, method, path, op, lines):
         render_fields(spec, body["multipart/form-data"].get("schema"), lines)
         lines.append("")
 
+    render_success(op, lines)
+
+
+def render_success(op, lines):
+    """Código de éxito y, si el OpenAPI lo trae, un ejemplo de respuesta (GDI-1220D)."""
+    for code, resp in sorted((op.get("responses") or {}).items()):
+        if not str(code).startswith("2"):
+            continue
+        lines.append("Respuesta: **%s** — %s" % (code, clean(resp.get("description")) or "OK"))
+        lines.append("")
+        content = (resp.get("content") or {}).get("application/json") or {}
+        example = content.get("example")
+        if example is None:
+            for ex in (content.get("examples") or {}).values():
+                if isinstance(ex, dict) and "value" in ex:
+                    example = ex["value"]
+                    break
+        if example is not None:
+            lines.append("```json")
+            lines.append(json.dumps(example, ensure_ascii=False, indent=2))
+            lines.append("```")
+            lines.append("")
+        return
+
+
+# Jerga para programadores: se corrige en el BackOffice-Back, no se borra en silencio.
+FORBIDDEN = ("JWT", "FOR UPDATE", "AgenteLANG")
+
+
+def check_forbidden(lines):
+    hits = []
+    for n, line in enumerate("\n".join(lines).split("\n"), 1):
+        for word in FORBIDDEN:
+            if word in line:
+                hits.append("linea %d (%s): %s" % (n, word, line.strip()[:120]))
+    if hits:
+        sys.exit("Texto interno en la referencia (corregirlo en GDI-BackOffice-Back):\n  " + "\n  ".join(hits))
+
 
 def main():
     if len(sys.argv) != 2:
@@ -217,8 +255,7 @@ def main():
     lines = [
         "# Referencia de endpoints — API del BackOffice GDI",
         "",
-        "> Generado desde el OpenAPI del BackOffice con `scripts/build_backoffice_endpoints.py`.",
-        "> No editar a mano: regenerar.",
+        "> Se arma sola desde la API del BackOffice: no se edita a mano.",
         "",
         "Todos los endpoints llevan los 3 headers de autenticación (`X-API-Key`, `X-Tenant-Schema`,",
         "`X-User-ID`) y exigen que el usuario tenga rol **Administrador**. Las rutas son relativas",
@@ -242,6 +279,7 @@ def main():
         for method, path, op in groups[tag]:
             render_op(spec, method, path, op, lines)
 
+    check_forbidden(lines)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines).rstrip() + "\n")
