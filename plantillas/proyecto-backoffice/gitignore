@@ -1,0 +1,8 @@
+# Datos de conexión con la key: nunca se suben
+.claude/settings.local.json
+
+# Planillas y cuerpos de prueba: pueden traer datos personales
+*.xlsx
+*.csv
+cuerpo*.json
+gdi-bo-endpoints.txt

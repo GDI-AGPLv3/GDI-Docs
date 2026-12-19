@@ -46,6 +46,9 @@ ALLOW = [
     "{uuid", "uuid_sin_guiones",
     "214c5d1695ea4865876de8e826ef3ece",  # UUID de ejemplo de nombre de archivo en R2
     "~/.claude",                          # ruta del USUARIO que conecta su cliente MCP
+    # GDI-1335D: carpeta de trabajo del administrador (la del ZIP del proyecto),
+    # no un repo interno de GDI
+    ".claude/skills/", ".claude/settings.local.json",
     "201_otra",                           # fila de ejemplo de la tabla de placeholders
     "example.com",
     "munitest.com",
@@ -290,7 +293,7 @@ def collect(targets):
 
 
 def main():
-    targets = sys.argv[1:] or ["docs", "skills", "mkdocs.yml", "README.md"]
+    targets = sys.argv[1:] or ["docs", "skills", "plantillas", "mkdocs.yml", "README.md"]
     targets = [t for t in targets if os.path.exists(t)]
     files = collect(targets)
 
