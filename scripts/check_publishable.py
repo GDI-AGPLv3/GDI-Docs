@@ -46,9 +46,6 @@ ALLOW = [
     "{uuid", "uuid_sin_guiones",
     "214c5d1695ea4865876de8e826ef3ece",  # UUID de ejemplo de nombre de archivo en R2
     "~/.claude",                          # ruta del USUARIO que conecta su cliente MCP
-    # GDI-1335D: carpeta de trabajo del administrador (la del ZIP del proyecto),
-    # no un repo interno de GDI
-    ".claude/skills/", ".claude/settings.local.json",
     "201_otra",                           # fila de ejemplo de la tabla de placeholders
     "example.com",
     "munitest.com",
@@ -246,8 +243,23 @@ def menciona_proveedor(line, permitidas=()):
     return None
 
 
-def should_skip(line):
-    return any(a in line for a in ALLOW)
+# Excepciones que valen SOLO en un archivo (ruta relativa -> textos permitidos).
+# GDI-1335D: `.claude/skills/` y `.claude/settings.local.json` son la carpeta de
+# trabajo del administrador (la del ZIP del proyecto), no un repo interno de GDI.
+_CARPETA_ADMIN = (".claude/skills/", ".claude/settings.local.json")
+ALLOW_POR_ARCHIVO = {
+    "plantillas/proyecto-backoffice/CLAUDE.md": _CARPETA_ADMIN,
+    "plantillas/proyecto-backoffice/LEEME.md": _CARPETA_ADMIN,
+    "plantillas/proyecto-backoffice/gitignore": _CARPETA_ADMIN,
+    "plantillas/proyecto-backoffice/settings.local.json.ejemplo": _CARPETA_ADMIN,
+    "docs/administradores/operar-por-api.md": _CARPETA_ADMIN,
+}
+
+
+def should_skip(line, rel=None):
+    if any(a in line for a in ALLOW):
+        return True
+    return any(a in line for a in ALLOW_POR_ARCHIVO.get(rel, ()))
 
 
 def scan_file(path):
@@ -266,7 +278,7 @@ def scan_file(path):
                                      "usa el generico: proveedor de autenticacion, almacenamiento S3 compatible, "
                                      "proveedor de modelos LLM, proveedor de correo, servidores, hosting de frontends"))
                         continue
-                if should_skip(line):
+                if should_skip(line, rel):
                     continue
                 for rid, rx, what, fix in RULES:
                     m = rx.search(line)

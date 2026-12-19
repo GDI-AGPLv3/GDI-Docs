@@ -1,0 +1,2 @@
+# GDI-1335D: las plantillas de la carpeta del administrador van siempre con LF
+plantillas/** text eol=lf

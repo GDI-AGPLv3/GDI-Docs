@@ -146,11 +146,15 @@ def build_referencia(name, base, apoyo):
     print("OK: %s (%d archivos)" % (target, len(apoyo)))
 
 
-def _zip_entry(z, arc, path):
+def _zip_entry(z, arc, path, lf=False):
     info = zipfile.ZipInfo(arc, FIXED_DATE)
     info.compress_type = zipfile.ZIP_DEFLATED
     with open(path, "rb") as f:
-        z.writestr(info, f.read())
+        datos = f.read()
+    if lf:
+        # Las plantillas salen con LF siempre: el ZIP es igual en Windows y en CI.
+        datos = datos.replace(b"\r\n", b"\n")
+    z.writestr(info, datos)
 
 
 def build_proyecto():
@@ -160,18 +164,18 @@ def build_proyecto():
         path = os.path.join(PROYECTO_PLANTILLAS, plantilla)
         if not os.path.isfile(path):
             _fallo("falta la plantilla %s" % path)
-        entradas.append((PROYECTO_RAIZ + "/" + destino, path))
+        entradas.append((PROYECTO_RAIZ + "/" + destino, path, True))
     base = os.path.join(SRC, PROYECTO_SKILL)
     for root, dirs, names in os.walk(base):
         dirs.sort()
         for n in sorted(names):
             path = os.path.join(root, n)
             rel = os.path.relpath(path, SRC).replace(os.sep, "/")
-            entradas.append((PROYECTO_RAIZ + "/.claude/skills/" + rel, path))
+            entradas.append((PROYECTO_RAIZ + "/.claude/skills/" + rel, path, False))
     target = os.path.join(OUT, PROYECTO_ZIP)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
-        for arc, path in entradas:
-            _zip_entry(z, arc, path)
+        for arc, path, lf in entradas:
+            _zip_entry(z, arc, path, lf)
     print("OK: %s (%d archivos)" % (target, len(entradas)))
 
 
