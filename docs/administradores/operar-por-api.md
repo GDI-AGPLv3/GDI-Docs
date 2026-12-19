@@ -49,8 +49,8 @@ de endpoints actual.
 | **Una API Key** | La creás vos mismo en el BackOffice ([paso 1](#paso-1-crear-la-api-key)) |
 | **Los datos de conexión** | URL, identificador del municipio y tu ID de usuario ([paso 2](#paso-2-pedir-los-datos-de-conexion)) |
 
-!!! warning "Por ahora, solo con Claude Code"
-    Hoy esto funciona con Claude Code. En claude.ai y en el chat de Claude Desktop todavía no,
+!!! warning "Solo con Claude Code"
+    Funciona solo con Claude Code. claude.ai y el chat de Claude Desktop no sirven para esto,
     porque no hay una forma segura de darles la key. **Nunca pegues la key en un chat.**
 
 ---

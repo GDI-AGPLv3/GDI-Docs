@@ -23,7 +23,7 @@ GDI publica la referencia **vigente** en su documentación. Antes de la primera 
    ```bash
    curl -sS -o gdi-bo-endpoints.txt https://docs.gdilatam.com/descargas/gdi-backoffice-admin-referencia.txt
    ```
-   Usá una descarga directa (`curl`, `Invoke-WebRequest` o la ejecución de código). **No uses una
+   Usá una descarga directa (`curl` o `Invoke-WebRequest`). **No uses una
    herramienta que resuma páginas web**: necesitás los endpoints y campos exactos.
 2. Leela completa. Es la fuente de verdad sobre qué endpoints existen y qué campos llevan.
 3. Si no la podés descargar, usá la copia local `reference/endpoints.md` si la tenés (viene con
@@ -31,9 +31,10 @@ GDI publica la referencia **vigente** en su documentación. Antes de la primera 
 
 ## 1. Conexión
 
-Se necesitan cuatro datos y salen de las variables de entorno. La URL, el identificador y el
-usuario se los podés pedir al administrador; la key, **nunca por chat**. Si faltan las variables, decile que complete el
-archivo `settings.local.json` de la carpeta `.claude` de su carpeta de trabajo (los pasos están
+Se necesitan cuatro datos y salen de las variables de entorno: los comandos usan siempre las
+variables, así que **no los recibas por chat** (ni la key ni los otros tres). Si falta alguno,
+pedile al administrador que lo cargue en el archivo `settings.local.json` de la carpeta
+`.claude` de su carpeta de trabajo (los pasos están
 en el `LEEME.md` de esa carpeta) y que abra Claude Code de nuevo.
 
 | Variable | Qué es | De dónde sale |
@@ -52,7 +53,8 @@ Reglas para la API Key:
   en el historial de la conversación, que la desactive en BackOffice → **API Keys**, que cree otra
   y que la cargue en el archivo `settings.local.json` de la carpeta `.claude` de su carpeta de
   trabajo.
-- Si una llamada responde que la key está desactivada o expirada, pedile que genere otra.
+- Si una llamada responde que la key está desactivada o expirada, pedile que genere otra y que la
+  cargue en `settings.local.json`, no en el chat.
 
 Verificá la conexión con una lectura inocua antes de cualquier otra cosa:
 

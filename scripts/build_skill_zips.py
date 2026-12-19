@@ -65,7 +65,7 @@ KEY_REAL = re.compile(rb"sk-gdi-[A-Za-z0-9_-]{20,}")
 FIXED_DATE = (2026, 1, 1, 0, 0, 0)
 
 CABECERA_PROMPT = """\
-Esta es la skill "{name}" de GDI. Seguí estas instrucciones durante toda la conversación.
+Estas son las reglas que sigue Claude con la skill "{name}" de GDI.
 
 DATOS DE CONEXIÓN
 Salen de las variables de entorno de la carpeta de trabajo (GDI_BO_URL, GDI_BO_SCHEMA,

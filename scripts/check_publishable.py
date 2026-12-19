@@ -263,13 +263,21 @@ ARCHIVOS_SIN_EXTENSION = {
 }
 
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _rel_repo(path):
+    """Ruta relativa a la raiz del repo (no a la carpeta desde donde se corre)."""
+    return os.path.relpath(os.path.abspath(path), REPO_ROOT).replace("\\", "/")
+
+
 def should_skip(line):
     return any(a in line for a in ALLOW)
 
 
 def scan_file(path):
     hits = []
-    rel = os.path.relpath(path).replace("\\", "/")
+    rel = _rel_repo(path)
     revisar_proveedor = rel not in PROVEEDOR_EXCEPCIONES
     permitidas = PROVEEDOR_PERMITIDO_POR_ARCHIVO.get(rel, set())
     try:
@@ -288,10 +296,13 @@ def scan_file(path):
                 for rid, rx, what, fix in RULES:
                     # La excepcion por archivo vale SOLO para la regla de rutas internas:
                     # el resto de las reglas se sigue aplicando a esa linea.
-                    if rid == "interno:ruta-privada" and \
-                            any(a in line for a in ALLOW_POR_ARCHIVO.get(rel, ())):
-                        continue
-                    m = rx.search(line)
+                    # Se buscan sobre la linea SIN los textos permitidos, asi otra ruta
+                    # interna en la misma linea igual bloquea.
+                    texto = line
+                    if rid == "interno:ruta-privada":
+                        for a in ALLOW_POR_ARCHIVO.get(rel, ()):
+                            texto = texto.replace(a, "")
+                    m = rx.search(texto)
                     if m:
                         hits.append((path, n, rid, m.group(0)[:60], what, fix))
                         break
@@ -310,7 +321,7 @@ def collect(targets):
             dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
             for name in names:
                 path = os.path.join(root, name)
-                rel = os.path.relpath(path).replace("\\", "/")
+                rel = _rel_repo(path)
                 if os.path.splitext(name)[1].lower() in EXTS or rel in ARCHIVOS_SIN_EXTENSION:
                     files.append(path)
     return sorted(files)
