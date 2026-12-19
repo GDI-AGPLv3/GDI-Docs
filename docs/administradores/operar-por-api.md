@@ -113,6 +113,10 @@ Además de la key, Claude necesita tres datos que hoy entrega GDI. Pedilos a
    al recibir un pedido es bajar la referencia de endpoints de `docs.gdilatam.com`; después prueba
    la conexión.
 
+!!! info "Claude Code te pide permiso en cada llamada"
+    Antes de cada comando que usa tus datos de conexión, Claude Code te pide permiso. Es normal:
+    leé qué va a hacer y aceptá. Así nada se hace en el BackOffice sin que lo veas.
+
 !!! danger "Tu key queda en un archivo de texto"
     `.claude/settings.local.json` es texto común: **quien entra a tu PC la puede leer**. Usá una
     PC que sea solo tuya y una key con vencimiento. **No subas la carpeta** a GitHub ni a un Drive

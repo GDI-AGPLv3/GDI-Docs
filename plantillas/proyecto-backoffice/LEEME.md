@@ -21,7 +21,7 @@ Adentro hay una carpeta `.claude`. En Mac está oculta: para verla, en el Finder
 | `GDI_BO_URL` | La dirección de la API del BackOffice | Te la da GDI (soporte@gdilatam.com) |
 | `GDI_BO_SCHEMA` | El identificador de tu municipio | Ídem |
 | `GDI_BO_USER_ID` | Tu usuario (un código largo con guiones) | Ídem |
-| `GDI_BO_API_KEY` | Tu key del BackOffice | La generás vos en el BackOffice, en «API Keys» |
+| `GDI_BO_API_KEY` | Tu key del BackOffice | La generás vos en el BackOffice, en «API Keys» → «Nueva API Key». Tiene que ser de tipo **«BackOffice (operar con IA)»**: con otro tipo, la API responde error 403. Al crearla, conviene ponerle fecha de vencimiento (recomendado: 30 días). Después abrí la key y, en «Usuarios autorizados», agregate a vos mismo |
 
 Ejemplo de cómo queda (con datos inventados):
 
@@ -57,6 +57,10 @@ La primera vez, Claude Code pregunta si confiás en esta carpeta. Decí que **s�
 ## 5. Comprobar que tomó tus datos
 
 Escribí `/status`. En la lista tiene que aparecer **«Project local settings»**. Si aparece, la IA ya tiene tus datos de conexión.
+
+**Claude Code te va a pedir permiso** antes de cada comando que usa tus datos de conexión. Es normal: leé qué va a hacer y aceptá. Así nada se hace en el BackOffice sin que lo veas.
+
+La skill guarda en la carpeta un archivo `gdi-bo-endpoints.txt`: es la lista de lo que se puede hacer en el BackOffice. Es normal; si lo borrás, se vuelve a bajar solo.
 
 Ahora pedile lo que necesites, por ejemplo: «Dame de alta a Ana Gómez en el sector Mesa de Entradas».
 
