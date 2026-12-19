@@ -87,7 +87,9 @@ Además de la key, Claude necesita tres datos que hoy entrega GDI. Pedilos a
 
 1. [Descargá la carpeta de trabajo (ZIP)](../descargas/gdi-backoffice-proyecto.zip) y
    descomprimila donde quieras. Queda una carpeta `GDI-BackOffice` (le podés cambiar el nombre).
-   Adentro viene la skill de GDI y un `LEEME.md` con estos mismos pasos.
+   Adentro viene la skill de GDI y un `LEEME.md` con estos mismos pasos. En Windows, «Extraer
+   todo» puede crear una carpeta dentro de otra: abrí la carpeta que tiene adentro `CLAUDE.md` y
+   `LEEME.md`.
 2. Entrá a la carpeta `.claude` (en Mac está oculta: **Cmd + Shift + punto** en el Finder).
    Copiá `settings.local.json.ejemplo` como `.claude/settings.local.json` y completá las cuatro
    variables con tus datos (paso 1 y paso 2):
@@ -105,8 +107,8 @@ Además de la key, Claude necesita tres datos que hoy entrega GDI. Pedilos a
 
 3. Abrí la carpeta con **Claude Code**: en la terminal (`claude` dentro de la carpeta), en
    VS Code o en la pestaña **Code** de Claude Desktop.
-4. La primera vez, Claude Code pregunta si confiás en la carpeta: decí que **sí**. Si no, no lee
-   tus datos de conexión.
+4. La primera vez, Claude Code pregunta si confiás en la carpeta: decí que **sí**. Si no confiás en
+   la carpeta, Claude Code no trabaja en ella.
 5. Escribí `/status`: tiene que aparecer **«Project local settings»**. Lo primero que hace Claude
    al recibir un pedido es bajar la referencia de endpoints de `docs.gdilatam.com`; después prueba
    la conexión.

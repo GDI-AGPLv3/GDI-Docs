@@ -6,7 +6,7 @@ No hace falta saber programar. Seguí los pasos en orden.
 
 ## 1. Descomprimir
 
-Descomprimí el ZIP donde quieras, por ejemplo en `Documentos`. Te queda una carpeta llamada `GDI-BackOffice`. Podés cambiarle el nombre (por ejemplo, `BackOffice Municipalidad del Futuro`): funciona igual.
+Descomprimí el ZIP donde quieras, por ejemplo en `Documentos`. Te queda una carpeta llamada `GDI-BackOffice`. En Windows, «Extraer todo» puede crear una carpeta dentro de otra: abrí la carpeta que tiene adentro `CLAUDE.md` y `LEEME.md`. Esa es tu carpeta de trabajo. Podés cambiarle el nombre (por ejemplo, `BackOffice Municipalidad del Futuro`): funciona igual.
 
 Adentro hay una carpeta `.claude`. En Mac está oculta: para verla, en el Finder apretá **Cmd + Shift + punto**. En Windows, si no la ves, activá «Elementos ocultos» en el menú **Vista** del Explorador.
 
@@ -18,9 +18,9 @@ Adentro hay una carpeta `.claude`. En Mac está oculta: para verla, en el Finder
 
 | Variable | Qué va | Dónde la sacás |
 |---|---|---|
-| `GDI_BO_URL` | La dirección de la API del BackOffice | Te la da GDI o la ves en la página «Operar por API» |
-| `GDI_BO_SCHEMA` | El identificador de tu municipio | Idem |
-| `GDI_BO_USER_ID` | Tu usuario (un código largo con guiones) | Idem |
+| `GDI_BO_URL` | La dirección de la API del BackOffice | Te la da GDI (soporte@gdilatam.com) |
+| `GDI_BO_SCHEMA` | El identificador de tu municipio | Ídem |
+| `GDI_BO_USER_ID` | Tu usuario (un código largo con guiones) | Ídem |
 | `GDI_BO_API_KEY` | Tu key del BackOffice | La generás vos en el BackOffice, en «API Keys» |
 
 Ejemplo de cómo queda (con datos inventados):
@@ -28,7 +28,7 @@ Ejemplo de cómo queda (con datos inventados):
 ```json
 {
   "env": {
-    "GDI_BO_URL": "https://api.ejemplo.gdilatam.com",
+    "GDI_BO_URL": "https://backoffice-api.your-domain.com",
     "GDI_BO_SCHEMA": "100_mundev",
     "GDI_BO_USER_ID": "11111111-2222-3333-4444-555555555555",
     "GDI_BO_API_KEY": "la-key-que-generaste"
@@ -38,7 +38,7 @@ Ejemplo de cómo queda (con datos inventados):
 
 4. Guardá el archivo.
 
-La key vence a los **30 días**. Cuando vence, generás una nueva en el BackOffice y la reemplazás en este mismo archivo.
+Si le pusiste vencimiento (recomendado: **30 días**), cuando vence generás una nueva en el BackOffice y la reemplazás en este mismo archivo.
 
 ## 3. Abrir la carpeta con Claude Code
 
@@ -52,7 +52,7 @@ El chat común de Claude Desktop y la página web de Claude no abren carpetas: c
 
 ## 4. Confiar en la carpeta
 
-La primera vez, Claude Code pregunta si confiás en esta carpeta. Decí que **sí**. Si decís que no, no lee tus datos de conexión.
+La primera vez, Claude Code pregunta si confiás en esta carpeta. Decí que **sí**. Si no confiás en la carpeta, Claude Code no trabaja en ella.
 
 ## 5. Comprobar que tomó tus datos
 

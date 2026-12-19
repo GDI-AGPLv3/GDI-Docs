@@ -83,11 +83,7 @@ def build(name):
     skill = os.path.join(base, "SKILL.md")
     if not os.path.isfile(skill):
         sys.exit("%s no tiene SKILL.md" % base)
-    files = []
-    for root, dirs, names in os.walk(base):
-        dirs.sort()
-        for n in sorted(names):
-            files.append(os.path.join(root, n))
+    files = _archivos_de_skill(base)
     build_zip(name, files)
     build_prompt(name, skill)
     build_referencia(name, base, [f for f in files if f != skill])
@@ -165,13 +161,9 @@ def build_proyecto():
         if not os.path.isfile(path):
             _fallo("falta la plantilla %s" % path)
         entradas.append((PROYECTO_RAIZ + "/" + destino, path, True))
-    base = os.path.join(SRC, PROYECTO_SKILL)
-    for root, dirs, names in os.walk(base):
-        dirs.sort()
-        for n in sorted(names):
-            path = os.path.join(root, n)
-            rel = os.path.relpath(path, SRC).replace(os.sep, "/")
-            entradas.append((PROYECTO_RAIZ + "/.claude/skills/" + rel, path, False))
+    for path in _archivos_de_skill(os.path.join(SRC, PROYECTO_SKILL)):
+        rel = os.path.relpath(path, SRC).replace(os.sep, "/")
+        entradas.append((PROYECTO_RAIZ + "/.claude/skills/" + rel, path, False))
     target = os.path.join(OUT, PROYECTO_ZIP)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         for arc, path, lf in entradas:
@@ -184,15 +176,40 @@ def _fallo(msg):
     sys.exit(1)
 
 
+def _archivos_de_skill(base):
+    """Archivos de la carpeta de una skill. Solo se aceptan `*.md`: cualquier
+    otro archivo (un .env, un settings.json olvidado) corta el armado."""
+    files = []
+    for root, dirs, names in os.walk(base):
+        dirs.sort()
+        for n in sorted(names):
+            path = os.path.join(root, n)
+            if not n.lower().endswith(".md"):
+                _fallo("%s: en la carpeta de una skill solo van archivos .md" % path)
+            files.append(path)
+    return files
+
+
+def _prohibido(arc):
+    """Nombres que nunca viajan en un ZIP (comparados en minuscula)."""
+    nombre = arc.rsplit("/", 1)[-1].lower()
+    return (nombre.startswith(".env")
+            or (nombre.startswith("settings") and nombre.endswith(".json"))
+            or nombre.endswith(".local.json"))
+
+
 def verificar(names):
     """Revisa los ZIP generados. Cualquier problema corta con codigo 1."""
     errores = []
 
-    # 1. Ningun ZIP lleva algo con forma de key real.
+    # 1. Ningun ZIP lleva archivos prohibidos (.env*, settings*.json, *.local.json)
+    #    ni algo con forma de key real.
     zips = [os.path.join(OUT, n + ".zip") for n in names] + [os.path.join(OUT, PROYECTO_ZIP)]
     for target in zips:
         with zipfile.ZipFile(target) as z:
             for arc in z.namelist():
+                if _prohibido(arc):
+                    errores.append("%s: no puede viajar %s" % (target, arc))
                 if KEY_REAL.search(z.read(arc)):
                     errores.append("%s: %s tiene algo con forma de key real (sk-gdi-...)" % (target, arc))
 
@@ -209,10 +226,6 @@ def verificar(names):
         for obligatorio in PROYECTO_OBLIGATORIOS:
             if obligatorio not in arcs:
                 errores.append("%s: falta %s" % (proyecto, obligatorio))
-        for arc in arcs:
-            nombre = arc.rsplit("/", 1)[-1]
-            if nombre == "settings.local.json" or nombre == ".env":
-                errores.append("%s: no puede viajar %s" % (proyecto, arc))
         gi = PROYECTO_RAIZ + "/.gitignore"
         if gi in arcs:
             lineas = [l.strip() for l in z.read(gi).decode("utf-8").splitlines()]

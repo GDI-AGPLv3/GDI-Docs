@@ -243,7 +243,8 @@ def menciona_proveedor(line, permitidas=()):
     return None
 
 
-# Excepciones que valen SOLO en un archivo (ruta relativa -> textos permitidos).
+# Excepciones que valen SOLO en un archivo y SOLO para la regla
+# `interno:ruta-privada` (ruta relativa -> textos permitidos).
 # GDI-1335D: `.claude/skills/` y `.claude/settings.local.json` son la carpeta de
 # trabajo del administrador (la del ZIP del proyecto), no un repo interno de GDI.
 _CARPETA_ADMIN = (".claude/skills/", ".claude/settings.local.json")
@@ -251,15 +252,19 @@ ALLOW_POR_ARCHIVO = {
     "plantillas/proyecto-backoffice/CLAUDE.md": _CARPETA_ADMIN,
     "plantillas/proyecto-backoffice/LEEME.md": _CARPETA_ADMIN,
     "plantillas/proyecto-backoffice/gitignore": _CARPETA_ADMIN,
-    "plantillas/proyecto-backoffice/settings.local.json.ejemplo": _CARPETA_ADMIN,
     "docs/administradores/operar-por-api.md": _CARPETA_ADMIN,
 }
 
+# Plantillas sin extension conocida que igual se revisan (por nombre exacto,
+# sin abrir EXTS a todo el repo). GDI-1335D.
+ARCHIVOS_SIN_EXTENSION = {
+    "plantillas/proyecto-backoffice/gitignore",
+    "plantillas/proyecto-backoffice/settings.local.json.ejemplo",
+}
 
-def should_skip(line, rel=None):
-    if any(a in line for a in ALLOW):
-        return True
-    return any(a in line for a in ALLOW_POR_ARCHIVO.get(rel, ()))
+
+def should_skip(line):
+    return any(a in line for a in ALLOW)
 
 
 def scan_file(path):
@@ -278,9 +283,14 @@ def scan_file(path):
                                      "usa el generico: proveedor de autenticacion, almacenamiento S3 compatible, "
                                      "proveedor de modelos LLM, proveedor de correo, servidores, hosting de frontends"))
                         continue
-                if should_skip(line, rel):
+                if should_skip(line):
                     continue
                 for rid, rx, what, fix in RULES:
+                    # La excepcion por archivo vale SOLO para la regla de rutas internas:
+                    # el resto de las reglas se sigue aplicando a esa linea.
+                    if rid == "interno:ruta-privada" and \
+                            any(a in line for a in ALLOW_POR_ARCHIVO.get(rel, ())):
+                        continue
                     m = rx.search(line)
                     if m:
                         hits.append((path, n, rid, m.group(0)[:60], what, fix))
@@ -299,8 +309,10 @@ def collect(targets):
         for root, dirs, names in os.walk(t):
             dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
             for name in names:
-                if os.path.splitext(name)[1].lower() in EXTS:
-                    files.append(os.path.join(root, name))
+                path = os.path.join(root, name)
+                rel = os.path.relpath(path).replace("\\", "/")
+                if os.path.splitext(name)[1].lower() in EXTS or rel in ARCHIVOS_SIN_EXTENSION:
+                    files.append(path)
     return sorted(files)
 
 
