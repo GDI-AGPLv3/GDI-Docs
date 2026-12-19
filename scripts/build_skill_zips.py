@@ -6,11 +6,11 @@ Fuente unica: `skills/<nombre>/` (SKILL.md + archivos de apoyo). Todo se genera
 en el deploy y NO se versiona, asi nunca queda una descarga vieja publicada.
 
 Escribe en docs/descargas/:
-- `<nombre>.zip`: la carpeta `<nombre>/` con el SKILL.md adentro, que es lo que
-  pide claude.ai para subir una skill y lo que Claude Code espera en
-  `~/.claude/skills/`.
-- `<nombre>-prompt.txt`: la MISMA skill (el SKILL.md sin su cabecera) con los
-  datos de conexion arriba, para pegarla en una conversacion sin instalar nada.
+- `<nombre>.zip`: la carpeta `<nombre>/` con el SKILL.md adentro (skill sola).
+  La pagina ya no la ofrece (GDI-1335D, opcion B: solo Claude Code), pero se
+  sigue generando por los enlaces viejos y la prueba de card.
+- `<nombre>-prompt.txt`: la MISMA skill (el SKILL.md sin su cabecera) con una
+  cabecera corta. La pagina la enlaza solo para leer las reglas que sigue la IA.
   El prompt ES la skill: no hay un texto aparte que se pueda desfasar.
 - `<nombre>-referencia.txt`: los archivos de apoyo (la referencia de endpoints)
   en texto plano. El paso 0 del SKILL.md le pide al agente bajarla de aca, asi
@@ -24,8 +24,7 @@ Escribe en docs/descargas/:
       GDI-BackOffice/.claude/skills/gdi-backoffice-admin/...
   Las plantillas salen de `plantillas/proyecto-backoffice/` (el `gitignore` de
   ahi se guarda como `.gitignore`); la skill, de `skills/gdi-backoffice-admin/`.
-  El ZIP de skill sola (`gdi-backoffice-admin.zip`, el que se sube a claude.ai)
-  sigue igual.
+  El ZIP de skill sola (`gdi-backoffice-admin.zip`) sigue igual.
 
 Al final verifica los ZIP y corta con codigo 1 si algo esta mal (falta un
 archivo, viaja un settings.local.json o un .env, el .gitignore no protege la
@@ -68,11 +67,10 @@ FIXED_DATE = (2026, 1, 1, 0, 0, 0)
 CABECERA_PROMPT = """\
 Esta es la skill "{name}" de GDI. Seguí estas instrucciones durante toda la conversación.
 
-DATOS DE CONEXIÓN (completar antes de pegar)
-- GDI_BO_URL (URL de la API): <completar>
-- GDI_BO_SCHEMA (identificador del municipio): <completar>
-- GDI_BO_USER_ID (mi usuario, UUID): <completar>
-- GDI_BO_API_KEY: la tenés en la variable de entorno GDI_BO_API_KEY o te la paso aparte. Nunca la muestres ni la escribas en archivos.
+DATOS DE CONEXIÓN
+Salen de las variables de entorno de la carpeta de trabajo (GDI_BO_URL, GDI_BO_SCHEMA,
+GDI_BO_USER_ID y GDI_BO_API_KEY). Nunca pidas ni aceptes la key por chat, y nunca la muestres
+ni la escribas en archivos.
 
 Empezá por el paso 0 (bajar la referencia de endpoints), después probá la conexión y esperá mi pedido.
 """

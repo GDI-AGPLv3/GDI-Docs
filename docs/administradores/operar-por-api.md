@@ -21,7 +21,7 @@ vigente. Así, aunque la skill la hayas descargado hace meses, Claude siempre tr
 de endpoints actual.
 
 [:material-download: Descargar la carpeta de trabajo (ZIP)](../descargas/gdi-backoffice-proyecto.zip){ .md-button .md-button--primary }
-[:material-download: Skill sola (.txt)](../descargas/gdi-backoffice-admin-prompt.txt){ .md-button }
+[:material-file-document-outline: Qué reglas sigue la IA (.txt)](../descargas/gdi-backoffice-admin-prompt.txt){ .md-button }
 [:material-file-document-outline: Referencia de endpoints (.txt)](../descargas/gdi-backoffice-admin-referencia.txt){ .md-button }
 [:material-book-open-variant: Ver los endpoints](operar-por-api-referencia.md){ .md-button }
 
@@ -48,6 +48,10 @@ de endpoints actual.
 | **Claude Code** | En la terminal, en VS Code o en la pestaña **Code** de Claude Desktop. Abre carpetas, baja la referencia de este sitio y llama a la API (ver [paso 3](#paso-3-armar-tu-carpeta-de-trabajo)). El chat de Claude Desktop y claude.ai no abren carpetas |
 | **Una API Key** | La creás vos mismo en el BackOffice ([paso 1](#paso-1-crear-la-api-key)) |
 | **Los datos de conexión** | URL, identificador del municipio y tu ID de usuario ([paso 2](#paso-2-pedir-los-datos-de-conexion)) |
+
+!!! warning "Por ahora, solo con Claude Code"
+    Hoy esto funciona con Claude Code. En claude.ai y en el chat de Claude Desktop todavía no,
+    porque no hay una forma segura de darles la key. **Nunca pegues la key en un chat.**
 
 ---
 
@@ -123,35 +127,16 @@ Además de la key, Claude necesita tres datos que hoy entrega GDI. Pedilos a
     compartido, y no la mandes por mail: viaja con tu key adentro. La carpeta trae un
     `.gitignore` que deja afuera ese archivo, pero eso solo te cuida si usás git.
 
-### Sin Claude Code: pegar la skill
-
-1. [Descargá la skill como .txt](../descargas/gdi-backoffice-admin-prompt.txt) o copiala del
-   recuadro de abajo (botón de copiar, arriba a la derecha).
-2. Arriba de todo, completá los tres `<completar>` con tus datos de conexión (paso 2).
-3. Pegala al **empezar cada conversación** con Claude. Lo primero que va a hacer es bajar la
-   referencia de endpoints de `docs.gdilatam.com` y leerla; después prueba la conexión y espera
-   tu pedido.
-
-??? example "Ver la skill completa para copiar"
-
-    ```text
-    --8<-- "docs/descargas/gdi-backoffice-admin-prompt.txt"
-    ```
-
 !!! info "Acceso a internet"
-    Claude tiene que poder salir a internet a **dos** lugares: `docs.gdilatam.com`, para bajar
-    la referencia, y el dominio de tu `GDI_BO_URL`, para llamar a la API. Claude Code ya tiene
-    acceso.
-
-    - **claude.ai / Claude Desktop:** en **Configuración → Capacidades**, habilitá la ejecución
-      de código con acceso a red. Si te pide una lista de dominios, agregá los dos. La key que
-      pegues queda en el historial de ese chat: usá una key con vencimiento y borrá la
-      conversación si la compartís.
+    Claude Code sale a internet a **dos** lugares: `docs.gdilatam.com`, para bajar la
+    referencia, y el dominio de tu `GDI_BO_URL`, para llamar a la API. Si tu red bloquea alguno
+    de los dos, pedile a quien la administra que los habilite.
 
 !!! tip "Si Claude no puede bajar la referencia"
-    La skill le pide que te avise y no siga. En ese caso, descargá vos la
-    [referencia de endpoints (.txt)](../descargas/gdi-backoffice-admin-referencia.txt) y adjuntásela
-    en la conversación junto con la skill.
+    Usa la copia de la referencia que viene dentro de la carpeta de trabajo. Si tampoco la
+    encuentra, te avisa y no sigue: bajá de nuevo la
+    [carpeta de trabajo (ZIP)](../descargas/gdi-backoffice-proyecto.zip) y reemplazá la skill
+    (ver [Cómo actualizar la skill de GDI](#como-actualizar-la-skill-de-gdi)).
 
 ## Paso 4: probar
 
@@ -231,18 +216,6 @@ description: Alta completa de un empleado nuevo de la Municipalidad del Futuro. 
 
 Abrí de nuevo la carpeta con Claude Code y pedile: *"Usá alta-de-empleado para Juan Pérez, de
 Rentas."* Al actualizar la skill de GDI, las tuyas no se pierden.
-
-### Skill sola (ZIP)
-
-El mismo contenido, sin la carpeta de trabajo: es el que se sube a claude.ai.
-
-[:material-download: Descargar la skill sola (ZIP)](../descargas/gdi-backoffice-admin.zip){ .md-button }
-
-=== "claude.ai / Claude Desktop"
-
-    1. En **Configuración → Capacidades → Skills**, subí el ZIP sin descomprimirlo.
-    2. Habilitá la ejecución de código con acceso a red (ver paso 3).
-    3. Al empezar cada conversación, pasale los datos de conexión.
 
 ## Límites
 
