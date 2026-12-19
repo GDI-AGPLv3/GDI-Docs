@@ -32,7 +32,9 @@ GDI publica la referencia **vigente** en su documentación. Antes de la primera 
 ## 1. Conexión
 
 Se necesitan cuatro datos. Buscalos en este orden: variables de entorno, y si no están,
-pedíselos al administrador.
+pedíselos al administrador. En Claude Code, si faltan las variables, decile que complete el
+archivo `settings.local.json` de la carpeta `.claude` de su carpeta de trabajo (los pasos están
+en el `LEEME.md` de esa carpeta) y que abra Claude Code de nuevo.
 
 | Variable | Qué es | De dónde sale |
 |---|---|---|
