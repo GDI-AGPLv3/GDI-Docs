@@ -62,7 +62,7 @@ Sin **todo** lo de la tabla 1.1 la instalación no termina. Juntalo antes de toc
 | 4 | **Servidor Linux** | el municipio | ver 1.3 | — |
 | 5 | **Dominio con 7 registros DNS** tipo A → `<IP>` | el municipio | ver 1.4 | sin HTTPS no hay login |
 | 6 | **Tenant de Auth0** | el municipio (cuenta gratis) | el login de todas las personas | **no hay alternativa**: ver 1.2 |
-| 7 | **Salida a internet** del servidor | la red del municipio | ver 1.5 | la licencia no se activa ni se renueva |
+| 7 | **Salida a internet** del servidor, **siempre**; hoy directa (por el proxy del municipio, todavía no: ver 1.5) | la red del municipio | ver 1.5 | la licencia no se activa ni se renueva |
 | 8 | **Un mail de administrador** | el municipio | entra al Panel (`PANEL_ADMIN_EMAILS`) | nadie puede crear municipios |
 
 > **No confundas el código con el número de licencia.** El código tiene tres grupos de 4
@@ -106,7 +106,7 @@ paso 8 falla sin decir por qué.
 
 ### 1.4. Los 7 registros DNS
 
-**Los DNS los carga una persona, no el instalador.** Si los maneja otra área del municipio u
+**Los DNS los carga una persona, no el instalador.** Si los maneja otra área del municipio o
 tu proveedor de DNS y vos no tenés acceso
 directo, pedilos **con anticipación**, apenas tengas la IP. Es lo único que frena la
 instalación: todo lo demás lo hace quien instala.
@@ -146,7 +146,7 @@ Puerto de salida **443 (HTTPS)**, salvo donde la tabla dice otro.
 | Destino | Para qué | Cuándo | Dónde se ve |
 |---|---|---|---|
 | `ghcr.io` y `pkg-containers.githubusercontent.com` | instalador e imágenes de GDI | al instalar y actualizar | `docker login ghcr.io` (paso de instalación) |
-| `registry-1.docker.io`, `auth.docker.io` y `production.cloudflare.docker.com` (Docker Hub) | imágenes públicas: `valkey/valkey` (la caché), `tecnativa/docker-socket-proxy`, `willfarrell/autoheal` y, según lo que se instale, `postgres`, `python` y `grafana/alloy`. El proxy **no** sale de acá: sale de `ghcr.io` | al instalar y actualizar | `image:` sin `ghcr.io` en los `docker-compose*.yml` |
+| `registry-1.docker.io`, `auth.docker.io` y `production.cloudflare.docker.com` (Docker Hub) | imágenes públicas: `valkey/valkey` (la caché), `tecnativa/docker-socket-proxy`, `willfarrell/autoheal` y, según lo que se instale, `postgres`, `python`, `grafana/alloy` y `edoburu/pgbouncer`. El proxy **no** sale de acá: sale de `ghcr.io` | al instalar y actualizar | `image:` sin `ghcr.io` en los `docker-compose*.yml` |
 | `download.docker.com`, `get.docker.com` | instalar Docker | una vez | `scripts/instalar-desatendido.sh` |
 | los repositorios de paquetes del sistema operativo (en Ubuntu: `archive.ubuntu.com`, `security.ubuntu.com` o el espejo que traiga la imagen) | instalar `curl`, `jq` e `iptables-persistent` (paso 2), y los parches de seguridad | al instalar y en cada parche | `apt-get` del paso 2 |
 | `license.gdilatam.com` | activar y **renovar** la licencia (cada semana) | **siempre** | `GDI_LICENSE_HEARTBEAT_URL` en `.env.example` |
@@ -203,17 +203,21 @@ Si aparece una línea `REJECT` (en las imágenes que lo traen suele estar en la 
 ```bash
 sudo iptables -I INPUT 5 -p tcp --dport 80 -j ACCEPT
 sudo iptables -I INPUT 5 -p tcp --dport 443 -j ACCEPT
-sudo apt-get update && sudo apt-get install -y iptables-persistent
+sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y iptables-persistent
 sudo netfilter-persistent save
 ```
 
 El `5` es la posición: va antes del `REJECT`. Si en tu imagen el `REJECT` está en otra posición,
 usá ese número.
 
+El `DEBIAN_FRONTEND=noninteractive` evita que la instalación pregunte si guardar las reglas.
+Las guarda el `netfilter-persistent save` de la línea siguiente.
+
 **Por qué antes de Docker:** Docker agrega sus propias reglas al firewall al instalarse, y en
 `iptables` el orden importa (gana la primera regla que coincide). Si abrís los puertos después,
 el `netfilter-persistent save` guarda también las reglas de Docker y una regla mal ubicada puede
-dejar el 80 cerrado.
+dejar el 80 cerrado. Además, guardar después de Docker deja en `rules.v4` las cadenas `DOCKER` y
+su NAT de ese momento. Al reiniciar, esas reglas viejas vuelven aunque los contenedores hayan cambiado.
 
 **CHECK:** `sudo iptables -L INPUT -n --line-numbers` muestra los `ACCEPT` del 80 y el 443
 **arriba** del `REJECT`. Si la imagen no trae `REJECT`, no hay nada que hacer en esta capa.
