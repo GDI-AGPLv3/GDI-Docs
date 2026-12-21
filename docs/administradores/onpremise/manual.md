@@ -62,7 +62,7 @@ Sin **todo** lo de la tabla 1.1 la instalación no termina. Juntalo antes de toc
 | 4 | **Servidor Linux** | el municipio | ver 1.3 | — |
 | 5 | **Dominio con 7 registros DNS** tipo A → `<IP>` | el municipio | ver 1.4 | sin HTTPS no hay login |
 | 6 | **Tenant de Auth0** | el municipio (cuenta gratis) | el login de todas las personas | **no hay alternativa**: ver 1.2 |
-| 7 | **Salida a internet** del servidor, **siempre**; hoy directa (por el proxy del municipio, todavía no: ver 1.5) | la red del municipio | ver 1.5 | la licencia no se activa ni se renueva |
+| 7 | **Salida a internet** del servidor, **siempre**; hoy directa (por el proxy del municipio, todavía no: ver 1.5) | la red del municipio | ver 1.5 | no se instala: sin licencia, sin login, sin sello de tiempo en las firmas |
 | 8 | **Un mail de administrador** | el municipio | entra al Panel (`PANEL_ADMIN_EMAILS`) | nadie puede crear municipios |
 
 > **No confundas el código con el número de licencia.** El código tiene tres grupos de 4
