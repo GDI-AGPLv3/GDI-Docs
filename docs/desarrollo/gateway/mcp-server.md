@@ -471,7 +471,7 @@ Guarda cambios en un documento editable (draft o rejected).
 |-----------|------|---------|-------------|
 | `document_id` | string | *requerido* | UUID del documento |
 | `reference` | string | null | Nuevo asunto |
-| `content` | string | null | HTML del contenido |
+| `content` | string | null | HTML del contenido. Con una imagen pegada adentro (`<img src="data:...">`) da error y no guarda ningún cambio |
 | `signers` | array | null | Lista de firmantes `[{user_id, is_numerator, signing_order}]`. `signing_order`: `0` o sin dato = firma cuando quiere; `1`, `2`, `3`… = en ese orden; mismo número = a la vez. El numerador lo ignora y firma último |
 
 #### 30. `start_signing`

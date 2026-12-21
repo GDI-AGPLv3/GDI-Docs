@@ -72,8 +72,10 @@ Los endpoints que devuelven listas soportan paginación con los siguientes pará
 
 | Parámetro | Tipo | Default | Descripción |
 |-----------|------|---------|-------------|
-| `page` | int | `1` | Número de página |
-| `page_size` | int | `20` | Cantidad de resultados por página (máximo `100`) |
+| `page` | int | `1` | Número de página, de `1` en adelante |
+| `page_size` | int | `20` | Cantidad de resultados por página, de `1` a `100` (la lista de usuarios admite hasta `200`) |
+
+Un valor fuera de rango o que no es un número da `400` con el motivo. No se recorta ni se ignora.
 
 La respuesta incluye metadatos de paginación:
 
@@ -160,10 +162,10 @@ Documentación completa: [Documentos](documentos.md)
 | `GET` | `/system/case-templates` | Plantillas de expedientes |
 | `GET` | `/system/users/list` | Listar todos los usuarios del tenant |
 | `GET` | `/system/users/search` | Buscar usuarios por nombre (autocompletado) |
-| `GET` | `/system/users/{user_id}` | Información de un usuario (solo propia) |
+| `GET` | `/system/users/{user_id}` | Ficha de un usuario del mismo municipio |
 
-!!! note "Restricción en GET /system/users/{user_id}"
-    Por seguridad (SEC-12), el usuario solo puede consultar su propia información. Intentar consultar otro `user_id` devuelve `403`.
+!!! note "Qué ficha se puede ver"
+    La propia y la de cualquier usuario activo del mismo municipio. La ficha de otro no trae `last_access`. Un usuario dado de baja, de otro municipio o que no existe da `404`.
 
 Documentación completa: [Sistema y Catálogos](sistema.md)
 

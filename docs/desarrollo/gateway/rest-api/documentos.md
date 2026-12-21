@@ -30,6 +30,8 @@ Busca documentos con filtros opcionales. Soporta paginación.
 | `date_from` | string | - | Rango propio: fecha desde, incluida (`YYYY-MM-DD`) |
 | `date_to` | string | - | Rango propio: fecha hasta, incluida (`YYYY-MM-DD`). Si también mandás `date_filter`, manda `date_filter` |
 
+Un filtro de fecha con otro valor u otro formato da `400` con los valores válidos.
+
 **Ejemplo:**
 
 ```bash
@@ -631,6 +633,7 @@ curl -X PATCH "https://gateway.your-domain.com/api/v1/documents/f6a7b8c9-d0e1-23
 | Código | Descripción |
 |--------|-------------|
 | `400` | El documento no está en estado borrador |
+| `400` | El texto trae una imagen pegada adentro (`<img src="data:...">`). No se guarda ningún cambio. La imagen se sube desde la app, con el botón Insertar imagen |
 | `403` | Sin permisos para editar este documento |
 | `404` | Documento no encontrado |
 
