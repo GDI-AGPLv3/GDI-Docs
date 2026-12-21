@@ -801,7 +801,7 @@ Cada archivo que entra (PDF importado o adjunto) pasa por el antivirus (ClamAV) 
 - El resto de GDI anda normal.
 - Para no pasarse de los 2 GB, la lista nueva no se prueba cargando una segunda copia (lo pone solo el arranque del antivirus). Si una lista nueva llegara rota, el antivirus queda sin servicio y GDI rechaza los archivos que no pudo revisar hasta que se arregle: nunca deja pasar un archivo sin revisar.
 
-Para que no pase, el antivirus necesita **2 GB más de memoria**: `CLAMAV_MEM=4g` y `CLAMAV_RELOAD_CONCURRENT=yes`. El instalador desatendido lo avisa (no corta): con `CLAMAV_RELOAD_CONCURRENT=no` explica la pausa, con un valor que no sea `yes` ni `no` (en minúscula) frena la instalación porque el antivirus no arrancaría, y en un servidor con menos de 11 GB de RAM que no lo puso en `no` sugiere `CLAMAV_RELOAD_CONCURRENT=no` y `CLAMAV_MEM=2g` (no lo cambia solo).
+Para que no pase, el antivirus necesita **2 GB más de memoria**: `CLAMAV_MEM=4g` y `CLAMAV_RELOAD_CONCURRENT=yes`. El instalador desatendido lo avisa (no corta): con `CLAMAV_RELOAD_CONCURRENT=no` explica la pausa, con un valor que no sea `yes` ni `no` (en minúscula) avisa que el antivirus no va a arrancar, y en un servidor con menos de 11 GB de RAM que no lo puso en `no` sugiere `CLAMAV_RELOAD_CONCURRENT=no` y `CLAMAV_MEM=2g` (no lo cambia solo).
 
 **CHECK:** `gdi ps clamav` → `healthy`; `gdi logs clamav | grep -i -E 'clamav-arranque|database'` muestra la configuración aplicada y la versión de la lista de virus.
 
