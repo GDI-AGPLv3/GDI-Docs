@@ -228,19 +228,24 @@ Crear una cuenta en [auth0.com](https://auth0.com) y un tenant. Su dominio (por 
 Las **Logout URLs** importan: si no coinciden, nadie puede cerrar sesión.
 
 #### Duración de la sesión (recomendado)
-GDI saca a la persona después de **48 h sin uso** y, sí o sí, a los **10 días** de haber entrado.
-Con los valores de fábrica, Auth0 recuerda el ingreso hasta 30 días: cuando GDI te saca, volvés a
-entrar sin escribir la clave. Para que el reingreso pida la clave, Auth0 tiene que durar lo mismo que GDI:
+GDI saca a la persona después de **3 días sin uso** y, sí o sí, a los **30 días** de haber entrado.
+Auth0 tiene que tener los mismos números. Si dura menos, la sesión se corta antes de lo que GDI
+permite. Si dura más, cuando GDI te saca volvés a entrar sin escribir la clave.
 
-- *Settings → Advanced → Login Session Management:* **Inactivity timeout** = 48 h (2.880 minutos)
-  y **Require log in after** = 240 h (14.400 minutos), o sea 10 días.
+- *Settings → Advanced → Login Session Management:* **Inactivity timeout** = 72 h (4.320 minutos,
+  `idle_session_lifetime`) y **Require log in after** = 720 h (43.200 minutos, `session_lifetime`),
+  o sea 30 días. Son los valores de fábrica de Auth0: si nunca los cambiaste, ya están bien.
 - En `GDI Frontend` y `GDI BackOffice`, abrí *Settings → Refresh Token Expiration*:
-  - **Set Maximum Refresh Token Lifetime: ON**, 867.600 segundos (10 días y 1 hora).
-  - **Set Idle Refresh Token Lifetime: ON**, 259.200 segundos (72 h).
+  - **Set Maximum Refresh Token Lifetime: ON**, 2.595.600 segundos (30 días y 1 hora).
+  - **Set Idle Refresh Token Lifetime: ON**, 345.600 segundos (96 h: los 3 días sin uso y 24 h de
+    margen entre una renovación y el último uso).
   - **Refresh Token Rotation: OFF**.
   - El Panel y el asistente (MCP) no se tocan.
 
-Si no se cambia nada, GDI funciona igual. La única diferencia es que el reingreso entra sin pedir la clave.
+> **Si instalaste con una versión anterior (48 h / 10 días)**, actualizá estos números en Auth0 al
+> instalar esta versión: si no, la sesión se corta a los 10 días aunque GDI permita 30.
+
+Si no se cambia nada, GDI funciona igual. La única diferencia es que el reingreso puede entrar sin pedir la clave.
 
 ### 4.4. Conexiones en las tres aplicaciones
 En **cada una** de las tres: pestaña **Connections** → activar **Username-Password-Authentication**
