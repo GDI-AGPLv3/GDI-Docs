@@ -90,12 +90,12 @@ La lista agrupa a los firmantes según [cuándo firma cada uno](crear-editar-doc
 
 | Grupo | Quiénes están |
 |-------|---------------|
-| **Firma en cualquier momento** | Los que quedaron en «Indistinto». No esperan a nadie |
 | **1 · Firma primero** | Los que tienen el número más bajo. Si son varios, firman a la vez |
 | **2 · Firma después** | Los del número siguiente. Esperan a los del número anterior |
+| **Firma en cualquier momento** | Los que quedaron en «Indistinto». No esperan a nadie, pero tienen que firmar antes del último |
 | **Firma último** | El **numerador**: espera a todos y le da el número oficial al documento |
 
-Si nadie tiene número, se ven solo el primer grupo y el último. Cuando ya firmaron todos, la lista dice únicamente quién numeró el documento.
+Si nadie tiene número, se ven solo «Firma en cualquier momento» y «Firma último». Cuando ya firmaron todos, la lista dice únicamente quién numeró el documento.
 
 ### Aviso de certificado de origen
 
