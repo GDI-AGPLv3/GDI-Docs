@@ -62,7 +62,7 @@ Sin **todo** lo de la tabla 1.1 la instalación no termina. Juntalo antes de toc
 | 4 | **Servidor Linux** | el municipio | ver 1.3 | — |
 | 5 | **Dominio con 7 registros DNS** tipo A → `<IP>` | el municipio | ver 1.4 | sin HTTPS no hay login |
 | 6 | **Tenant de Auth0** | el municipio (cuenta gratis) | el login de todas las personas | **no hay alternativa**: ver 1.2 |
-| 7 | **Salida a internet** del servidor | la red del municipio | ver 1.5 | la licencia no se activa ni se renueva |
+| 7 | **Salida a internet** del servidor, **siempre**; hoy directa (por el proxy del municipio, todavía no: ver 1.5) | la red del municipio | ver 1.5 | no se instala: sin licencia, sin login, sin sello de tiempo en las firmas |
 | 8 | **Un mail de administrador** | el municipio | entra al Panel (`PANEL_ADMIN_EMAILS`) | nadie puede crear municipios |
 
 > **No confundas el código con el número de licencia.** El código tiene tres grupos de 4
@@ -94,7 +94,22 @@ proveedor soportado hoy (Keycloak dentro del compose está planificado).
 
 El puerto 81 (panel del proxy) **no** se abre: escucha solo en `localhost` a propósito.
 
+**Los puertos se abren en dos capas.** Las dos tienen que dejar pasar el 80 y el 443:
+1. **El firewall del proveedor de nube.** Se configura en su consola (según el proveedor se llama «security list», «security group» o «reglas de firewall»).
+2. **El firewall del sistema operativo**, dentro del servidor. En algunas nubes, la imagen de
+   Ubuntu ya trae reglas `REJECT` que cierran todo menos el 22. Se
+   arregla en el [paso 2](#2-preparar-el-servidor), antes de instalar Docker.
+
+Abrir solo una de las dos no alcanza. Ejemplo: la Municipalidad del Futuro abre el 80 y el 443
+en la consola de la nube, pero la imagen trae el `REJECT`; Let's Encrypt no llega al 80 y el
+paso 8 falla sin decir por qué.
+
 ### 1.4. Los 7 registros DNS
+
+**Los DNS los carga una persona, no el instalador.** Si los maneja otra área del municipio o
+tu proveedor de DNS y vos no tenés acceso
+directo, pedilos **con anticipación**, apenas tengas la IP. Es lo único que frena la
+instalación: todo lo demás lo hace quien instala.
 
 Todos tipo **A**, apuntando a `<IP>`, cargados **antes** del paso 8:
 
@@ -110,21 +125,57 @@ Todos tipo **A**, apuntando a `<IP>`, cargados **antes** del paso 8:
 
 **CHECK** (desde cualquier máquina): `dig +short gdi.<BASE>` y los otros seis devuelven `<IP>`.
 
-### 1.5. Salida a internet (HTTPS, puerto 443)
+### 1.5. Salida a internet (OBLIGATORIA)
 
-| Destino | Para qué | Cuándo |
-|---|---|---|
-| `ghcr.io` y `pkg-containers.githubusercontent.com` | instalador e imágenes de GDI | al instalar y actualizar |
-| `registry-1.docker.io` | proxy y Valkey (la caché) | al instalar y actualizar |
-| `download.docker.com`, `get.docker.com` | instalar Docker | una vez |
-| `license.gdilatam.com` | activar y **renovar** la licencia (cada semana) | **siempre** |
-| `acronimos.gdilatam.com` | registro central de siglas (no puede haber dos municipios con la misma) | al crear municipios |
-| `<AUTH0_DOMAIN>` | validar logins y dar de alta usuarios | **siempre** |
-| `acme-v02.api.letsencrypt.org` | certificados HTTPS | al instalar y en cada renovación (~60 días) |
-| `openrouter.ai` | IA (si se usa) | siempre |
-| el servidor SMTP del municipio | mails (si se usa) | siempre |
+**El servidor tiene que tener salida a internet siempre, no solo al instalar.** Es un requisito
+de instalación, no una opción: sin salida no se instala. Hoy tiene que ser directa: la salida
+por el proxy del municipio todavía no está soportada (ver «Con proxy», abajo). **No existe modo
+sin conexión.**
 
-**No existe modo sin conexión.** La licencia se activa y se renueva solo contra GDI.
+Para qué se usa, en corto:
+- **Instalar y actualizar:** bajar el instalador, las imágenes y Docker.
+- **Licencia:** activarla y renovarla todas las semanas contra GDI. Sin renovación, se vence.
+- **Login:** cada persona entra por Auth0; el servidor valida contra él y da de alta usuarios.
+- **Firmas:** el sello de tiempo de cada documento firmado viene de una autoridad de sello de tiempo de afuera.
+- **Certificados HTTPS:** se emiten y se renuevan solos contra Let's Encrypt.
+- **Antivirus** (cuando entre el antivirus de documentos): baja la lista de virus cada 4 horas.
+- **Mails, IA, copias de seguridad y monitoreo:** si se usan.
+
+Puerto de salida **443 (HTTPS)**, salvo donde la tabla dice otro.
+
+| Destino | Para qué | Cuándo | Dónde se ve |
+|---|---|---|---|
+| `ghcr.io` y `pkg-containers.githubusercontent.com` | instalador e imágenes de GDI | al instalar y actualizar | `docker login ghcr.io` (paso de instalación) |
+| `registry-1.docker.io`, `auth.docker.io` y `production.cloudflare.docker.com` (Docker Hub) | imágenes públicas: `valkey/valkey` (la caché), `tecnativa/docker-socket-proxy`, `willfarrell/autoheal` y, según lo que se instale, `postgres`, `python`, `grafana/alloy` y `edoburu/pgbouncer`. El proxy **no** sale de acá: sale de `ghcr.io` | al instalar y actualizar | `image:` sin `ghcr.io` en los `docker-compose*.yml` |
+| `download.docker.com`, `get.docker.com` | instalar Docker | una vez | `scripts/instalar-desatendido.sh` |
+| los repositorios de paquetes del sistema operativo (en Ubuntu: `archive.ubuntu.com`, `security.ubuntu.com` o el espejo que traiga la imagen) | instalar `curl`, `jq` e `iptables-persistent` (paso 2), y los parches de seguridad | al instalar y en cada parche | `apt-get` del paso 2 |
+| `license.gdilatam.com` | activar y **renovar** la licencia (cada semana) | **siempre** | `GDI_LICENSE_HEARTBEAT_URL` en `.env.example` |
+| `acronimos.gdilatam.com` | registro central de siglas (no puede haber dos municipios con la misma) | al crear municipios | `docker-compose.premium.yml` |
+| `<AUTH0_DOMAIN>` | validar logins y dar de alta usuarios | **siempre** | `AUTH0_DOMAIN` en `.env.example` |
+| `timestamp.digicert.com` (**puerto 80**, HTTP) | sello de tiempo de las firmas | **siempre** (cada firma) | default de `TSA_URL` en Notary; el compose on-premise no lo cambia. Si el municipio usa otra autoridad, es la que ponga en `TSA_URL` |
+| `acme-v02.api.letsencrypt.org` | certificados HTTPS | al instalar y en cada renovación (~60 días) | proxy (Nginx Proxy Manager) |
+| lista de virus de ClamAV | antivirus de documentos | cada 4 horas | **a confirmar**: el destino exacto (y si sale directo o por un espejo) se confirma cuando el antivirus esté disponible |
+| `openrouter.ai` | IA: resúmenes, búsqueda inteligente, asistente (si se usa) | siempre | `OPENROUTER_API_KEY` en `.env.example` |
+| el servidor SMTP del municipio (puerto **587**, **465** o **25**, según `SMTP_PORT`) | mails (si se usa SMTP) | siempre | `SMTP_*` en `.env.example` |
+| `api.resend.com` | mails (si se usa Resend en vez de SMTP) y avisos de autoheal | siempre | `RESEND_API_KEY` en `docker-compose.yml`; `scripts/autoheal-notify.sh` |
+| `<cuenta>.r2.cloudflarestorage.com` | documentos, **solo** si se elige Cloudflare R2 en vez del almacenamiento local | siempre | `CF_R2_ENDPOINT` en `.env.example` |
+| el S3 de `PITR_S3_ENDPOINT` (Backblaze B2, R2, MinIO, AWS…) | copia de la base minuto a minuto (si `BACKUP_PITR=on`) | siempre (sube cada ~1 min) | `docker-compose.backup.yml` |
+| `hc-ping.com` | aviso de que la copia anduvo (si se completan `HC_PING_PITR_*`) | cada copia | `.env.example` |
+| la URL de `AUTOHEAL_WEBHOOK_URL` | aviso a Slack, Mattermost, ntfy… (si se completa) | cuando hay reinicios | `.env.example` |
+| las URL de `MONITOREO_PROM_URL` y `MONITOREO_LOKI_URL` (Grafana Cloud) | métricas y logs (solo con el monitoreo prendido) | siempre | `docker-compose.monitoreo.yml` |
+| la plataforma TAD del municipio (webhooks) | avisos a TAD | si se usa, **a confirmar** | sale directo: no usa proxy |
+
+**Las PCs que firman con token** (no el servidor) tienen que llegar a `firmadorgdi.gdilatam.com`:
+de ahí bajan el firmador.
+
+**Con proxy del municipio: todavía no soportado. Avisá a GDI Latam antes de instalar.** Hoy no
+funciona: Docker necesita su propia configuración de proxy, el compose no pasa
+`HTTP_PROXY`, `HTTPS_PROXY` ni `NO_PROXY` a los contenedores, y las pantallas (Node) ignoran esas
+variables. Sin eso no entra nadie. Mientras tanto, la salida tiene que ser directa.
+
+**CHECK** (desde el servidor): `curl -sI https://license.gdilatam.com | head -1` y
+`curl -sI http://timestamp.digicert.com | head -1` responden (cualquier código HTTP; un timeout o
+`Could not resolve host` es que no hay salida).
 
 ### 1.6. Opcional (funciona sin esto, con límites)
 
@@ -138,6 +189,40 @@ Todos tipo **A**, apuntando a `<IP>`, cargados **antes** del paso 8:
 ---
 
 ## 2. Preparar el servidor
+
+**Primero, el firewall del sistema operativo** (capa 2 de [1.3](#13-el-servidor)). Mirá si la
+imagen trae reglas `REJECT`:
+
+```bash
+sudo iptables -L INPUT -n --line-numbers
+```
+
+Si aparece una línea `REJECT` (en las imágenes que lo traen suele estar en la posición 5 o 6), abrí el 80 y el 443
+**antes** de esa línea y guardá las reglas para que sobrevivan un reinicio:
+
+```bash
+sudo iptables -I INPUT 5 -p tcp --dport 80 -j ACCEPT
+sudo iptables -I INPUT 5 -p tcp --dport 443 -j ACCEPT
+sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y iptables-persistent
+sudo netfilter-persistent save
+```
+
+El `5` es la posición: va antes del `REJECT`. Si en tu imagen el `REJECT` está en otra posición,
+usá ese número.
+
+El `DEBIAN_FRONTEND=noninteractive` evita que la instalación pregunte si guardar las reglas.
+Las guarda el `netfilter-persistent save` de la línea siguiente.
+
+**Por qué antes de Docker:** Docker agrega sus propias reglas al firewall al instalarse, y en
+`iptables` el orden importa (gana la primera regla que coincide). Si abrís los puertos después,
+el `netfilter-persistent save` guarda también las reglas de Docker y una regla mal ubicada puede
+dejar el 80 cerrado. Además, guardar después de Docker deja en `rules.v4` las cadenas `DOCKER` y
+su NAT de ese momento. Al reiniciar, esas reglas viejas vuelven aunque los contenedores hayan cambiado.
+
+**CHECK:** `sudo iptables -L INPUT -n --line-numbers` muestra los `ACCEPT` del 80 y el 443
+**arriba** del `REJECT`. Si la imagen no trae `REJECT`, no hay nada que hacer en esta capa.
+
+Después, Docker:
 
 ```bash
 sudo apt-get update && sudo apt-get install -y curl jq
