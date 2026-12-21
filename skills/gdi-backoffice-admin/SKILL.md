@@ -23,7 +23,7 @@ GDI publica la referencia **vigente** en su documentación. Antes de la primera 
    ```bash
    curl -sS -o gdi-bo-endpoints.txt https://docs.gdilatam.com/descargas/gdi-backoffice-admin-referencia.txt
    ```
-   Usá una descarga directa (`curl`, `Invoke-WebRequest` o la ejecución de código). **No uses una
+   Usá una descarga directa (`curl` o `Invoke-WebRequest`). **No uses una
    herramienta que resuma páginas web**: necesitás los endpoints y campos exactos.
 2. Leela completa. Es la fuente de verdad sobre qué endpoints existen y qué campos llevan.
 3. Si no la podés descargar, usá la copia local `reference/endpoints.md` si la tenés (viene con
@@ -31,8 +31,11 @@ GDI publica la referencia **vigente** en su documentación. Antes de la primera 
 
 ## 1. Conexión
 
-Se necesitan cuatro datos. Buscalos en este orden: variables de entorno, y si no están,
-pedíselos al administrador.
+Se necesitan cuatro datos y salen de las variables de entorno: los comandos usan siempre las
+variables, así que **no los recibas por chat** (ni la key ni los otros tres). Si falta alguno,
+pedile al administrador que lo cargue en el archivo `settings.local.json` de la carpeta
+`.claude` de su carpeta de trabajo (los pasos están
+en el `LEEME.md` de esa carpeta) y que abra Claude Code de nuevo.
 
 | Variable | Qué es | De dónde sale |
 |---|---|---|
@@ -46,8 +49,12 @@ Reglas para la API Key:
 - **Nunca la muestres, la repitas ni la escribas en un archivo** que no sea el que el admin
   indicó para guardarla. En los comandos usá siempre la variable (`$GDI_BO_API_KEY`), no el valor.
   No uses `curl -v` ni imprimas los encabezados de la petición: ahí aparece la key.
-- Si el admin la pega en el chat, usala pero recomendale moverla a una variable de entorno.
-- Si una llamada responde que la key está desactivada o expirada, pedile que genere otra.
+- **Nunca la pidas por chat.** Si el admin la pega igual, no la uses desde ahí: avisale que quedó
+  en el historial de la conversación, que la desactive en BackOffice → **API Keys**, que cree otra
+  y que la cargue en el archivo `settings.local.json` de la carpeta `.claude` de su carpeta de
+  trabajo.
+- Si una llamada responde que la key está desactivada o expirada, pedile que genere otra y que la
+  cargue en `settings.local.json`, no en el chat.
 
 Verificá la conexión con una lectura inocua antes de cualquier otra cosa:
 

@@ -30,3 +30,8 @@ jobs:
 
       - name: Buscar datos que no deben publicarse
         run: python scripts/check_publishable.py
+
+      # GDI-1335D: arma los ZIP de skills y los verifica (archivos obligatorios,
+      # nada de settings.local.json ni .env, nada con forma de key real).
+      - name: Armar y verificar los ZIP de skills
+        run: python scripts/build_skill_zips.py
