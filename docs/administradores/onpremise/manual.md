@@ -86,7 +86,7 @@ proveedor soportado hoy (Keycloak dentro del compose está planificado).
 |---|---|
 | Sistema | Ubuntu 22.04 o 24.04 (probado en 24.04). Windows solo con WSL2, sin soporte |
 | CPU | 4 vCPU |
-| RAM | 11 GB recomendado · 7 GB mínimo: 8 GB / 4 GB para GDI (medido: ~2,1 GB en uso con los 16 contenedores) **más 3 GB para el antivirus** (ver [7.2](#72-recursos-por-contenedor-cpu-y-memoria), «Antivirus») |
+| RAM | 11 GB recomendado · 7 GB mínimo: 8 GB / 4 GB para GDI (medido: ~2,1 GB en uso con los 16 contenedores) **más 3 GB para el antivirus** (ver [7.2](#72-recursos-por-contenedor-cpu-y-memoria), «Antivirus»). Con menos de 11 GB, el antivirus va en modo «Servidor chico» |
 | Disco | 80 GB (crece con los documentos si usás el almacenamiento local), **más 1 GB para la lista de virus del antivirus** |
 | IP | pública y fija |
 | Puertos de entrada | **80 y 443 abiertos a internet** (Let's Encrypt valida por el 80; la gente entra por el 443) · 22 para administrar |
@@ -794,14 +794,14 @@ Cada archivo que entra (PDF importado o adjunto) pasa por el antivirus (ClamAV) 
 | `CLAMAV_HTTP_PROXY_USERNAME`, `CLAMAV_HTTP_PROXY_PASSWORD` | vacías | usuario del proxy, si lo pide (van juntas; quedan en un archivo que solo lee root dentro del contenedor) |
 | `ANTIVIRUS_FIRMAS_MAX_DIAS` | `3` | antigüedad de la lista a partir de la cual `pdfcomposer` escribe `antivirus.firmas_viejas` en su log |
 
-**Servidor chico (menos de 20 GB de RAM).** Poné `CLAMAV_MEM=2g` y `CLAMAV_RELOAD_CONCURRENT=no`: el antivirus actualiza su lista sin copia de respaldo en memoria. Qué se nota:
+**Servidor chico (menos de 11 GB de RAM).** Con 11 GB alcanza el modo normal: sin topes, GDI usa ~2,1 GB y el antivirus llega a ~1,9 GB al recargar la lista. Con menos, poné `CLAMAV_MEM=2g` y `CLAMAV_RELOAD_CONCURRENT=no`: el antivirus actualiza su lista sin copia de respaldo en memoria. Qué se nota:
 
 - Cada 4 horas, durante hasta 1 minuto, el antivirus no revisa archivos. En una prueba real duró unos 8 segundos y las subidas esperaron sin fallar.
 - En el peor caso, si alguien sube un archivo justo en ese momento, GDI le dice «Probá en unos minutos». No se pierde nada: vuelve a subirlo y entra.
 - El resto de GDI anda normal.
 - Para no pasarse de los 2 GB, la lista nueva no se prueba cargando una segunda copia (lo pone solo el arranque del antivirus). Si una lista nueva llegara rota, el antivirus queda sin servicio y GDI rechaza los archivos que no pudo revisar hasta que se arregle: nunca deja pasar un archivo sin revisar.
 
-Para que no pase, el servidor necesita **4 GB más de memoria**: con eso, `CLAMAV_MEM=4g` y `CLAMAV_RELOAD_CONCURRENT=yes`. El instalador desatendido lo avisa (no corta): con `CLAMAV_RELOAD_CONCURRENT=no` explica la pausa, y en un servidor con menos de 20 GB de RAM que no lo puso en `no` sugiere `CLAMAV_RELOAD_CONCURRENT=no` y `CLAMAV_MEM=2g` (no lo cambia solo).
+Para que no pase, el antivirus necesita **2 GB más de memoria**: `CLAMAV_MEM=4g` y `CLAMAV_RELOAD_CONCURRENT=yes`. El instalador desatendido lo avisa (no corta): con `CLAMAV_RELOAD_CONCURRENT=no` explica la pausa, con un valor que no sea `yes` ni `no` (en minúscula) frena la instalación porque el antivirus no arrancaría, y en un servidor con menos de 11 GB de RAM que no lo puso en `no` sugiere `CLAMAV_RELOAD_CONCURRENT=no` y `CLAMAV_MEM=2g` (no lo cambia solo).
 
 **CHECK:** `gdi ps clamav` → `healthy`; `gdi logs clamav | grep -i -E 'clamav-arranque|database'` muestra la configuración aplicada y la versión de la lista de virus.
 
