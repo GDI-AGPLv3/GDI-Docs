@@ -404,7 +404,7 @@ Al iniciar el proceso de firma, el panel lateral muestra:
 
 - Banner verde: *"El documento se encuentra en proceso de firmas"*
 - **Resumen IA**: Se genera automáticamente un resumen del documento
-- **Firmantes** con estado (Pendiente / Firmado) y badge **NUM** para el numerador
+- **Firmantes** en el orden en que firman, con su estado (Le toca / Espera / Firmado)
 - **Expedientes propuestos** vinculados
 - Botones: **"Firmar Documento"**, **"Cancelar Firma"**, **"Cerrar"**
 
