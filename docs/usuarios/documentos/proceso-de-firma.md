@@ -79,29 +79,23 @@ La sección de firmantes muestra a cada firmante con su estado actual y los badg
 
 | Estado | Badge | Color | Descripción |
 |--------|-------|-------|-------------|
-| **Pendiente** | `Pendiente` | Amarillo | El firmante aún no ha firmado. Puede ser que no sea su turno todavía |
+| **Le toca** | `Le toca` | Amarillo | Ya puede firmar y todavía no lo hizo |
+| **Espera** | `Espera` | Gris | Todavía no es su turno: falta que firmen otros |
 | **Firmado** | `Firmado` | Verde | El firmante ya firmó el documento |
 | **Conformidad** | `Conformidad` | Azul claro | Solo en un [PDF certificado de origen](documento-importado.md#pdf-certificado-de-origen). El firmante dio su conformidad en GDI, sin firmar digitalmente el PDF. Al pasar el mouse: *"Dio conformidad en GDI; no firmó digitalmente el PDF porque viene certificado de origen."* |
 
-#### Badges especiales
+#### En qué orden firman
 
-| Badge | Color | Significado |
-|-------|-------|-------------|
-| **NUM** | Azul oscuro | Indica que este firmante es el **numerador** (firma último y asigna el número oficial) |
+La lista agrupa a los firmantes según [cuándo firma cada uno](crear-editar-documento.md#cuando-firma-cada-uno), de arriba hacia abajo:
 
-Si el documento tiene un [orden de firma](crear-editar-documento.md#cuando-firma-cada-uno), se ve además:
+| Grupo | Quiénes están |
+|-------|---------------|
+| **Firma en cualquier momento** | Los que quedaron en «Indistinto». No esperan a nadie |
+| **1 · Firma primero** | Los que tienen el número más bajo. Si son varios, firman a la vez |
+| **2 · Firma después** | Los del número siguiente. Esperan a los del número anterior |
+| **Firma último** | El **numerador**: espera a todos y le da el número oficial al documento |
 
-| Badge | Significado |
-|-------|-------------|
-| **Nivel 1**, **Nivel 2**… | El número que tiene ese firmante |
-| **Indistinto** | Puede firmar en cualquier momento |
-| **Esperando nivel anterior** | Todavía falta que firmen los de un número más bajo |
-
-Ejemplo de como se muestra un firmante numerador pendiente:
-
-```
-Juan Perez  [NUM]  [Pendiente]
-```
+Si nadie tiene número, se ven solo el primer grupo y el último. Cuando ya firmaron todos, la lista dice únicamente quién numeró el documento.
 
 ### Aviso de certificado de origen
 
