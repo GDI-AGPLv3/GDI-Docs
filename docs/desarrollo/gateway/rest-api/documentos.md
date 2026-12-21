@@ -591,9 +591,13 @@ Actualiza el contenido y/o metadatos de un documento en estado borrador.
 |-------|------|-----------|-------------|
 | `content` | string | No | Contenido HTML del documento |
 | `reference` | string | No | Nueva referencia o asunto |
-| `signers` | list | No | Lista de UUIDs de firmantes |
+| `signers` | list | No | Lista de firmantes: `user_id`, `is_numerator` y, opcional, `signing_order` |
 | `recipients` | list | No | Lista de UUIDs de destinatarios |
 | `proposed_case_ids` | list | No | Lista de UUIDs de expedientes propuestos |
+
+**Orden de firma (`signing_order`):** `0` o sin dato = indistinto, firma cuando quiere. `1`, `2`, `3`… = en
+ese orden; mismo número = a la vez. El numerador lo ignora: firma último, después de todos. Firmar antes de tiempo
+da `409` y el mensaje dice qué nivel falta.
 
 **Ejemplo:**
 
@@ -604,7 +608,10 @@ curl -X PATCH "https://gateway.your-domain.com/api/v1/documents/f6a7b8c9-d0e1-23
   -H "Content-Type: application/json" \
   -d '{
     "content": "<p>Se informa que el local ubicado en Av. San Martin 1234 cumple con los requisitos de habilitacion vigentes.</p>",
-    "signers": ["550e8400-e29b-41d4-a716-446655440000"],
+    "signers": [
+      {"user_id": "770a0622-a4bd-63f6-c938-668877662222", "is_numerator": false, "signing_order": 1},
+      {"user_id": "550e8400-e29b-41d4-a716-446655440000", "is_numerator": true}
+    ],
     "recipients": ["660f9511-f3ac-52e5-b827-557766551111"]
   }'
 ```

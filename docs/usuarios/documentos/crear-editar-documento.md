@@ -235,14 +235,31 @@ El panel lateral contiene tres secciones colapsables y los botones de acción.
 2. Se despliega una lista de usuarios que coinciden
 3. Hacer click en un usuario para agregarlo a la lista de firmantes
 4. Repetir para agregar más firmantes
+5. Elegir en el desplegable de cada uno cuándo firma
+
+#### Cuándo firma cada uno
+
+Al lado de cada firmante hay un desplegable:
+
+| Opción | Qué significa |
+|--------|---------------|
+| **Indistinto** | Firma cuando quiere. No espera a nadie, y los que tienen número no lo esperan. Es la opción que viene puesta |
+| **1, 2, 3…** | Firman en ese orden. Si dos personas tienen el mismo número, firman a la vez. El 2 se habilita cuando firmaron todos los del 1 |
+| **Último** | Firma cuando terminaron todos, también los indistintos, y le da el **número oficial** al documento |
+
+!!! example "Ejemplo"
+    Jorge tiene **1**, Juan tiene **2**, Roberto está en **Indistinto** y Ana es la **Última**. Al empezar pueden firmar Jorge y Roberto. Cuando firma Jorge, se habilita Juan, aunque Roberto no haya firmado. Ana firma cuando terminaron los tres.
+
+Si todos quedan en Indistinto, firman en cualquier orden y Último cierra.
 
 #### Firmante numerador
 
-El **firmante numerador** es quien otorga el número oficial al documento. Se identifica con un **check azul** (círculo con tilde) al lado de su nombre.
+El **firmante numerador** es quien otorga el número oficial al documento. Es el que tiene **«Último»** en el desplegable.
 
 | Regla | Descripción |
 |-------|-------------|
-| Solo puede haber **1 numerador** | Al marcar un firmante como numerador, el anterior se desmarca automáticamente |
+| Solo puede haber **1 numerador** | Al elegir «Último» en otro firmante, el anterior pasa a «Indistinto» |
+| Siempre hay uno | Si nadie tiene «Último», al guardar lo toma el primer firmante de la lista |
 | El numerador **firma último** | Independientemente de su posición en la lista, siempre firma al final |
 | Requiere **rango adecuado** | El numerador debe tener el rango necesario para el tipo de documento (ej: un Decreto requiere rango de Intendente) |
 
@@ -250,7 +267,7 @@ El **firmante numerador** es quien otorga el número oficial al documento. Se id
 
 | Acción | Como |
 |--------|------|
-| **Marcar como numerador** | Click en el círculo vacío junto al nombre |
+| **Elegir cuándo firma** | Desplegable junto al nombre |
 | **Eliminar firmante** | Click en el icono de papelera roja |
 
 !!! warning "Validación de permisos"
@@ -347,7 +364,7 @@ La vista previa muestra:
 | Estado | Descripción | Se puede editar |
 |--------|-------------|:---------------:|
 | **En edición** | Documento en borrador, creado pero no enviado a firmar | Sí |
-| **En proceso de firma** | Se inició el proceso de firma. Los firmantes van firmando en orden | No |
+| **En proceso de firma** | Se inició el proceso de firma. Cada firmante firma cuando le toca | No |
 | **Firmar ahora** | Es el turno del usuario actual para firmar | No |
 | **Firmado** | Todos firmaron. El documento tiene número oficial | No |
 | **Rechazado** | Un firmante o el creador rechazo el documento | Sí |
@@ -366,7 +383,7 @@ Previsualizar (genera PDF con marca de agua)
     v
 Comenzar proceso de firma (solo el creador puede hacerlo)
     |
-    +----> Firmantes firman en orden (1, 2, 3...)
+    +----> Firmantes firman cuando les toca
     |          |
     |          +----> Numerador firma ultimo
     |                     |
@@ -404,7 +421,7 @@ Al firmar exitosamente se muestra un diálogo de confirmación con el **número 
     1. **Solo el creador** puede iniciar el proceso de firma
     2. **Solo el creador o un firmante** pueden rechazar un documento en proceso de firma
     3. El **numerador** debe tener el **rango adecuado** para el tipo de documento (ej: un Decreto requiere rango de Intendente)
-    4. Los **firmantes regulares firman primero**, en el orden asignado. El numerador firma al final
+    4. Los **firmantes regulares firman primero**: los que tienen número, en ese orden; los indistintos, cuando quieran. El numerador firma al final
     5. Al firmar el numerador, se genera el **número oficial** del documento (ej: `IF-2026-00000122-TXST-INTE`)
     6. Un documento **rechazado** puede ser editado y enviado nuevamente a firma (ciclo de subsanación)
     7. Los tipos **CAEX** (Carátula de Expediente) y **PV** (Pase de Vista) son autogenerados por el sistema y no aparecen en el selector
@@ -458,4 +475,4 @@ Ejemplo completo: `IF-2026-00000122-TXST-INTE`
     El documento vuelve al estado **"Rechazado"** y se puede editar nuevamente. Esto permite corregir errores y volver a enviarlo a firma (ciclo de subsanación).
 
 ??? question "Quién puede firmar un documento?"
-    Solo los usuarios que fueron agregados como firmantes. El orden de firma es: primero los firmantes regulares (en el orden de la lista) y último el numerador.
+    Solo los usuarios que fueron agregados como firmantes. Los que tienen número firman en ese orden, los indistintos cuando quieren y el numerador siempre último.
