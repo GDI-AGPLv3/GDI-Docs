@@ -86,8 +86,8 @@ proveedor soportado hoy (Keycloak dentro del compose está planificado).
 |---|---|
 | Sistema | Ubuntu 22.04 o 24.04 (probado en 24.04). Windows solo con WSL2, sin soporte |
 | CPU | 4 vCPU |
-| RAM | 8 GB recomendado · 4 GB mínimo (medido: ~2,1 GB en uso con los 16 contenedores) |
-| Disco | 80 GB (crece con los documentos si usás el almacenamiento local) |
+| RAM | 11 GB recomendado · 7 GB mínimo: 8 GB / 4 GB para GDI (medido: ~2,1 GB en uso con los 16 contenedores) **más 3 GB para el antivirus** (ver [7.2](#72-recursos-por-contenedor-cpu-y-memoria), «Antivirus») |
+| Disco | 80 GB (crece con los documentos si usás el almacenamiento local), **más 1 GB para la lista de virus del antivirus** |
 | IP | pública y fija |
 | Puertos de entrada | **80 y 443 abiertos a internet** (Let's Encrypt valida por el 80; la gente entra por el 443) · 22 para administrar |
 | Acceso | SSH con un usuario con `sudo` |
@@ -115,7 +115,8 @@ Todos tipo **A**, apuntando a `<IP>`, cargados **antes** del paso 8:
 | Destino | Para qué | Cuándo |
 |---|---|---|
 | `ghcr.io` y `pkg-containers.githubusercontent.com` | instalador e imágenes de GDI | al instalar y actualizar |
-| `registry-1.docker.io` | proxy y Valkey (la caché) | al instalar y actualizar |
+| `registry-1.docker.io` | proxy, Valkey (la caché) y el antivirus (ClamAV) | al instalar y actualizar |
+| `database.clamav.net` | lista de virus del antivirus (la baja freshclam) | **siempre** (cada 4 h) |
 | `download.docker.com`, `get.docker.com` | instalar Docker | una vez |
 | `license.gdilatam.com` | activar y **renovar** la licencia (cada semana) | **siempre** |
 | `acronimos.gdilatam.com` | registro central de siglas (no puede haber dos municipios con la misma) | al crear municipios |
@@ -125,6 +126,8 @@ Todos tipo **A**, apuntando a `<IP>`, cargados **antes** del paso 8:
 | el servidor SMTP del municipio | mails (si se usa) | siempre |
 
 **No existe modo sin conexión.** La licencia se activa y se renueva solo contra GDI.
+
+**Antivirus:** el servidor necesita salida a internet para bajar la lista de virus, directa o por el proxy del municipio. Si sale por un proxy, cargá `CLAMAV_HTTP_PROXY_SERVER` y `CLAMAV_HTTP_PROXY_PORT` en el `.env` (y `CLAMAV_HTTP_PROXY_USERNAME` / `CLAMAV_HTTP_PROXY_PASSWORD` si pide usuario). Con una lista de más de 3 días el antivirus sigue revisando, pero queda el aviso `antivirus.firmas_viejas` en el log de `pdfcomposer`.
 
 ### 1.6. Opcional (funciona sin esto, con límites)
 
@@ -515,7 +518,7 @@ gdi ps -a --format '{{.Service}}\t{{.Status}}'
 ```
 
 - `migrator`, `storage-users` y `storage-init` → **Exited (0)**. Cualquier otro código → [14](#14-problemas).
-- Todos los servicios de larga vida (`postgres`, `redis`, `storage`, `backend`, `backend-worker`, `gateway`, `frontend`, `pdfcomposer`, `notary`, `npm`, `storage-vencimiento`, `autoheal` y los del premium) → `healthy` (desde esta versión todos traen healthcheck; antes faltaban varios). `autoheal-proxy` y `autoheal-oom` → `Up` (no tienen healthcheck). `autoheal` y `autoheal-proxy` se explican en [7.1](#71-reinicio-automatico-de-servicios-colgados-autoheal); `autoheal-oom`, en [7.2](#72-recursos-por-contenedor-cpu-y-memoria).
+- Todos los servicios de larga vida (`postgres`, `redis`, `storage`, `backend`, `backend-worker`, `gateway`, `frontend`, `pdfcomposer`, `clamav`, `notary`, `npm`, `storage-vencimiento`, `autoheal` y los del premium) → `healthy` (desde esta versión todos traen healthcheck; antes faltaban varios). `autoheal-proxy` y `autoheal-oom` → `Up` (no tienen healthcheck). `autoheal` y `autoheal-proxy` se explican en [7.1](#71-reinicio-automatico-de-servicios-colgados-autoheal); `autoheal-oom`, en [7.2](#72-recursos-por-contenedor-cpu-y-memoria).
 
 ```bash
 gdi logs storage-init | tail -1
@@ -705,17 +708,18 @@ es lo que se puede poner. Los de CPU son los defaults. Vacío = dejar el default
 |---|---|---|---|
 | `POSTGRES_MEM_RESERVA` | 512m | 2g | 8g |
 | `POSTGRES_CPUSET` / `APP_CPUSET` | — (todos comparten) | — | `0,1` / `2-7` (2 núcleos solo para la base) |
-| `BACKEND_CPUS` / `BACKEND_MEM` | 2 / sin tope | 2 / 2g | 2 / 3g |
+| `BACKEND_CPUS` / `BACKEND_MEM` | 2 / sin tope | 2 / 1536m | 2 / 3g |
 | `BACKEND_WORKER_CPUS` / `_MEM` | 2 / sin tope | 1 / 1g | 1.5 / 2g |
 | `GATEWAY_CPUS` / `GATEWAY_MEM` | 2 / sin tope | 2 / 1g | 2 / 1536m |
 | `PDFCOMPOSER_CPUS` / `_MEM` | 2 / sin tope | 1.5 / 1536m | 1.5 / 2g |
 | `NOTARY_CPUS` / `NOTARY_MEM` | 2 / sin tope | 1.5 / 1536m | 1.5 / 2g |
-| `AGENTELANG_CPUS` / `_MEM` | 2 / sin tope | 1 / 1536m | 1 / 2560m |
-| `FRONTEND_CPUS` / `_MEM` | 1 / sin tope | 1 / 768m | 1 / 1536m |
+| `CLAMAV_MEM` / `CLAMAV_RELOAD_CONCURRENT` | 4g / yes | 2g / no (ver «Antivirus», más abajo) | 4g / yes |
+| `AGENTELANG_CPUS` / `_MEM` | 2 / sin tope | 1 / 1g | 1 / 2g |
+| `FRONTEND_CPUS` / `_MEM` | 1 / sin tope | 1 / 512m | 1 / 1g |
 | `BACKOFFICE_BACK_CPUS` / `_MEM` | 1 / sin tope | 1 / 1g | 1 / 1g |
-| `BACKOFFICE_FRONT_CPUS` / `_MEM` | 1 / sin tope | 0.5 / 512m | 0.5 / 768m |
-| `REDIS_CPUS` / `REDIS_MEM` / `REDIS_MEM_RESERVA` | 1 / sin tope / 128m | 0.5 / 256m / 64m | 0.5 / 1g / 256m |
-| `NPM_CPUS` / `NPM_MEM` | 1 / sin tope | 0.5 / 384m | 0.5 / 512m |
+| `BACKOFFICE_FRONT_CPUS` / `_MEM` | 1 / sin tope | 0.5 / 384m | 0.5 / 512m |
+| `REDIS_CPUS` / `REDIS_MEM` / `REDIS_MEM_RESERVA` | 1 / sin tope / 128m | 0.5 / 128m / 64m | 0.5 / 256m / 128m |
+| `NPM_CPUS` / `NPM_MEM` | 1 / sin tope | 0.5 / 384m | 0.5 / 384m |
 | `STORAGE_CPUS` / `STORAGE_MEM` | 1 / sin tope | (sin almacenamiento local) | (sin almacenamiento local) |
 | `PANEL_BACK_*` / `PANEL_FRONT_*` | 0.5 / sin tope | (sin Panel) | (sin Panel) |
 
@@ -751,7 +755,9 @@ le da prioridad, no inmunidad).
 - A mano, en cualquier modo: `gdi config --format json | python3 scripts/memoria-compose.py
   --compose-json - --ram-kib "$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)"`. O sumá los `*_MEM`
   efectivos más `POSTGRES_MEM_RESERVA` y comparalo con `free -g`.
-- Ninguno de los valores de la tabla se midió bajo carga: son un punto de partida. Si un servicio
+- Los topes del Asistente (`AGENTELANG_MEM`), la pantalla (`FRONTEND_MEM`) y Redis salen de 14 días de uso real
+  (el Asistente llegó a 479 MB, la pantalla a 250 MB y Redis usa ~10 MB) y dejan el doble o más de margen.
+- El resto no se midió bajo carga: es un punto de partida. Si un servicio
   muere por memoria, subile el tope a ese y bajá otro.
 - Señal de que pasó: `journalctl -k | grep -i 'out of memory'` muestra al kernel matando un proceso
   que no estaba en su tope (OOM del servidor, no del contenedor); `gdi logs autoheal-oom` muestra los
@@ -769,6 +775,35 @@ En `docker stats`, la columna de memoria muestra `uso / tope`; sin tope muestra 
 servidor. Para saber si un servicio murió por memoria:
 `docker inspect -f '{{.State.OOMKilled}}' $(gdi ps -q <servicio>)` → `true`. Si se repite, ponele
 un `*_MEM` más alto a ese servicio.
+
+#### Antivirus
+
+Cada archivo que entra (PDF importado o adjunto) pasa por el antivirus (ClamAV) antes de guardarse. Corre en su propio contenedor, `clamav`, sin puerto publicado: solo lo ve `pdfcomposer` por la red interna. La lista de virus se guarda en el volumen `clamav_firmas` (~1 GB) y se actualiza cada 4 h.
+
+- **Memoria:** la lista de virus ocupa ~1 GB en memoria y, al recargar una lista nueva sin dejar de revisar, necesita el doble un rato. Por eso trae tope de 4 GB (`CLAMAV_MEM=4g`, el único tope de memoria que viene puesto de fábrica) y pide **3 GB más de RAM** en el servidor.
+- **Primer arranque:** la imagen ya trae una lista de virus; queda `healthy` en menos de un minuto y después baja la lista del día. Mientras no está `healthy`, `pdfcomposer` contesta 503 a lo que necesita revisar (importar y adjuntar); el resto de GDI anda normal.
+- **Si el antivirus no responde, no entra nada sin revisar:** quien sube un archivo ve «No pudimos revisar el archivo. Probá en unos minutos» y no se pierde nada.
+
+| Variable | Default | Para qué |
+|---|---|---|
+| `CLAMAV_MEM` | `4g` | tope de memoria del antivirus. Menos de 3 GB con recarga simultánea lo hace morir al recargar la lista |
+| `CLAMAV_CPUS` | `1` | tope de CPU |
+| `CLAMAV_RELOAD_CONCURRENT` | `yes` | `yes` = recarga la lista sin dejar de revisar (doble memoria un rato). `no` = usa la mitad, pero no revisa durante la recarga (hasta 1 minuto) |
+| `FRESHCLAM_CHECKS` | `6` | veces por día que busca una lista nueva (6 = cada 4 h) |
+| `CLAMAV_HTTP_PROXY_SERVER`, `CLAMAV_HTTP_PROXY_PORT` | vacías | proxy de salida para bajar la lista. Vacías = salida directa |
+| `CLAMAV_HTTP_PROXY_USERNAME`, `CLAMAV_HTTP_PROXY_PASSWORD` | vacías | usuario del proxy, si lo pide (van juntas; quedan en un archivo que solo lee root dentro del contenedor) |
+| `ANTIVIRUS_FIRMAS_MAX_DIAS` | `3` | antigüedad de la lista a partir de la cual `pdfcomposer` escribe `antivirus.firmas_viejas` en su log |
+
+**Servidor chico (menos de 20 GB de RAM).** Poné `CLAMAV_MEM=2g` y `CLAMAV_RELOAD_CONCURRENT=no`: el antivirus actualiza su lista sin copia de respaldo en memoria. Qué se nota:
+
+- Cada 4 horas, durante hasta 1 minuto, el antivirus no revisa archivos. En una prueba real duró unos 8 segundos y las subidas esperaron sin fallar.
+- En el peor caso, si alguien sube un archivo justo en ese momento, GDI le dice «Probá en unos minutos». No se pierde nada: vuelve a subirlo y entra.
+- El resto de GDI anda normal.
+- Para no pasarse de los 2 GB, la lista nueva no se prueba cargando una segunda copia (lo pone solo el arranque del antivirus). Si una lista nueva llegara rota, el antivirus queda sin servicio y GDI rechaza los archivos que no pudo revisar hasta que se arregle: nunca deja pasar un archivo sin revisar.
+
+Para que no pase, el servidor necesita **4 GB más de memoria**: con eso, `CLAMAV_MEM=4g` y `CLAMAV_RELOAD_CONCURRENT=yes`. El instalador desatendido lo avisa (no corta): con `CLAMAV_RELOAD_CONCURRENT=no` explica la pausa, y en un servidor con menos de 20 GB de RAM que no lo puso en `no` sugiere `CLAMAV_RELOAD_CONCURRENT=no` y `CLAMAV_MEM=2g` (no lo cambia solo).
+
+**CHECK:** `gdi ps clamav` → `healthy`; `gdi logs clamav | grep -i -E 'clamav-arranque|database'` muestra la configuración aplicada y la versión de la lista de virus.
 
 #### Firmas en paralelo
 

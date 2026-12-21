@@ -102,6 +102,9 @@ Algunos tipos de documento importado aceptan **archivos adjuntos**: planillas, f
 
 Cada adjunto de la lista tiene un botón para descargarlo y otro para quitarlo.
 
+!!! info "Cada adjunto pasa por el antivirus"
+    Antes de guardarse, cada adjunto se revisa con un antivirus. Si trae un virus, o si es un PDF con clave para abrirlo, no se carga y la pantalla te dice por qué. Ver [Archivos revisados por el antivirus](archivos-revisados.md).
+
 ### Qué pasa con los adjuntos al firmar
 
 Al comenzar el proceso de firma, GDI guarda los adjuntos **dentro del PDF firmado**. Los adjuntos viajan con el documento oficial: no quedan como archivos sueltos.
@@ -185,6 +188,8 @@ Al importar, GDI revisa las firmas que trae el PDF. Si encuentra un problema, no
 | *"El PDF dice venir certificado, pero ninguna de sus firmas respalda esa certificación. No se importó: volvé a generar o exportar el PDF desde su origen e importalo de nuevo."* | Pedir el PDF de nuevo al organismo emisor, o exportarlo otra vez |
 | *"No se pudo leer bien el PDF por dentro (archivo dañado o firmas incompletas). No se importó: volvé a generar o exportar el PDF desde su origen e importalo de nuevo."* | Pedir el PDF de nuevo al organismo emisor, o exportarlo otra vez |
 | *"El PDF está protegido con contraseña para abrirse. No se importó: importá una copia sin contraseña de apertura."* | Guardar una copia sin contraseña de apertura e importarla |
+| *"El archivo tiene un virus (nombre). No se cargó."* | No lo vuelvas a subir y avisale a Sistemas del municipio. Ver [Archivos revisados por el antivirus](archivos-revisados.md) |
+| *"No pudimos revisar el archivo. Probá en unos minutos."* | El antivirus no estaba disponible en ese momento. Esperá unos minutos y volvé a subirlo |
 | *"El PDF tiene más de 250 páginas. Partilo en varios documentos."* | Partir el PDF en varios archivos de hasta 250 páginas e importar cada uno como un documento. El mismo aviso sale al firmar un importado de más de 250 páginas |
 | *"El pedido es demasiado grande: el máximo para esta operación es N MB. Achicá el archivo o partilo en varios."* | El archivo pasa el tope de esa operación (el aviso dice cuál es). Partir el PDF en varios documentos, o achicar un archivo que todavía no tiene firmas. Vale también para los adjuntos |
 
