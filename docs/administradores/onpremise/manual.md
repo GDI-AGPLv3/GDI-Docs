@@ -245,7 +245,7 @@ permite. Si dura más, cuando GDI te saca volvés a entrar sin escribir la clave
 > **Si instalaste con una versión anterior (48 h / 10 días)**, actualizá estos números en Auth0 al
 > instalar esta versión: si no, la sesión se corta a los 10 días aunque GDI permita 30.
 
-Si no se cambia nada, GDI funciona igual. La única diferencia es que el reingreso puede entrar sin pedir la clave.
+En una instalación nueva, si no se cambia nada, GDI funciona igual. La única diferencia es que el reingreso puede entrar sin pedir la clave.
 
 ### 4.4. Conexiones en las tres aplicaciones
 En **cada una** de las tres: pestaña **Connections** → activar **Username-Password-Authentication**
