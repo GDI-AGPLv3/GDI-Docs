@@ -9,7 +9,7 @@ Por ejemplo:
 - *"Dá de alta a estas 12 personas de la planilla en el sector MESA de Obras Públicas."*
 - *"Creá la Dirección de Tránsito dentro de la Secretaría de Gobierno, con un sector MESA, y poné de titular a Juan Gómez."*
 - *"¿Quién cambió el organigrama la semana pasada?"*
-- *"Habilitá el tipo de documento Acta para Legales y que solo lo firmen Directores."*
+- *"Sumá el tipo de documento Dictamen del catálogo y que solo lo firmen Directores."*
 
 Para eso GDI publica una **skill**: las instrucciones que le enseñan a Claude cómo funciona el
 BackOffice, qué reglas de cuidado seguir y cómo resolver las tareas más comunes. No hace falta
@@ -22,6 +22,13 @@ de endpoints actual.
 [:material-download: Descargar la skill (.txt)](../descargas/gdi-backoffice-admin-prompt.txt){ .md-button .md-button--primary }
 [:material-file-document-outline: Referencia de endpoints (.txt)](../descargas/gdi-backoffice-admin-referencia.txt){ .md-button }
 [:material-book-open-variant: Ver los endpoints](operar-por-api-referencia.md){ .md-button }
+
+!!! success "Probado con un agente desde cero"
+    El 04/12/2026 un agente de IA que no sabía nada de GDI siguió esta guía en un municipio de
+    prueba: se conectó, revisó la auditoría, creó una repartición con su sector y consultó los
+    tipos de documento. Con lo que encontró se mejoró la skill: los cuerpos con tildes van en un
+    archivo, la auditoría incluye los cambios de personas y, antes de habilitar un tipo de
+    documento para un sector, la IA revisa si ya lo usan todos, para no restringirlo sin querer.
 
 !!! warning "Todo lo que haga la IA queda a tu nombre"
     La IA opera con **tu usuario de administrador**. Cada cambio queda en la auditoría del
@@ -137,14 +144,24 @@ tabla de errores y le explica a Claude qué revisar; los más comunes:
 
 | Puede | No puede |
 |---|---|
-| Usuarios: alta, edición, sellos, permisos, rol Administrador, desactivar, archivar, reenviar invitación | Crear el municipio, el onboarding y la licencia |
+| Usuarios: alta, edición, sellos, permisos, desactivar, archivar, reenviar invitación | Crear el municipio, el onboarding y la licencia |
 | Organigrama: reparticiones, sectores, titulares, rangos, sellos | Borrar una repartición que alguna vez tuvo un sector de trabajo (hoy la API lo rechaza) |
 | Tipos de documento y de expediente: habilitar desde el catálogo, configurar | Crear, firmar o asignar documentos y expedientes (eso es la API del Gateway) |
 | Familias de legajos, ciudadanos de la Base TAD, configuración del municipio | Aprobar propuestas al catálogo global (lo hace GDI) |
-| API Keys, estadísticas, auditoría, organigrama en Excel | |
+| Estadísticas, auditoría, organigrama en Excel | Ver, crear, cambiar o borrar API Keys |
+| | Dar o quitar el rol Administrador; cambiar el email o el método de ingreso de un usuario; pedir su link de activación |
+| | Desactivar, archivar o borrar a un administrador |
+| | Subir, generar o borrar certificados de firma |
 
-Los certificados de firma y el logo del municipio se pueden subir por API, pero conviene
-hacerlo desde la pantalla: llevan archivos y contraseñas.
+**Por qué hay cosas que solo se hacen con tu usuario.** Si una API Key se filtra, quien la
+tenga no puede crearse otra key, darse el rol de administrador ni quedarse con una cuenta: esas
+acciones dan error 403 y se hacen solo desde la pantalla, con tu usuario.
+
+**Lo que sí queda abierto con una key:** crear usuarios comunes y darles permisos. Cada cosa que
+se hace con una key queda en la auditoría como hecha «por API Key». Si sospechás que una key se
+filtró, desactivala en BackOffice → API Keys y revisá la auditoría.
+
+El logo del municipio se puede subir por API, pero conviene hacerlo desde la pantalla.
 
 ## Opcional: instalarla como skill
 
