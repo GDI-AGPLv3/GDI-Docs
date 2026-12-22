@@ -10,6 +10,30 @@ funciona. Lo más nuevo arriba. La fecha es el día en que el cambio llegó a pr
 
 ---
 
+## Próxima versión — Errores claros con datos inválidos y ficha de usuario
+
+**Afecta a:** los listados con `page`, `page_size` o filtros de fecha, las rutas que reciben identificadores o un cuerpo JSON, `GET /api/v1/system/users/{user_id}`, `PATCH /api/v1/documents/{document_id}`, `POST /api/v1/cases/{case_id}/tasks/{task_id}/close` y las tools MCP `search_documents`, `save_document` y los listados de notas y memos.
+
+| Situación | Antes | Ahora |
+|---|---|---|
+| Un identificador que no es un UUID, en la ruta, la consulta o el cuerpo | `500` en varias rutas | `400` que avisa que se espera un UUID, casi siempre con el nombre del campo |
+| `page` o `page_size` fuera de rango o que no es un número | `500`, o se recortaba sin avisar | `400`. `page` desde `1`; `page_size` de `1` a `100` (usuarios, hasta `200`) |
+| `date_filter`, `date_from` o `date_to` inválidos en documentos, notas y memos (REST y MCP) | Se ignoraban: venía todo | `400` con los valores válidos. Las fechas van como `YYYY-MM-DD`, con dos dígitos en mes y día |
+| `sector_filter` de documentos distinto de `mine` o `sector` | Se ignoraba | `400` |
+| `search` de más de 200 letras en los documentos de un legajo | Se recortaba | `400` |
+| Cuerpo mal formado o que no es un objeto JSON | `500` en varias rutas. Al cerrar una tarea o verificar un campo se tomaba como vacío | `400` |
+| Contenido con una imagen pegada adentro (`<img src="data:...">`) | La imagen se borraba sin aviso | `400` y no se guarda ningún cambio |
+| Se pide la ficha de otro usuario del mismo municipio | `403` | `200` con la ficha, sin `last_access`. Dado de baja o de otro municipio: `404` |
+| Cerrar una tarea que no existe / ya cerrada | `500` | `404` / `422` |
+| El servidor está ocupado, en varias rutas de expedientes, sistema y memos | `500` | `503`: reintentar en unos segundos |
+
+### Qué tenés que revisar
+
+- Si pedís notas, memos, documentos o legajos con `page_size` de más de `100`, bajalo a `100` y recorré las páginas.
+- Si mandás un filtro de fecha, usá los valores documentados. Uno mal escrito ya no devuelve la lista completa.
+
+---
+
 ## 27/11/2026 — Usuarios por páginas, fechas en notas y memos, 403 y 404 en expedientes
 
 **Afecta a:** `GET /api/v1/system/users/list`, los listados de notas y memos, `GET /api/v1/cases/{case_id}/permissions`, `GET /api/v1/cases/{case_id}/movements` y `POST /api/v1/cases/{case_id}/documents/propose` (REST y MCP).

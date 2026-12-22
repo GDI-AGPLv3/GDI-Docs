@@ -276,7 +276,7 @@ Busca usuarios por nombre o email. Pensado para funciones de autocompletado en i
 | Parámetro | Tipo | Requerido | Default | Descripción |
 |-----------|------|-----------|---------|-------------|
 | `q` | string | Sí | - | Texto de búsqueda (mínimo 2 caracteres) |
-| `limit` | int | No | `10` | Cantidad máxima de resultados |
+| `limit` | int | No | `10` | Cantidad máxima de resultados, de `1` a `100` |
 
 **Ejemplo:**
 
@@ -318,7 +318,9 @@ curl -X GET "https://gateway.your-domain.com/api/v1/system/users/search?q=pere&l
 GET /api/v1/system/users/{user_id}
 ```
 
-Devuelve la información detallada de un usuario específico.
+Devuelve la ficha de un usuario del mismo municipio: la propia o la de cualquier otro usuario activo.
+
+La ficha de otro usuario no trae `last_access` (último acceso). Ese dato sale solo en la propia.
 
 **Parámetros path:**
 
@@ -341,19 +343,36 @@ curl -X GET "https://gateway.your-domain.com/api/v1/system/users/550e8400-e29b-4
   "user_id": "550e8400-e29b-41d4-a716-446655440000",
   "full_name": "Juan Perez",
   "email": "juan.perez@municipio.gob.ar",
+  "profile_picture_url": null,
+  "estado": 1,
+  "last_access": "2025-07-01T12:30:00+00:00",
+  "created_at": "2025-01-15T08:00:00+00:00",
   "sector": {
-    "sector_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
-    "name": "Administracion General",
-    "acronym": "ADGEN"
+    "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+    "acronym": "PRIV",
+    "department_id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+    "department_name": "Secretaría de Gobierno",
+    "department_acronym": "SEGOB"
   },
-  "role": "director",
-  "is_active": true,
-  "created_at": "2025-01-15T08:00:00Z"
+  "roles": ["Administrador"],
+  "additional_sectors": [
+    {
+      "sector_id": "d4e5f6a7-b8c9-0123-defa-234567890123",
+      "sector_acronym": "PRIV",
+      "department_acronym": "HAC",
+      "department_name": "Secretaría de Hacienda",
+      "can_view": true,
+      "can_edit": false
+    }
+  ]
 }
 ```
+
+`sector` es `null` si el usuario no tiene sector. `additional_sectors` son los otros sectores donde tiene permiso.
 
 **Errores:**
 
 | Código | Descripción |
 |--------|-------------|
-| `404` | Usuario no encontrado |
+| `400` | `user_id inválido (se espera UUID)` |
+| `404` | `Usuario no encontrado`: no existe, está dado de baja o es de otro municipio (la respuesta es la misma a propósito) |
