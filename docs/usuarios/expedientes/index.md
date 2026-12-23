@@ -123,7 +123,11 @@ En la parte superior del listado hay cinco solapas para filtrar la vista:
 | **Actuante** | Expedientes donde el sector del usuario participa como actuante |
 | **Favoritos** | Expedientes que el usuario marcó con la estrella de favorito |
 
-Cada solapa muestra un contador con la cantidad de expedientes correspondientes (excepto "Todo", que muestra todos).
+Cada solapa muestra un contador con la cantidad de expedientes correspondientes. El contador de **Todo** muestra siempre el total, estés en la solapa que estés.
+
+Al buscar o poner un filtro, la pantalla pasa sola a la solapa **Todo** y muestra ahí el resultado. **Todo** dice cuántos encontró; las otras solapas siguen mostrando su total sin filtro.
+
+Ejemplo: tenés 30 expedientes y 5 son de este mes. Estás en **Favoritos** y elegís «Este mes»: la pantalla pasa a **Todo** y dice 5. Sacás el filtro y vuelve a decir 30.
 
 ---
 

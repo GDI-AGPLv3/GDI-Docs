@@ -213,6 +213,11 @@ Si todos los documentos eran certificados de origen, GDI no abre FirmadorGDI. La
 
     En Mac, si recién lo instalaste y el navegador dice que no hay ninguna aplicación para abrir el enlace, cerrá la sesión de la Mac y volvé a entrar.
 
+??? question "La firma con token falló. ¿Tengo que esperar para probar de nuevo?"
+    No. Volvé a tocar **Firmar**. GDI cancela tu intento anterior y empieza uno nuevo.
+
+    Si el token ya había entregado la firma, GDI retoma ese intento y lo termina, sin pedirte el PIN otra vez.
+
 ??? question "El token no es detectado"
     - Desconectar y volver a conectar el token USB
     - Probar en otro puerto USB

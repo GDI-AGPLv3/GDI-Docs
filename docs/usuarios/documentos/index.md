@@ -21,6 +21,9 @@ Arriba del listado hay 4 solapas. Cada una tiene un ícono y su nombre, estés e
 | **Compartidos conmigo** | Dos personas | Los documentos que otra persona te compartió para que los edites |
 | **Documentos de mi sector** | Papeles apilados | Los documentos de otros usuarios de tus sectores (el principal y los adicionales), en proceso de firma o firmados |
 
+!!! info "Notas y memos en «Documentos de mi sector»"
+    Las **notas** de tu sector aparecen en esta solapa. Los **memos** no: un memo lo ven solo las personas involucradas. Ver [Quién ve un memo](../memos/index.md#quien-ve-un-memo).
+
 ### Punto rojo
 
 Un **punto rojo** (sin número) arriba del ícono avisa que hay algo para mirar:

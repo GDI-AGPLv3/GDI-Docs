@@ -56,6 +56,9 @@ En la parte superior del modal hay un campo de búsqueda con el texto guía: *"S
     - Si el texto ingresado tiene forma de **número oficial**, la búsqueda se hace en **todo el sistema** y el resultado se marca con una etiqueta **"Global"** u **"Oficial"**. Es la forma de vincular un documento de otro sector.
     - Si el expediente **no** es reservado, los documentos reservados quedan excluidos de la búsqueda.
 
+!!! note "Si buscás un documento reservado desde un expediente común"
+    No aparece. Cuando una búsqueda no trae resultados, debajo dice: *«Los documentos reservados solo se pueden vincular a un expediente reservado.»* El aviso sale siempre que no hay resultados, exista o no el documento que buscabas. Ver [Documentos reservados](#documentos-reservados).
+
 ### Tabla de resultados
 
 Los documentos se muestran en una tabla paginada con las siguientes columnas:
@@ -221,6 +224,21 @@ Cada documento propuesto muestra:
 | **Menú "Acciones"** | Desplegable con las opciones disponibles |
 
 Al seleccionar una propuesta, el panel derecho del expediente muestra su contenido (el PDF si ya está firmado, o el borrador si todavía no), junto con quien la propuso, la fecha y el resumen del documento.
+
+### Firmar una propuesta sin salir del expediente
+
+Si la propuesta está **«En firma»**, al elegirla se ve el PDF y, arriba, una franja que dice a quién le toca:
+
+| La franja dice | Botón | Qué hace |
+|----------------|-------|----------|
+| **Te toca firmar** este documento | **Firmar** | Abre el panel de firma ahí mismo, en el expediente |
+| **Te toca revisar** este documento | **Revisar** | Abre el panel para aprobarlo o devolverlo. Ver [Revisor de firma](../documentos/revisor-de-firma.md) |
+| Faltan firmas | **Ver firmas** | Muestra quiénes firman y quién falta. No es tu turno, o no sos firmante |
+| Hay una firma en curso | **Ver firmas** | GDI está firmando en ese momento. Esperá a que termine |
+
+No hace falta ir a **Documentos** para firmarla. El panel es el mismo del [Proceso de Firma](../documentos/proceso-de-firma.md).
+
+Ejemplo: en la Municipalidad del Futuro, Carlos Gómez propone un informe en un expediente de Habilitaciones y pone a Ana Ruiz como firmante. Ana abre el expediente, elige la propuesta, ve *«Te toca firmar este documento»* y toca **Firmar**.
 
 ---
 

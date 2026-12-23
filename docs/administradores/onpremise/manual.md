@@ -182,7 +182,7 @@ variables. Sin eso no entra nadie. Mientras tanto, la salida tiene que ser direc
 | Qué | Sin esto… |
 |---|---|
 | **Correo**: SMTP del municipio o cuenta de Resend | no salen mails: el enlace de activación de cada usuario aparece en pantalla y hay que pasarlo a mano. Las alertas del sistema quedan solo en los logs |
-| **Clave de OpenRouter** (`sk-or-…`) | la IA no responde (resúmenes, búsqueda inteligente, asistente) |
+| **Clave de OpenRouter** (`sk-or-…`) | la IA no responde (resúmenes, búsqueda inteligente, asistente). En cada documento, el panel «Resumen del documento» dice *«La IA no está configurada en este servidor.»* |
 | **Certificado de firma del municipio** (`.p12`) | se firma con un certificado **autofirmado** que el sistema genera solo: sirve para probar, **no tiene validez legal** ([paso 10](#10-certificado-de-firma)) |
 | **Credenciales propias de Google** (Google Cloud) | para login con Google en producción: Auth0 trae claves de desarrollo que no son para producción |
 

@@ -49,6 +49,8 @@ La bandeja de notas organiza las comunicaciones en tres pestañas:
 | **Enviadas** | Notas creadas y firmadas por el sector del usuario |
 | **Archivadas** | Notas que el usuario movio al archivo para mantener limpia la bandeja de recibidas |
 
+El sector que manda cada nota se muestra junto con su repartición, por ejemplo `HAC#PRIV`. Así se sabe de qué repartición viene, igual que en el Inicio.
+
 ---
 
 ## Flujo de una Nota

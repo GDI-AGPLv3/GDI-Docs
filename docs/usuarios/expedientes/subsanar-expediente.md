@@ -63,6 +63,9 @@ Se muestra un segundo modal con el título **"Buscar documento justificante"**. 
 
 Campo de búsqueda con el placeholder *"Buscar documento que justifique la subsanación..."*. Permite buscar por **número o referencia** (no por el contenido del documento).
 
+!!! info "Documentos reservados"
+    El buscador sigue la misma regla que [Vincular](vincular-documentos.md). En un expediente **reservado** muestra también los documentos reservados que podés ver. En un expediente **común** no los muestra.
+
 ### Tabla de resultados
 
 Los documentos disponibles se muestran en una tabla paginada con las siguientes columnas:
@@ -108,6 +111,7 @@ Al completar los dos pasos:
     3. El documento justificante debe estar **firmado** (no se puede usar un documento en borrador o en proceso de firma)
     4. El documento original **no se elimina**: queda en el expediente con la marca de subsanado para preservar el registro histórico
     5. La subsanación queda registrada en el **historial de movimientos** del expediente
+    6. Un documento **reservado** solo puede ser justificante en un expediente **reservado**. Es la misma regla que al vincular
 
 ---
 
