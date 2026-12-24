@@ -556,6 +556,7 @@ curl -X POST "https://gateway.your-domain.com/api/v1/documents/import" \
 |--------|-------------|
 | `400` | Archivo no es PDF válido o campos requeridos faltantes |
 | `400` | El PDF trae una firma de certificación que GDI no puede conservar (ver abajo) |
+| `400` | GDI revisó el PDF y no lo aceptó. El texto de `error` dice el motivo y qué hacer. Son los mismos avisos que en la pantalla: ver [Avisos al importar un PDF](../../../usuarios/documentos/documento-importado.md#avisos-al-importar-un-pdf) |
 | `413` | El pedido pesa más de **30 MB** (importar, reemplazar el PDF o adjuntar) |
 | `422` | Archivo excede el tamaño máximo permitido |
 | `422` | El PDF tiene más de **250 páginas** (`error_code: PDF_DEMASIADAS_PAGINAS`): `El PDF tiene más de 250 páginas. Partilo en varios documentos.` |

@@ -131,6 +131,23 @@ Ejemplo: tenés 30 expedientes y 5 son de este mes. Estás en **Favoritos** y el
 
 ---
 
+## Filtros
+
+Los filtros están **dentro del buscador**, en el botón de la punta derecha. Funcionan igual que en [Documentos](../documentos/index.md#filtros).
+
+| Filtro | Opciones |
+|--------|----------|
+| **Fecha** | Todas, Hoy, Ayer, Esta semana, Semana pasada, Este mes, Mes pasado, Este año, Año pasado. Se elige una sola |
+| **Trata** | El tipo de expediente. Podés elegir varias. Tiene un buscador adentro: escribís la sigla o el nombre |
+
+En **Trata**, **Seleccionar todos** marca todas las que ves en la lista. Si escribiste algo en su buscador, marca solo las que encontró. **Limpiar** las saca.
+
+Ejemplo: en la Municipalidad del Futuro, Carlos Gómez quiere ver las compras y las habilitaciones de este mes. Elige **Fecha: Este mes** y, en **Trata**, marca `COMP` y `HABI`.
+
+Si la lista no se puede cargar, GDI muestra un aviso y el botón **Reintentar**. Ver [Si la lista no carga](../documentos/index.md#si-la-lista-no-carga).
+
+---
+
 ## Etiquetas de sector
 
 En todo GDI, un sector se muestra con una **etiqueta**: la sigla del sector sobre su color. Por ejemplo, `INNO#PRIV`. La ves en el Inicio, en los expedientes, en los legajos, en los firmantes y en el PortaFirma.

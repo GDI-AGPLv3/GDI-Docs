@@ -77,13 +77,11 @@ La bandeja organiza los memos en tres pestañas:
 
 ### Búsqueda y filtros
 
-Podés buscar memos por número oficial, asunto o contenido. También filtrar por fecha:
+Podés buscar memos por número oficial, asunto o contenido.
 
-- Hoy
-- Ayer
-- Últimos 7 días
-- Últimos 30 días
-- Rango personalizado (fecha desde / fecha hasta)
+El filtro **Fecha** está dentro del buscador, en el botón de la punta derecha. Tiene estas opciones: Todas, Hoy, Ayer, Esta semana y Este mes. Vale para memos y notas, en **Recibidos** y **Enviados**. En **Archivados** no hay filtros.
+
+Funciona igual que en [Documentos](../documentos/index.md#filtros).
 
 ---
 

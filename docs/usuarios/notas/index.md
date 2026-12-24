@@ -51,6 +51,8 @@ La bandeja de notas organiza las comunicaciones en tres pestañas:
 
 El sector que manda cada nota se muestra junto con su repartición, por ejemplo `HAC#PRIV`. Así se sabe de qué repartición viene, igual que en el Inicio.
 
+Para filtrar por fecha, usá el botón que está dentro del buscador, a la derecha. Ver [Búsqueda y filtros](../memos/index.md#busqueda-y-filtros).
+
 ---
 
 ## Flujo de una Nota
