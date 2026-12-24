@@ -180,7 +180,7 @@ El diálogo de firma exitosa lo explica: *"El documento viene certificado de ori
 GDI revisa cada PDF que importás o adjuntás, antes de guardarlo:
 
 - **Si el PDF no tiene firmas y trae contenido activo**, GDI le saca ese contenido y guarda el PDF limpio. El contenido activo es, por ejemplo, un programa que corre solo al abrir el archivo. Mirá cómo quedó en **Previsualizar** antes de mandarlo a firma.
-- **Si el PDF ya viene firmado**, GDI no lo limpia, porque rompería la firma. Lo guarda con un aviso o lo rechaza.
+- **Si el PDF ya viene firmado**, GDI no lo limpia, porque rompería la firma. Lo guarda como está o lo rechaza. Antes de bajarlo y abrirlo en tu PC, confirmá de quién viene.
 - **Si el PDF es peligroso o no se puede revisar**, GDI no lo guarda y te dice por qué.
 
 Si GDI no importa el archivo, muestra uno de estos avisos:
@@ -200,15 +200,6 @@ Si GDI no importa el archivo, muestra uno de estos avisos:
 | *"El PDF es demasiado complejo para revisarlo a tiempo. Probá exportarlo de nuevo desde el programa original o partilo en varios documentos."* | Exportarlo otra vez, o partirlo en varios |
 | *"El PDF trae contenido que no se pudo quitar de forma segura. Probá exportarlo de nuevo desde el programa original (por ejemplo, con "Imprimir como PDF")."* | Abrir el PDF, elegir **Imprimir** y guardarlo como PDF nuevo |
 | *"El PDF firmado trae una orden para abrir un programa. Por seguridad no se puede cargar."* | Pedirle a quien lo firmó una versión sin esa orden |
-
-### Avisos en un PDF que ya venía firmado
-
-Algunos PDF firmados se importan, pero con un aviso. Lo ves arriba del PDF, en **Previsualizar**:
-
-| Aviso | Qué hacer |
-|-------|-----------|
-| *"Este PDF firmado trae contenido activo (por ejemplo, JavaScript). Abrilo solo si confiás en quien lo firmó."* | Confirmar de quién viene el PDF antes de bajarlo y abrirlo en tu PC |
-| *"Este PDF fue modificado después de firmarse. Revisá su contenido antes de confiar en él."* | Leer el PDF completo, o pedirle el original a quien lo firmó |
 
 ### Aviso al firmar: el PDF todavía no está disponible
 
