@@ -177,7 +177,13 @@ El diálogo de firma exitosa lo explica: *"El documento viene certificado de ori
 
 ## Avisos al importar un PDF
 
-Al importar, GDI revisa las firmas que trae el PDF. Si encuentra un problema, no importa el archivo y muestra uno de estos avisos:
+GDI revisa cada PDF que importás o adjuntás, antes de guardarlo:
+
+- **Si el PDF no tiene firmas y trae contenido activo**, GDI le saca ese contenido y guarda el PDF limpio. El contenido activo es, por ejemplo, un programa que corre solo al abrir el archivo. Mirá cómo quedó en **Previsualizar** antes de mandarlo a firma.
+- **Si el PDF ya viene firmado**, GDI no lo limpia, porque rompería la firma. Lo guarda como está o lo rechaza. Antes de bajarlo y abrirlo en tu PC, confirmá de quién viene.
+- **Si el PDF es peligroso o no se puede revisar**, GDI no lo guarda y te dice por qué.
+
+Si GDI no importa el archivo, muestra uno de estos avisos:
 
 | Aviso | Qué hacer |
 |-------|-----------|
@@ -187,6 +193,13 @@ Al importar, GDI revisa las firmas que trae el PDF. Si encuentra un problema, no
 | *"El PDF está protegido con contraseña para abrirse. No se importó: importá una copia sin contraseña de apertura."* | Guardar una copia sin contraseña de apertura e importarla |
 | *"El PDF tiene más de 250 páginas. Partilo en varios documentos."* | Partir el PDF en varios archivos de hasta 250 páginas e importar cada uno como un documento. El mismo aviso sale al firmar un importado de más de 250 páginas |
 | *"El pedido es demasiado grande: el máximo para esta operación es N MB. Achicá el archivo o partilo en varios."* | El archivo pasa el tope de esa operación (el aviso dice cuál es). Partir el PDF en varios documentos, o achicar un archivo que todavía no tiene firmas. Vale también para los adjuntos |
+| *"El archivo no se pudo abrir como PDF: está dañado o no es un PDF de verdad. Probá exportarlo de nuevo desde el programa original."* | Exportar el PDF otra vez desde el programa que lo hizo |
+| *"El PDF está armado de una forma que no podemos procesar. Probá exportarlo de nuevo desde el programa original."* | Exportar el PDF otra vez desde el programa que lo hizo |
+| *"El PDF tiene una página de un tamaño fuera de lo normal (más de 5 metros de lado). Probá exportarlo de nuevo con un tamaño de hoja común (A4, oficio)."* | Exportarlo con hojas A4 u oficio |
+| *"El PDF trae una imagen demasiado grande para procesarla. Bajale la resolución o exportalo de nuevo con las imágenes comprimidas."* | Bajar la resolución de las imágenes. Pasa, por ejemplo, con un plano escaneado en muy alta calidad |
+| *"El PDF es demasiado complejo para revisarlo a tiempo. Probá exportarlo de nuevo desde el programa original o partilo en varios documentos."* | Exportarlo otra vez, o partirlo en varios |
+| *"El PDF trae contenido que no se pudo quitar de forma segura. Probá exportarlo de nuevo desde el programa original (por ejemplo, con "Imprimir como PDF")."* | Abrir el PDF, elegir **Imprimir** y guardarlo como PDF nuevo |
+| *"El PDF firmado trae una orden para abrir un programa. Por seguridad no se puede cargar."* | Pedirle a quien lo firmó una versión sin esa orden |
 
 ### Aviso al firmar: el PDF todavía no está disponible
 

@@ -105,7 +105,7 @@ Si el organismo ya tiene un certificado cargado, el panel muestra:
 | **SHA256** | Huella digital del certificado |
 | **Tamanio** | Peso del archivo |
 | **Subido por** | Usuario que cargó el certificado |
-| **Fecha de carga** | Cuando fue subido al sistema |
+| **Fecha de carga** | Cuándo se subió el certificado que está activo. Cambia cada vez que subís uno nuevo |
 
 El botón **Eliminar certificado** permite retirar el certificado activo. Esta acción deshabilita la firma digital hasta que se cargue uno nuevo.
 

@@ -123,7 +123,28 @@ En la parte superior del listado hay cinco solapas para filtrar la vista:
 | **Actuante** | Expedientes donde el sector del usuario participa como actuante |
 | **Favoritos** | Expedientes que el usuario marcó con la estrella de favorito |
 
-Cada solapa muestra un contador con la cantidad de expedientes correspondientes (excepto "Todo", que muestra todos).
+Cada solapa muestra un contador con la cantidad de expedientes correspondientes. El contador de **Todo** muestra siempre el total, estés en la solapa que estés.
+
+Al buscar o poner un filtro, la pantalla pasa sola a la solapa **Todo** y muestra ahí el resultado. **Todo** dice cuántos encontró; las otras solapas siguen mostrando su total sin filtro.
+
+Ejemplo: tenés 30 expedientes y 5 son de este mes. Estás en **Favoritos** y elegís «Este mes»: la pantalla pasa a **Todo** y dice 5. Sacás el filtro y vuelve a decir 30.
+
+---
+
+## Filtros
+
+Los filtros están **dentro del buscador**, en el botón de la punta derecha. Funcionan igual que en [Documentos](../documentos/index.md#filtros).
+
+| Filtro | Opciones |
+|--------|----------|
+| **Fecha** | Todas, Hoy, Ayer, Esta semana, Semana pasada, Este mes, Mes pasado, Este año, Año pasado. Se elige una sola |
+| **Trata** | El tipo de expediente. Podés elegir varias. Tiene un buscador adentro: escribís la sigla o el nombre |
+
+En **Trata**, **Seleccionar todos** marca todas las que ves en la lista. Si escribiste algo en su buscador, marca solo las que encontró. **Limpiar** las saca.
+
+Ejemplo: en la Municipalidad del Futuro, Carlos Gómez quiere ver las compras y las habilitaciones de este mes. Elige **Fecha: Este mes** y, en **Trata**, marca `COMP` y `HABI`.
+
+Si la lista no se puede cargar, GDI muestra un aviso y el botón **Reintentar**. Ver [Si la lista no carga](../documentos/index.md#si-la-lista-no-carga).
 
 ---
 

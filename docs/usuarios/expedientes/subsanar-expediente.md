@@ -40,6 +40,9 @@ Se muestran los documentos del expediente con la siguiente información:
 | **Referencia** | Título descriptivo del documento | *Informe evaluación candidato Director Sistemas* |
 | **Número oficial** | Identificador único del documento | `IF-2026-00000136-TXST-INTE` |
 
+!!! info "La carátula no aparece en la lista"
+    La **carátula** (`CAEX`) no se puede subsanar: es la identidad del expediente. Por eso no está entre los documentos para elegir.
+
 ### Selección
 
 Al hacer click en un documento, se resalta con un borde azul y un icono de check, indicando que fue seleccionado.
@@ -62,6 +65,9 @@ Se muestra un segundo modal con el título **"Buscar documento justificante"**. 
 ### Buscador
 
 Campo de búsqueda con el placeholder *"Buscar documento que justifique la subsanación..."*. Permite buscar por **número o referencia** (no por el contenido del documento).
+
+!!! info "Documentos reservados"
+    El buscador sigue la misma regla que [Vincular](vincular-documentos.md). En un expediente **reservado** muestra también los documentos reservados que podés ver. En un expediente **común** no los muestra.
 
 ### Tabla de resultados
 
@@ -108,6 +114,8 @@ Al completar los dos pasos:
     3. El documento justificante debe estar **firmado** (no se puede usar un documento en borrador o en proceso de firma)
     4. El documento original **no se elimina**: queda en el expediente con la marca de subsanado para preservar el registro histórico
     5. La subsanación queda registrada en el **historial de movimientos** del expediente
+    6. Un documento **reservado** solo puede ser justificante en un expediente **reservado**. Es la misma regla que al vincular
+    7. La **carátula** (`CAEX`) no se puede subsanar
 
 ---
 
@@ -120,7 +128,7 @@ Al completar los dos pasos:
     No. El documento original permanece en el expediente pero queda identificado como subsanado. Esto garantiza la trazabilidad y el registro histórico completo.
 
 ??? question "Puedo subsanar la carátula del expediente (CAEX)?"
-    No. La carátula es un documento autogenerado por el sistema y no puede ser subsanada.
+    No. La carátula es la identidad del expediente. No aparece en la lista de documentos para subsanar.
 
 ??? question "Puedo usar como justificante un documento que ya está en el expediente?"
     No. El documento justificante debe ser un documento externo al expediente que se incorporará como nuevo documento oficial.

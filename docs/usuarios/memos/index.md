@@ -33,10 +33,26 @@ Al crear un memo se asignan destinatarios en tres modalidades:
 | **CCO (BCC)** | Usuarios en copia oculta. Reciben el memo pero los demás destinatarios no los ven | No |
 
 !!! warning "No podés enviarte un memo a vos mismo"
-    El sistema no permite que el remitente se incluya como destinatario.
+    El sistema no permite que el remitente se incluya como destinatario. Si te ponés en Para, CC o CCO, avisa: *«No podés incluirte a vos mismo como destinatario. Sacate de Para, CC o CCO.»*
 
 !!! info "CCO: solo visible para el remitente"
     Los destinatarios en copia oculta solo son visibles para quien envió el memo. Los destinatarios TO y CC no pueden ver quiénes están en CCO.
+
+---
+
+## Quién ve un memo
+
+Un memo lo encuentran y lo abren solo las personas involucradas:
+
+- quien lo mandó;
+- sus firmantes;
+- sus destinatarios (Para, CC y CCO);
+- quien colaboró en la edición, aunque no lo firme;
+- quien ve un expediente o un legajo donde el memo está vinculado. Vincularlo es compartirlo.
+
+**No** lo ven los compañeros de sector de quien lo mandó o lo firmó. Tampoco quien tiene el permiso para buscar en todos los documentos del municipio.
+
+Ejemplo: en la Municipalidad del Futuro, Juana Pérez, de Hacienda, le manda un memo a Carlos Gómez. Lucía Fernández trabaja en el mismo sector que Juana: no lo encuentra en el buscador ni lo puede abrir.
 
 ---
 
@@ -56,17 +72,16 @@ La bandeja organiza los memos en tres pestañas:
 
 - Los memos **no leídos** se muestran con un borde de color y badge "Sin abrir"
 - Cada pestaña muestra un **contador** con la cantidad de memos
+- El sector se muestra junto con su repartición, por ejemplo `HAC#PRIV`. Así se sabe de qué repartición viene
 - El menú lateral muestra un **badge** con la cantidad de memos no leídos
 
 ### Búsqueda y filtros
 
-Podés buscar memos por número oficial, asunto o contenido. También filtrar por fecha:
+Podés buscar memos por número oficial, asunto o contenido.
 
-- Hoy
-- Ayer
-- Últimos 7 días
-- Últimos 30 días
-- Rango personalizado (fecha desde / fecha hasta)
+El filtro **Fecha** está dentro del buscador, en el botón de la punta derecha. Tiene estas opciones: Todas, Hoy, Ayer, Esta semana y Este mes. Vale para memos y notas, en **Recibidos** y **Enviados**. En **Archivados** no hay filtros.
+
+Funciona igual que en [Documentos](../documentos/index.md#filtros).
 
 ---
 

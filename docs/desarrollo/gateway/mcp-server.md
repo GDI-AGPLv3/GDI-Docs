@@ -44,6 +44,26 @@ https://gateway.your-domain.com/mcp
 
 ---
 
+## Errores
+
+Cuando una tool no puede hacer lo pedido, la respuesta trae `isError: true` y un JSON con dos campos: `error_type` y `message`. El `message` dice qué falta o qué está mal, y muchas veces qué tool usar.
+
+```json
+{
+  "error_type": "ValidationError",
+  "message": "case_id tiene que ser un identificador UUID. Para buscar por número usá get_case_by_number."
+}
+```
+
+| Situación | Qué dice el `message` |
+|-----------|-----------------------|
+| Falta un dato obligatorio | `Falta el argumento obligatorio case_id en get_case.` |
+| Un identificador no es un UUID | Nombra el argumento y dice cómo conseguirlo |
+| `page` o `page_size` fuera de rango | `page_size tiene que estar entre 1 y 100.` |
+| No existe, o el usuario no lo puede ver | `No se encontró el expediente, o no tenés permiso para verlo.` Es el mismo texto en los dos casos |
+
+---
+
 ## Tools Detallados (42 total)
 
 ### Expedientes — Lectura (5 tools)
@@ -291,19 +311,31 @@ Plantillas de expedientes disponibles para crear nuevos expedientes.
 
 #### 14. `search_users`
 
-Busca usuarios activos del tenant por nombre o email.
+Busca usuarios activos por el comienzo del nombre o del apellido. También trae nombres parecidos.
 
 | Parámetro | Tipo | Default | Descripción |
 |-----------|------|---------|-------------|
-| `query` | string | *requerido* | Texto de búsqueda |
+| `search` | string | *requerido* | Nombre o apellido (mínimo 2 caracteres) |
+| `limit` | int | 10 | Máximo de resultados (hasta 100) |
+
+**Respuesta:** `user_id`, nombre y sector de cada persona, y `total_found`. No trae el email. El `user_id` sirve para agregar firmantes, mandar un memo, asignar un expediente o sumar un responsable.
+
+!!! warning "Confirmá la persona antes de usar el `user_id`"
+    Si hay más de un resultado, mostrale al usuario el nombre y el sector y preguntale cuál es.
 
 #### 15. `get_case_by_number`
 
-Obtiene un expediente por su número oficial (ej: `EE-2026-00001234-SMG-ADGEN`).
+Obtiene un expediente por su número, completo o abreviado (ej: `EE-2026-000533-MUNDEV-HAC`, `EE-2026-533` o `533/2026`).
 
 | Parámetro | Tipo | Default | Descripción |
 |-----------|------|---------|-------------|
-| `case_number` | string | *requerido* | Número oficial del expediente |
+| `case_number` | string | *requerido* | Número del expediente, completo o abreviado |
+
+**Respuesta:**
+
+- **Una coincidencia:** los datos del expediente.
+- **Varias:** `found: false`, `multiple_matches: true` y `options`, con hasta 5 expedientes que el usuario puede ver. Hay que preguntarle cuál es y repetir el pedido con el número completo.
+- **Ninguna:** `found: false` y un `message`. Puede no existir, o el usuario no lo puede ver.
 
 ---
 
@@ -493,11 +525,11 @@ Rechaza un documento en proceso de firma. Disponible para cualquier firmante asi
 
 #### 33. `search_document_by_number`
 
-Busca un documento oficial por su número exacto (ej: `INF-2026-00001234-MUNI-LEGAL`).
+Busca un documento oficial por su número, completo o abreviado (ej: `IF-2026-00000060-MUNDEV-HAC` o `IF-2026-60`). Si hay varios, responde igual que [`get_case_by_number`](#15-get_case_by_number).
 
 | Parámetro | Tipo | Default | Descripción |
 |-----------|------|---------|-------------|
-| `doc_number` | string | *requerido* | Número oficial del documento |
+| `doc_number` | string | *requerido* | Número oficial del documento, completo o abreviado |
 
 #### 34. `get_signature_details`
 
@@ -569,9 +601,9 @@ Agrega un responsable a un expediente.
 | Parámetro | Tipo | Default | Descripción |
 |-----------|------|---------|-------------|
 | `case_id` | string | *requerido* | UUID del expediente |
-| `user_id` | string | *requerido* | UUID del usuario a agregar |
-| `type` | string | *requerido* | `ADMIN` o `ADDITIONAL` |
-| `sector_id` | string | *requerido* | UUID del sector del usuario |
+| `responsible_user_id` | string | *requerido* | UUID del usuario a agregar. Lo da `search_users` |
+| `responsible_type` | string | *requerido* | `ADMIN` o `ADDITIONAL` |
+| `sector_id` | string | *requerido* | UUID del sector de esa persona, o de uno donde tiene permiso de edición. Para `ADMIN`, el sector que administra el expediente |
 | `reason` | string | opcional | Motivo (default: "Asignación de responsable") |
 
 #### 41. `remove_case_responsible`

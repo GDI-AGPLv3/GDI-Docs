@@ -34,6 +34,29 @@ funciona. Lo más nuevo arriba. La fecha es el día en que el cambio llegó a pr
 
 ---
 
+## Próxima versión — El conector de IA explica los errores y acepta números abreviados
+
+**Afecta a:** las tools MCP, `GET /api/v1/cases/{case_id}/history`, `POST /api/v1/cases/{case_id}/subsanar` y los PDF que se importan o adjuntan (REST y Trámites a Distancia).
+
+| Situación | Antes | Ahora |
+|---|---|---|
+| A una tool MCP le falta un dato o le llega mal escrito | `Error de validación`, sin detalle | El mensaje nombra el dato y dice cómo conseguirlo |
+| Se pide por MCP algo que no existe o que el usuario no puede ver | Mensajes distintos | Un solo mensaje para los dos casos. Ejemplo: `No se encontró el expediente, o no tenés permiso para verlo.` |
+| `get_case_by_number` y `search_document_by_number` (MCP) | Solo el número completo | También el abreviado: `533/2026`, `IF-2026-60`. Si hay varios, devuelve hasta 5 opciones. La API REST sigue pidiendo el número completo |
+| `search_users` (MCP) | Nombre y sector | Suma `user_id` |
+| `add_case_responsible` (MCP) | Se podía indicar un sector que no era el de la persona | La persona tiene que ser del sector indicado, o tener permiso de edición en él. Para `ADMIN`, ese sector tiene que ser el que administra el expediente |
+| Propuestas de documentos ya resueltas, en el historial del expediente (REST y MCP) | No aparecían | Aparecen, con `proposal_result`: `linked` (vinculada) o `rejected` (rechazada). Vacío: pendiente, retirada o sin dato |
+| Subsanar la carátula de un expediente | Se aceptaba | `400` |
+| PDF sin firmas con contenido activo | Se guardaba igual | GDI le saca ese contenido. El PDF guardado no es idéntico al enviado |
+| PDF peligroso, dañado o demasiado complejo | Se guardaba, o daba un error sin detalle | `400` con el motivo. En Trámites a Distancia, si el rechazo es al firmar, llega en `failure_reason` |
+
+### Qué tenés que revisar
+
+- Si contás las propuestas pendientes con el historial, mirá `proposal_result`: ahora también vienen las resueltas.
+- Si comparás el PDF guardado con el que mandaste, tené en cuenta que pueden no ser iguales.
+
+---
+
 ## 27/11/2026 — Usuarios por páginas, fechas en notas y memos, 403 y 404 en expedientes
 
 **Afecta a:** `GET /api/v1/system/users/list`, los listados de notas y memos, `GET /api/v1/cases/{case_id}/permissions`, `GET /api/v1/cases/{case_id}/movements` y `POST /api/v1/cases/{case_id}/documents/propose` (REST y MCP).
