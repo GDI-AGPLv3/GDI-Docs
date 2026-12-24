@@ -41,11 +41,13 @@ El área central muestra el documento PDF generado con los siguientes elementos:
 !!! info "Destinatarios en el PDF"
     Los destinatarios aparecen dentro del cuerpo del PDF en un recuadro destacado, indicando las modalidades **PARA** y **CC**. Los destinatarios en **CCO** no se muestran en el PDF.
 
+    Cada sector sale con el nombre de la repartición, el sector y la sigla completa `DPTO#SECTOR`. Ejemplo: *Secretaría de Cultura, Sector TEATRO (CULTU#TEATRO)*. Las notas firmadas antes de este cambio conservan su PDF como estaba.
+
 ---
 
 ## Panel lateral
 
-A la derecha del PDF se encuentra el panel lateral con tres secciones.
+A la derecha del PDF se encuentra el panel lateral con tres secciones. Si la nota está vinculada a un expediente, se suma una cuarta: **Vinculada a expediente**.
 
 ### Destinatarios
 
@@ -73,6 +75,13 @@ A medida que los destinatarios abren la nota, el contador se actualiza y se list
 ### Resumen IA
 
 Tarjeta violeta con un resumen automático del contenido de la nota, generado por inteligencia artificial. Permite obtener una visión rápida del contenido sin necesidad de leer el PDF completo.
+
+### Vinculada a expediente
+
+Si la nota está vinculada a un expediente, la caja **«Vinculada a expediente»** muestra su número. El número es un enlace: lo tocás y abrís el expediente. Es la misma caja que ves cuando abrís la nota desde **Documentos**.
+
+- Si alguien propuso vincularla a un expediente y la propuesta todavía no se aceptó, ese expediente va en otra caja: **«Propuesto para vincular a:»**.
+- Un expediente [reservado](../expedientes/reservados.md) solo aparece si tenés permiso para verlo.
 
 ---
 
