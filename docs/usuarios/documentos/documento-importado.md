@@ -181,6 +181,11 @@ GDI revisa cada PDF que importás o adjuntás, antes de guardarlo:
 
 - **Si el PDF no tiene firmas y trae contenido activo**, GDI le saca ese contenido y guarda el PDF limpio. El contenido activo es, por ejemplo, un programa que corre solo al abrir el archivo. Mirá cómo quedó en **Previsualizar** antes de mandarlo a firma.
 - **Si el PDF ya viene firmado**, GDI no lo limpia, porque rompería la firma. Lo guarda como está o lo rechaza. Antes de bajarlo y abrirlo en tu PC, confirmá de quién viene.
+
+    Si lo guarda y algo llama la atención, lo ves en **Previsualizar** y al firmar:
+
+    - *"Este PDF firmado trae contenido activo (por ejemplo, JavaScript). Abrilo solo si confiás en quien lo firmó."*
+    - *"Atención: El PDF importado fue modificado luego de ser firmado. Se importó igual."*
 - **Si el PDF es peligroso o no se puede revisar**, GDI no lo guarda y te dice por qué.
 
 Si GDI no importa el archivo, muestra uno de estos avisos:
