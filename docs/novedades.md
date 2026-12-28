@@ -28,8 +28,6 @@ Diciembre 2026: quien prepara un documento decide en qué orden firma cada perso
 - **Firmá sin salir del expediente** (Nueva funcionalidad). Si un documento propuesto espera tu firma, lo elegís en el expediente, ves *«Te toca firmar este documento»* y lo firmás ahí mismo. Si todavía no es tu turno, ves quién falta. [Ver la guía](usuarios/expedientes/vincular-documentos.md#firmar-una-propuesta-sin-salir-del-expediente)
 - **Tu sector reabre los expedientes que cerró** (Mejora). El sector que administraba un expediente cuando se cerró ahora lo puede reabrir, sin pedírselo a quien tiene el permiso **Archivo**. Un expediente reservado lo reabre solo quien tiene ese permiso y es titular de la repartición. Por ejemplo, Ana, de Habilitaciones, cerró uno por error: lo busca por número y lo reabre ella misma. [Ver la guía](usuarios/expedientes/archivo.md#reabrir-un-expediente)
 - **El Asistente lee todos los documentos del expediente que podés ver** (Mejora). También los que entraron por una propuesta. No lee los reservados ni los desvinculados. [Ver la guía](usuarios/asistente-ai/index.md)
-- **La sesión dura más** (Mejora). GDI te pide entrar de nuevo después de 3 días sin uso, o a los 30 días de haber entrado. Antes eran 48 horas y 10 días.
-- **Una carpeta lista para manejar el BackOffice con IA** (Administración). El administrador descarga una carpeta, carga sus datos una sola vez y la abre con Claude Code. Desde ahí pide las tareas de todos los días, como dar de alta a una persona. Lo delicado, como las keys o el rol Administrador, se hace solo desde la pantalla. [Ver la guía](administradores/operar-por-api.md)
 
 ## 16 de diciembre de 2026: un buscador que entiende más y los expedientes archivados de tu sector
 
