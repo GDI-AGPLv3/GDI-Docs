@@ -10,6 +10,27 @@ description: Novedades de GDI, mes por mes, con el link a la guía de cada funci
 
 Lo nuevo en GDI, mes por mes. Cada entrega tiene su nota completa en el [blog de Novedades](https://gdilatam.com/novedades) y cada novedad, el link a la guía que explica cómo se usa.
 
+## 27 de diciembre de 2026: los mismos filtros en todas las listas y un historial más completo
+
+Diciembre 2026: los filtros están en el mismo lugar en Documentos, Expedientes, CCOO y Legajos, el historial cuenta cómo terminó cada propuesta y tu asistente de IA entiende números abreviados.
+
+- **Los filtros, siempre en el mismo lugar** (Mejora). En Documentos, Expedientes, CCOO y Legajos, los filtros están dentro del buscador, en el botón de la punta derecha. El botón muestra cuántos tenés puestos. Por ejemplo, en la Municipalidad del Futuro, Juana Pérez busca los informes firmados de esta semana: elige **Firmado**, **Esta semana** e **IF**, y el botón muestra un **3**. [Ver la guía](usuarios/documentos/index.md#filtros)
+- **El historial cuenta cómo terminó cada propuesta** (Mejora). Cuando alguien propone un documento para un expediente, la propuesta queda en el Historial con la etiqueta **Vinculada** o **Rechazada**. Así se sabe quién la hizo, cuándo y qué pasó. [Ver la guía](usuarios/expedientes/movimientos.md#propuestas-aceptadas-y-rechazadas)
+- **Tu cuenta, en una sola ventana** (Mejora). Tocás tu nombre, abajo a la izquierda, y ves tu foto, la repartición con la que firmás, tu sello y tus revisores de firma. Es la misma ventana para todos, trabajes en un sector o en varios. [Ver la guía](usuarios/inicio/index.md#tu-cuenta)
+- **GDI revisa los PDF que importás** (Mejora). Si un PDF sin firmas trae contenido que se ejecuta solo al abrirlo, GDI se lo saca. Si el PDF ya viene firmado y algo llama la atención, te avisa en Previsualizar y al firmar. Si es peligroso, no lo guarda y te dice por qué. [Ver la guía](usuarios/documentos/documento-importado.md#avisos-al-importar-un-pdf)
+- **Tu asistente de IA entiende números abreviados** (Mejora). Si conectaste GDI con Claude, ChatGPT u otro asistente, le podés pedir *«abrí el 533/2026»* sin escribir el número completo. Si hay varios, te muestra las opciones para que elijas. [Ver la guía](desarrollo/gateway/mcp-server.md)
+
+## 23 de diciembre de 2026: elegís en qué orden se firma y firmás sin salir del expediente
+
+Diciembre 2026: quien prepara un documento decide en qué orden firma cada persona, los documentos propuestos se firman desde el expediente y cada sector reabre los expedientes que cerró.
+
+- **Elegí en qué orden firma cada uno** (Nueva funcionalidad). Al lado de cada firmante hay un desplegable: **Indistinto**, **1, 2, 3…** o **Último**. Los que tienen el mismo número firman a la vez, y el Último le da el número al documento. Por ejemplo, en la Municipalidad del Futuro, Jorge tiene el 1 y Juan el 2: a Juan se le habilita la firma cuando firmó Jorge. [Ver la guía](usuarios/documentos/crear-editar-documento.md#cuando-firma-cada-uno)
+- **Firmá sin salir del expediente** (Nueva funcionalidad). Si un documento propuesto espera tu firma, lo elegís en el expediente, ves *«Te toca firmar este documento»* y lo firmás ahí mismo. Si todavía no es tu turno, ves quién falta. [Ver la guía](usuarios/expedientes/vincular-documentos.md#firmar-una-propuesta-sin-salir-del-expediente)
+- **Tu sector reabre los expedientes que cerró** (Mejora). El sector que administraba un expediente cuando se cerró ahora lo puede reabrir, sin pedírselo a quien tiene el permiso **Archivo**. Un expediente reservado lo reabre solo quien tiene ese permiso y es titular de la repartición. Por ejemplo, Ana, de Habilitaciones, cerró uno por error: lo busca por número y lo reabre ella misma. [Ver la guía](usuarios/expedientes/archivo.md#reabrir-un-expediente)
+- **El Asistente lee todos los documentos del expediente que podés ver** (Mejora). También los que entraron por una propuesta. No lee los reservados ni los desvinculados. [Ver la guía](usuarios/asistente-ai/index.md)
+- **La sesión dura más** (Mejora). GDI te pide entrar de nuevo después de 3 días sin uso, o a los 30 días de haber entrado. Antes eran 48 horas y 10 días.
+- **Una carpeta lista para manejar el BackOffice con IA** (Administración). El administrador descarga una carpeta, carga sus datos una sola vez y la abre con Claude Code. Desde ahí pide las tareas de todos los días, como dar de alta a una persona. Lo delicado, como las keys o el rol Administrador, se hace solo desde la pantalla. [Ver la guía](administradores/operar-por-api.md)
+
 ## 16 de diciembre de 2026: un buscador que entiende más y los expedientes archivados de tu sector
 
 Diciembre 2026: el Asistente de Búsqueda entiende números a medias, fechas y plurales, te lleva directo a las pantallas y te dice por qué no podés abrir un expediente. Además, cada sector puede leer los expedientes que archivó.
