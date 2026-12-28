@@ -603,7 +603,8 @@ corre el modelo, aunque sea esta misma. El instalador corta si ve `localhost`.
 1. **Texto con herramientas y respuestas en JSON.** El chat del expediente usa herramientas. Va en
    `AGENTELANG_MODEL`.
 2. **Leer imágenes**, para los PDF escaneados. Va en `AGENTELANG_MODEL_TRANSCRIPTION` (puede ser el
-   mismo modelo). Sin él, la lectura de escaneados queda apagada con un aviso y el resto funciona.
+   mismo modelo). Sin él, los PDF con texto se procesan igual y los escaneados quedan en espera
+   (no se pierden): se leen solos cuando se carga el modelo y se reinicia el servicio.
 3. **Búsqueda:** un modelo que devuelva vectores de **768 números**, que sirva **recortado a 256**
    (el índice de GDI usa los primeros 256) y que ande bien en castellano. Va en
    `IA_EMBEDDINGS_MODEL`. Si devuelve otro largo, GDI lo rechaza y lo avisa. Sin modelo de
