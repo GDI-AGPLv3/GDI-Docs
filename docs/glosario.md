@@ -49,13 +49,13 @@ Términos y conceptos utilizados en el sistema GDI, organizados por audiencia.
 :   Carpeta electrónica que agrupa documentos relacionados a un trámite. Se identifica con un número único (ej: `EE-2026-000019-TXST-INTE`). Contiene documentos vinculados, movimientos y actuaciones.
 
 **Firmante**
-:   Usuario que debe firmar un documento. Puede haber múltiples firmantes. Firman en el orden asignado.
+:   Usuario que debe firmar un documento. Puede haber múltiples firmantes. Cada uno firma en cualquier momento (**Indistinto**) o en un orden (1, 2, 3…).
 
 **Nota**
 :   Tipo especial de documento que incluye destinatarios (sectores) en modalidad Para/CC/CCO. Equivale a un memo o comunicación interna oficial.
 
 **Numerador**
-:   Firmante especial que otorga el **número oficial** al documento. Firma en último lugar. Debe tener el rango adecuado para el tipo de documento.
+:   Firmante especial que otorga el **número oficial** al documento. Firma en último lugar: es el que tiene **«Último»** en la lista de firmantes. Debe tener el rango adecuado para el tipo de documento.
 
 **Número oficial**
 :   Identificador único e inmutable asignado al documento cuando el numerador firma. Formato: `{SIGLA}-{ANO}-{SECUENCIAL}-{TENANT}-{DEPTO}`.

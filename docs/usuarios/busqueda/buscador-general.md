@@ -248,10 +248,10 @@ Si escribiste una pregunta, como *«¿cómo giro un expediente?»*, y no hay res
 
 | Aviso | Qué significa | Qué hacer |
 |-------|---------------|-----------|
-| *«Hiciste muchas búsquedas seguidas. Esperá un momento y volvé a probar.»* | Pasaste el tope de búsquedas | Esperá unos segundos y buscá de nuevo |
+| *«Hiciste muchas búsquedas seguidas. Esperá un momento y volvé a probar.»* | Pasaste el tope de búsquedas. Repetir muchas veces la misma búsqueda también cuenta | Esperá un momento y buscá de nuevo |
 | *«La IA no está disponible en este momento.»* | La parte inteligente no puede responder ahora | Nada. La búsqueda sigue andando por número y por texto |
 | *«Son muchos resultados: sumá otra palabra o elegí las fechas para achicar la lista.»* | Hay 100 resultados o más y la IA no puede ayudarte a afinar | Agregá una palabra o usá **Desde** y **Hasta** |
-| *«El chat no pudo responder. La lista sigue andando.»* | Falló el chat | Seguí con la lista o probá de nuevo |
+| *«El chat no pudo responder. La lista sigue andando.»* | Falló el chat, o mandaste muchos mensajes seguidos | Seguí con la lista. Esperá un momento y probá de nuevo |
 | *«Una parte de la búsqueda tardó demasiado: puede haber más resultados.»* | Una de las formas de buscar no llegó a tiempo | Volvé a buscar o usá un filtro |
 | *«Hay más resultados: probá con un filtro para achicar la lista.»* | La lista es muy larga | Usá los filtros, o tocá **Ver más** si aparece |
 

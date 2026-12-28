@@ -93,7 +93,7 @@ Comenzar proceso de firma (nuevo ciclo)
 
 | Estado | Descripción | Editable |
 |--------|-------------|:--------:|
-| **En proceso de firma** | Estado previo al rechazo. Los firmantes van firmando en orden | No |
+| **En proceso de firma** | Estado previo al rechazo. Cada firmante firma cuando le toca | No |
 | **Rechazado** | El documento fue devuelto para correcciones. Todas las firmas se eliminaron | Sí |
 | **En edición** | Después de editar el documento rechazado, vuelve a este estado | Sí |
 | **En proceso de firma** | Al reenviar a firma, se reinicia el ciclo completo | No |
@@ -115,7 +115,7 @@ Para corregir un documento importado rechazado:
 4. Hacer click en **"Previsualizar"** y comenzar el proceso de firma de nuevo.
 
 !!! note "Caso poco común: el documento vuelve sin PDF"
-    Si GDI no encuentra una copia del PDF sin firmas, el documento rechazado vuelve sin PDF. En ese caso, hay que importar el archivo de nuevo.
+    Si GDI no encuentra una copia del PDF sin firmas, el documento rechazado vuelve sin PDF. Al rechazarlo, la pantalla avisa: *«El documento volvió sin PDF. Quien lo preparó tiene que subirlo de nuevo con «Reemplazar PDF».»* Quien preparó el documento lo abre, toca **"Reemplazar PDF"** y sube el archivo otra vez.
 
 ---
 
