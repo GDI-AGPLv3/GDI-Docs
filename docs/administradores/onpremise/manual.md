@@ -1222,7 +1222,7 @@ Un servidor perdido se recupera con **cinco** cosas:
 cd /opt/gdi && mkdir -p -m 700 backups && FECHA=$(date +%F)
 gdi exec -T postgres pg_dump -U postgres railway -Fc > backups/gdi-$FECHA.dump
 gdi stop storage     # unos segundos: que no entre un documento a medio guardar
-docker run --rm -v gdi_storage_data:/srv:ro -v /opt/gdi/backups:/backup valkey/valkey:8.1.11-alpine tar czf /backup/documentos-$FECHA.tar.gz -C /srv .
+docker run --rm -v gdi_storage_data:/srv:ro -v /opt/gdi/backups:/backup valkey/valkey:8.1.13-alpine tar czf /backup/documentos-$FECHA.tar.gz -C /srv .
 gdi start storage
 # sudo: license/registro.token es del usuario del BackOffice (uid 999) y solo él lo puede leer
 sudo tar czf backups/config-$FECHA.tar.gz .env license/ $( [ -f npm-admin.txt ] && echo npm-admin.txt ) \
