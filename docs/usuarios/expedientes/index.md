@@ -137,7 +137,7 @@ Los filtros están **dentro del buscador**, en el botón de la punta derecha. Fu
 
 | Filtro | Opciones |
 |--------|----------|
-| **Fecha** | Todas, Hoy, Ayer, Esta semana, Semana pasada, Este mes, Mes pasado, Este año, Año pasado. Se elige una sola |
+| **Fecha** | Un período, por ejemplo Hoy, Ayer, Esta semana o Este mes. Se elige uno solo |
 | **Trata** | El tipo de expediente. Podés elegir varias. Tiene un buscador adentro: escribís la sigla o el nombre |
 
 En **Trata**, **Seleccionar todos** marca todas las que ves en la lista. Si escribiste algo en su buscador, marca solo las que encontró. **Limpiar** las saca.
