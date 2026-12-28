@@ -26,7 +26,7 @@ infraestructura. Es el mismo sistema que GDI Latam ofrece en la nube.
 
 - el **servidor de correo** del municipio (sin él, los accesos de cada empleado se entregan a mano);
 - el **certificado de firma digital** del municipio (sin él, se firma con uno de prueba **sin validez legal**);
-- una **clave del proveedor de modelos LLM** si se van a usar las funciones de IA.
+- un **proveedor de modelos LLM** si se van a usar las funciones de IA: una clave de un proveedor externo, o un modelo propio en la red del municipio (así los documentos no salen de ella).
 
 ## Cómo es la instalación
 

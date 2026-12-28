@@ -155,7 +155,7 @@ Puerto de salida **443 (HTTPS)**, salvo donde la tabla dice otro.
 | `timestamp.digicert.com` (**puerto 80**, HTTP) | sello de tiempo de las firmas | **siempre** (cada firma) | default de `TSA_URL` en Notary; el compose on-premise no lo cambia. Si el municipio usa otra autoridad, es la que ponga en `TSA_URL` |
 | `acme-v02.api.letsencrypt.org` | certificados HTTPS | al instalar y en cada renovación (~60 días) | proxy (Nginx Proxy Manager) |
 | lista de virus de ClamAV | antivirus de documentos | cada 4 horas | **a confirmar**: el destino exacto (y si sale directo o por un espejo) se confirma cuando el antivirus esté disponible |
-| `openrouter.ai` | IA: resúmenes, búsqueda inteligente, asistente (si se usa) | siempre | `OPENROUTER_API_KEY` en `.env.example` |
+| el proveedor de IA que elijas ([sección 5.1](#51-inteligencia-artificial-opcional)): `openrouter.ai`, `api.openai.com` o **ninguno** si usás un modelo propio en tu red | IA: resúmenes, búsqueda inteligente, asistente (si se usa) | siempre | `OPENROUTER_API_KEY`, `IA_PROVEEDOR` e `IA_BASE_URL` en `.env.example` |
 | el servidor SMTP del municipio (puerto **587**, **465** o **25**, según `SMTP_PORT`) | mails (si se usa SMTP) | siempre | `SMTP_*` en `.env.example` |
 | `api.resend.com` | mails (si se usa Resend en vez de SMTP) y avisos de autoheal | siempre | `RESEND_API_KEY` en `docker-compose.yml`; `scripts/autoheal-notify.sh` |
 | `<cuenta>.r2.cloudflarestorage.com` | documentos, **solo** si se elige Cloudflare R2 en vez del almacenamiento local | siempre | `CF_R2_ENDPOINT` en `.env.example` |
@@ -182,7 +182,7 @@ variables. Sin eso no entra nadie. Mientras tanto, la salida tiene que ser direc
 | Qué | Sin esto… |
 |---|---|
 | **Correo**: SMTP del municipio o cuenta de Resend | no salen mails: el enlace de activación de cada usuario aparece en pantalla y hay que pasarlo a mano. Las alertas del sistema quedan solo en los logs |
-| **Clave de OpenRouter** (`sk-or-…`) | la IA no responde (resúmenes, búsqueda inteligente, asistente). En cada documento, el panel «Resumen del documento» dice *«La IA no está configurada en este servidor.»* |
+| **Un proveedor de IA**: una clave de OpenRouter o de OpenAI, o un modelo propio en tu red ([sección 5.1](#51-inteligencia-artificial-opcional)) | la IA no responde (resúmenes, búsqueda inteligente, asistente). En cada documento, el panel «Resumen del documento» dice *«La IA no está configurada en este servidor.»* |
 | **Certificado de firma del municipio** (`.p12`) | se firma con un certificado **autofirmado** que el sistema genera solo: sirve para probar, **no tiene validez legal** ([paso 10](#10-certificado-de-firma)) |
 | **Credenciales propias de Google** (Google Cloud) | para login con Google en producción: Auth0 trae claves de desarrollo que no son para producción |
 
@@ -519,7 +519,7 @@ ALERT_TO_EMAIL=sistemas@<BASE>
 # Licencia (sección 1.1, punto 2)
 GDI_ACTIVATION_CODE=GDI-XXXX-XXXX-XXXX        # 🔐
 
-# IA: la clave de OpenRouter, o VACÍO si no se usa IA (no dejes el ejemplo sk-or-xxx)
+# IA (sección 5.1): la clave de OpenRouter, o VACÍO si no se usa IA o si se usa otro proveedor
 OPENROUTER_API_KEY=                           # 🔐
 ```
 
@@ -560,6 +560,87 @@ stat -c %u license                                 # → 999
 ```
 
 Si el segundo da más de 0: `sed -i 's/\r$//' .env`.
+
+### 5.1. Inteligencia artificial (opcional)
+
+El proveedor de IA lo elegís, lo contratás y lo pagás vos. GDI funciona entero sin IA: solo faltan
+los resúmenes, la búsqueda inteligente y el asistente. Hay 3 formas de conectarla:
+
+| Forma | Qué completar en el `.env` | A dónde van los documentos |
+|---|---|---|
+| **A. OpenRouter** (lo más simple) | `OPENROUTER_API_KEY` 🔐 | a `openrouter.ai`, solo a servidores que no guardan los datos |
+| **B. OpenAI directo** | `IA_PROVEEDOR=openai` e `IA_API_KEY` 🔐 | a `api.openai.com` |
+| **C. Un modelo propio** (vLLM, Ollama o cualquier servidor que hable como OpenAI) | `IA_PROVEEDOR=compatible`, `IA_BASE_URL`, `AGENTELANG_MODEL`, `IA_EMBEDDINGS_MODEL` e `IA_PRECIOS=0` | **no salen de tu red** |
+
+Claude (Anthropic) directo llega en una próxima versión. Hoy se usa por la forma A.
+
+Reglas que conviene saber:
+
+- Si `IA_PROVEEDOR` tiene un valor, manda sobre `OPENROUTER_API_KEY`.
+- Con la forma C mal cargada (sin dirección o sin modelo) la IA queda **apagada con un aviso**.
+  Nunca usa OpenRouter «por las dudas», aunque la clave esté cargada.
+- La dirección del proveedor solo se cambia en el `.env` del servidor. No hay pantalla para eso.
+
+**Ejemplo de la forma C** (la Municipalidad del Futuro, con el modelo en otro servidor de su red):
+
+```bash
+OPENROUTER_API_KEY=
+IA_PROVEEDOR=compatible
+IA_BASE_URL=http://ia.mundev.local:8000/v1
+IA_API_KEY=                                   # 🔐 vacío si tu servidor no pide clave
+AGENTELANG_MODEL=<el modelo de texto>
+AGENTELANG_MODEL_TRANSCRIPTION=<un modelo que lea imágenes>
+IA_EMBEDDINGS_MODEL=<el modelo de búsqueda>
+IA_PRECIOS=0
+```
+
+**`localhost` no es tu servidor.** GDI corre adentro de contenedores, y ahí `localhost` y
+`127.0.0.1` son el contenedor mismo. En `IA_BASE_URL` poné el nombre o la IP de la máquina donde
+corre el modelo, aunque sea esta misma. El instalador corta si ve `localhost`.
+
+**Lo que tu modelo tiene que saber hacer:**
+
+1. **Texto con herramientas y respuestas en JSON.** El chat del expediente usa herramientas. Va en
+   `AGENTELANG_MODEL`.
+2. **Leer imágenes**, para los PDF escaneados. Va en `AGENTELANG_MODEL_TRANSCRIPTION` (puede ser el
+   mismo modelo). Sin él, la lectura de escaneados queda apagada con un aviso y el resto funciona.
+3. **Búsqueda:** un modelo que devuelva vectores de **768 números**, que sirva **recortado a 256**
+   (el índice de GDI usa los primeros 256) y que ande bien en castellano. Va en
+   `IA_EMBEDDINGS_MODEL`. Si devuelve otro largo, GDI lo rechaza y lo avisa. Sin modelo de
+   búsqueda, la búsqueda inteligente queda apagada y se busca por texto.
+
+**No cambies el modelo de búsqueda con documentos ya cargados.** Los vectores de dos modelos no se
+pueden comparar. Si lo cambiás, en cada municipio que ya tenía documentos la búsqueda por
+significado se frena (sigue la búsqueda por texto) y no se indexa nada nuevo, hasta que vuelvas al
+modelo anterior. Los documentos no se pierden.
+
+**El tope de gasto.** Cada municipio tiene un tope diario de IA, en dólares. GDI necesita saber
+cuánto cuesta tu modelo: `IA_PRECIOS=0` si no pagás por uso, o
+`IA_PRECIOS=modelo=entrada/salida;otro=entrada/salida` (dólares por millón de tokens). Si un modelo
+no tiene precio, GDI lo cuenta al precio más alto y el tope frena la IA enseguida; el aviso en el
+registro nombra la variable.
+
+**Si tu modelo es lento**, hay 4 valores para darle más tiempo (vacío = el valor por defecto):
+`TRANSCRIPTION_TIMEOUT_PER_PAGE` (segundos por página escaneada, 90),
+`TRANSCRIPTION_MAX_PARALLEL_PAGES` (páginas a la vez, 5), `AI_WORKER_CONCURRENCY` (documentos a la
+vez, 8) y `EMBED_BUDGET_SECONDS` (segundos que el buscador espera a la IA antes de buscar solo por
+texto, 3.0).
+
+**Si la búsqueda va a otro servidor** que el texto, completá `IA_EMBEDDINGS_PROVEEDOR`,
+`IA_EMBEDDINGS_BASE_URL` y, si pide clave, `IA_EMBEDDINGS_API_KEY` 🔐. La clave del texto nunca se
+le manda a otro servidor.
+
+**Sin cifrar.** `http://` se acepta dentro de tu red. Si la dirección es de internet, usá
+`https://`: GDI avisa en el registro cuando ve `http://` hacia un servidor que no es de la red interna.
+
+**CHECK** (después de levantar GDI, [paso 7](#7-levantar-gdi)):
+
+```bash
+gdi logs agentelang | grep -E 'FALTA|IA: proveedor'   # → sin líneas [FALTA]
+```
+
+Una línea `[FALTA]` dice qué variable cargar. Una clave o un modelo mal escritos no arruinan
+documentos: la IA queda en pausa y retoma sola cuando lo corregís y reiniciás.
 
 ---
 
