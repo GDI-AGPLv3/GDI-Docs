@@ -968,6 +968,7 @@ Subsana un documento oficial erróneo en el expediente. Desactiva el documento e
 | Código | Descripción |
 |--------|-------------|
 | `400` | Los dos IDs son idénticos, o campos faltantes |
+| `400` | El documento a subsanar es la carátula: `La carátula no se puede subsanar: es la identidad del expediente` |
 | `403` | El usuario no tiene rol ADMIN sobre el expediente |
 | `404` | Expediente o documento no encontrado |
 

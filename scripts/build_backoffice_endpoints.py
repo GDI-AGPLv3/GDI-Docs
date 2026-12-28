@@ -28,7 +28,9 @@ OUT = os.path.join("skills", "gdi-backoffice-admin", "reference", "endpoints.md"
 #   - MCP Server: es otra interfaz (solo lectura), no REST.
 #   - Aprobar/rechazar propuestas de catalogo: escribe en el catalogo GLOBAL,
 #     compartido por todos los municipios. No es tarea de un admin de municipio.
-EXCLUDED_TAGS = {"Onboarding", "Super Admin", "MCP Server", "System"}
+EXCLUDED_TAGS = {
+    "Onboarding", "Super Admin", "Super Admin - Catalog Proposals", "MCP Server", "System",
+}
 EXCLUDED_OPS = {
     ("POST", "/admin/catalog/proposals/{proposal_id}/approve"),
     ("POST", "/admin/catalog/proposals/{proposal_id}/reject"),
@@ -52,11 +54,17 @@ TAGS = [
     ("Admin - Audit", "Auditoría"),
     ("Admin - Organigrama", "Organigrama"),
     ("Admin - Catalog Proposals", "Propuestas al catálogo global"),
+    ("Admin - Sync", "Sync (copia de los datos del municipio)"),
 ]
 
 # Operaciones que borran o cortan acceso: la skill exige confirmacion explicita.
 DESTRUCTIVE_HINTS = ("DELETE",)
 DESTRUCTIVE_PATH_HINTS = ("/deactivate", "/archive", "/admin-role", "/email", "/auth-method")
+# Por metodo y ruta: cortan el Sync que este andando y devuelven la key una sola vez.
+DESTRUCTIVE_OPS = {
+    ("POST", "/admin/sync"),
+    ("PATCH", "/admin/sync"),
+}
 
 
 def resolve(spec, schema):
@@ -90,11 +98,28 @@ def type_of(spec, schema):
 
 # Referencias internas (tickets, decisiones) que no le sirven al lector.
 INTERNAL = re.compile(
-    r"\(?\bGDI-\d+(?: F\d+)?\)?:?\s*|Regla decidida por [^:]+:\s*|Optimizacion S\d+-\d+:?\s*"
+    # Los codigos de card llevan la letra de la PC (GDI-887A): se borra con la letra,
+    # si no el texto queda cortado («Permiso Archivo A).»).
+    r"\(?\bGDI-\d+[A-Z]?(?: F\d+)?\)?:?\s*|Regla decidida por [^:]+:\s*|Optimizacion S\d+-\d+:?\s*"
     r"|\s*\(Fernet \+ CERT_MASTER_KEY\)"
 )
 # Casillas internas del equipo: la guarda de publicacion no las deja pasar.
 TEAM_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@gdilatam\.com")
+# En GDI-Docs no se nombran proveedores (D-162B): el de autenticacion va generico.
+PROVIDERS = [
+    (re.compile(r"\b(?:el |del )?ticket de Auth0\b"), "enlace del proveedor de autenticación"),
+    (re.compile(r"\b(identidad|usuario|flujo) Auth0(?: Database)?\b"), r"\1 del proveedor de autenticación"),
+    (re.compile(r"\bde(?:l)? Auth0\b"), "del proveedor de autenticación"),
+    (re.compile(r"\b(?:el )?Auth0(?: Database)?\b"), "el proveedor de autenticación"),
+    (re.compile(r"\b(?:de|en) R2\b"), "en el almacenamiento"),
+    (re.compile(r"\bR2\b"), "el almacenamiento"),
+]
+
+
+def no_providers(text):
+    for pattern, repl in PROVIDERS:
+        text = pattern.sub(repl, text)
+    return text
 # Texto repetido en casi todos los endpoints: ya lo dice el encabezado.
 BOILERPLATE = re.compile(
     r"\*\*Endpoint exclusivo para Administradores del BackOffice\.\*\*\s*"
@@ -103,7 +128,7 @@ BOILERPLATE = re.compile(
 
 
 def clean(text):
-    text = TEAM_EMAIL.sub("el equipo de GDI", INTERNAL.sub("", text or ""))
+    text = no_providers(TEAM_EMAIL.sub("el equipo de GDI", INTERNAL.sub("", text or "")))
     return " ".join(text.split()).replace("|", "\\|")
 
 
@@ -115,12 +140,13 @@ def clean_block(text):
     # FastAPI deja la 1a linea sin sangria y el resto con la del docstring.
     first, _, rest = text.partition("\n")
     text = first.strip() + ("\n" + textwrap.dedent(rest) if rest else "")
-    text = TEAM_EMAIL.sub("el equipo de GDI", BOILERPLATE.sub("", INTERNAL.sub("", text)))
+    text = no_providers(TEAM_EMAIL.sub("el equipo de GDI", BOILERPLATE.sub("", INTERNAL.sub("", text))))
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
 def is_destructive(method, path):
-    return method in DESTRUCTIVE_HINTS or any(path.endswith(h) for h in DESTRUCTIVE_PATH_HINTS)
+    return (method in DESTRUCTIVE_HINTS or (method, path) in DESTRUCTIVE_OPS
+            or any(path.endswith(h) for h in DESTRUCTIVE_PATH_HINTS))
 
 
 def render_fields(spec, schema, lines):
@@ -174,6 +200,44 @@ def render_op(spec, method, path, op, lines):
         render_fields(spec, body["multipart/form-data"].get("schema"), lines)
         lines.append("")
 
+    render_success(op, lines)
+
+
+def render_success(op, lines):
+    """Código de éxito y, si el OpenAPI lo trae, un ejemplo de respuesta (GDI-1220D)."""
+    for code, resp in sorted((op.get("responses") or {}).items()):
+        if not str(code).startswith("2"):
+            continue
+        lines.append("Respuesta: **%s** — %s" % (code, clean(resp.get("description")) or "OK"))
+        lines.append("")
+        content = (resp.get("content") or {}).get("application/json") or {}
+        example = content.get("example")
+        if example is None:
+            for ex in (content.get("examples") or {}).values():
+                if isinstance(ex, dict) and "value" in ex:
+                    example = ex["value"]
+                    break
+        if example is not None:
+            lines.append("```json")
+            lines.append(json.dumps(example, ensure_ascii=False, indent=2))
+            lines.append("```")
+            lines.append("")
+        return
+
+
+# Jerga para programadores: se corrige en el BackOffice-Back, no se borra en silencio.
+FORBIDDEN = ("JWT", "FOR UPDATE", "AgenteLANG")
+
+
+def check_forbidden(lines):
+    hits = []
+    for n, line in enumerate("\n".join(lines).split("\n"), 1):
+        for word in FORBIDDEN:
+            if word in line:
+                hits.append("linea %d (%s): %s" % (n, word, line.strip()[:120]))
+    if hits:
+        sys.exit("Texto interno en la referencia (corregirlo en GDI-BackOffice-Back):\n  " + "\n  ".join(hits))
+
 
 def main():
     if len(sys.argv) != 2:
@@ -199,8 +263,7 @@ def main():
     lines = [
         "# Referencia de endpoints — API del BackOffice GDI",
         "",
-        "> Generado desde el OpenAPI del BackOffice con `scripts/build_backoffice_endpoints.py`.",
-        "> No editar a mano: regenerar.",
+        "> Se arma sola desde la API del BackOffice: no se edita a mano.",
         "",
         "Todos los endpoints llevan los 3 headers de autenticación (`X-API-Key`, `X-Tenant-Schema`,",
         "`X-User-ID`) y exigen que el usuario tenga rol **Administrador**. Las rutas son relativas",
@@ -224,6 +287,7 @@ def main():
         for method, path, op in groups[tag]:
             render_op(spec, method, path, op, lines)
 
+    check_forbidden(lines)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines).rstrip() + "\n")

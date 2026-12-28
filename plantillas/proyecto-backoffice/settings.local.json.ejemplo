@@ -1,0 +1,8 @@
+{
+  "env": {
+    "GDI_BO_URL": "",
+    "GDI_BO_SCHEMA": "",
+    "GDI_BO_USER_ID": "",
+    "GDI_BO_API_KEY": ""
+  }
+}

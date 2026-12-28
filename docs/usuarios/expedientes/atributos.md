@@ -83,7 +83,7 @@ Siguiendo el ejemplo: sale el certificado de habilitación. Lucía cierra `EE-20
 
 - **No admite nada:** ni pases, ni asignaciones, ni tareas, ni comentarios, ni documentos nuevos. La única excepción es **vincular un legajo**.
 - **Sale de los listados** de todos los sectores y de Inicio. Ni el sector que lo administraba ni quienes trabajaron en él lo encuentran, tampoco por número.
-- **Va al [Archivo](archivo.md).** Sale de los listados. Lo pueden leer las personas que tienen el permiso **Archivo** y el sector que lo administraba, que lo encuentra con el buscador. Reabrirlo, solo quien tiene el permiso **Archivo**.
+- **Va al [Archivo](archivo.md).** Sale de los listados. Lo pueden leer las personas que tienen el permiso **Archivo** y el sector que lo administraba, que lo encuentra con el buscador. Lo reabren esas mismas personas: el sector que lo administraba o quien tiene el permiso **Archivo**.
 
 Por ejemplo, Tomás, de Bromatología, hizo la inspección de la panadería. Con el expediente cerrado, Tomás ya no lo ve en sus listados. Si necesita consultarlo, se lo pide a alguien con permiso de Archivo.
 
@@ -154,7 +154,7 @@ Si el administrador lo vuelve a activar, aparece de nuevo en todos los expedient
 
 ## Quién ve el panel
 
-Lo ve todo el que puede ver el expediente. El objetivo no se edita desde el expediente: solo se cambia en el BackOffice. El estado lo cambia solo el sector administrador; en un expediente cerrado, quien tiene el permiso Archivo. Los datos del trámite los completan el sector administrador y los sectores con actuación abierta.
+Lo ve todo el que puede ver el expediente. El objetivo no se edita desde el expediente: solo se cambia en el BackOffice. El estado lo cambia solo el sector administrador; un expediente cerrado lo reabre el sector que lo administraba o quien tiene el permiso Archivo. Los datos del trámite los completan el sector administrador y los sectores con actuación abierta.
 
 ---
 
@@ -170,7 +170,7 @@ Lo ve todo el que puede ver el expediente. El objetivo no se edita desde el expe
     Puede faltar elegir cómo terminó o escribir el motivo. Si no, queda algo abierto: una asignación, una tarea o un documento que todavía se está generando. El sistema te muestra cuáles. Terminá o cancelá cada uno y volvé a intentar.
 
 ??? question "Cerré un expediente por error. ¿Cómo lo vuelvo atrás?"
-    Pedile a alguien con permiso de Archivo que lo reabra. Ver [Reabrir un expediente](archivo.md#reabrir-un-expediente).
+    Si tu sector lo administraba, buscalo por número, entrá y reabrilo desde la tarjeta **Estado**. Si no, pedile a ese sector o a alguien con permiso de Archivo que lo reabra. Ver [Reabrir un expediente](archivo.md#reabrir-un-expediente).
 
 ??? question "¿Paralizado frena el expediente?"
     No. Indica por qué está quieto. Se sigue trabajando igual que En trámite.

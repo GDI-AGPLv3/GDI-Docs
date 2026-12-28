@@ -1,6 +1,6 @@
 # Proceso de Firma
 
-Una vez que se inicia el proceso de firma desde la previsualización, el documento entra en un circuito donde los firmantes deben firmar en orden. Esta pantalla muestra el estado actual del proceso, permite firmar y ofrece la opción de cancelar la firma si se detecta un error.
+Una vez que se inicia el proceso de firma desde la previsualización, el documento entra en un circuito donde cada firmante firma cuando le toca. Esta pantalla muestra el estado actual del proceso, permite firmar y ofrece la opción de cancelar la firma si se detecta un error.
 
 !!! video "Video tutorial"
     **GDI Latam #2 — Firmar documentos paso a paso**
@@ -79,21 +79,23 @@ La sección de firmantes muestra a cada firmante con su estado actual y los badg
 
 | Estado | Badge | Color | Descripción |
 |--------|-------|-------|-------------|
-| **Pendiente** | `Pendiente` | Amarillo | El firmante aún no ha firmado. Puede ser que no sea su turno todavía |
+| **Le toca** | `Le toca` | Amarillo | Ya puede firmar y todavía no lo hizo |
+| **Espera** | `Espera` | Gris | Todavía no es su turno: falta que firmen otros |
 | **Firmado** | `Firmado` | Verde | El firmante ya firmó el documento |
 | **Conformidad** | `Conformidad` | Azul claro | Solo en un [PDF certificado de origen](documento-importado.md#pdf-certificado-de-origen). El firmante dio su conformidad en GDI, sin firmar digitalmente el PDF. Al pasar el mouse: *"Dio conformidad en GDI; no firmó digitalmente el PDF porque viene certificado de origen."* |
 
-#### Badges especiales
+#### En qué orden firman
 
-| Badge | Color | Significado |
-|-------|-------|-------------|
-| **NUM** | Azul oscuro | Indica que este firmante es el **numerador** (firma último y asigna el número oficial) |
+La lista agrupa a los firmantes según [cuándo firma cada uno](crear-editar-documento.md#cuando-firma-cada-uno), de arriba hacia abajo:
 
-Ejemplo de como se muestra un firmante numerador pendiente:
+| Grupo | Quiénes están |
+|-------|---------------|
+| **1 · Firma primero** | Los que tienen el número más bajo. Si son varios, firman a la vez |
+| **2 · Firma después** | Los del número siguiente. Esperan a los del número anterior |
+| **Firma en cualquier momento** | Los que quedaron en «Indistinto». No esperan a nadie, pero tienen que firmar antes del último |
+| **Firma último** | El **numerador**: espera a todos y le da el número oficial al documento |
 
-```
-Juan Perez  [NUM]  [Pendiente]
-```
+Si nadie tiene número, se ven solo «Firma en cualquier momento» y «Firma último». Cuando ya firmaron todos, la lista dice únicamente quién numeró el documento.
 
 ### Aviso de certificado de origen
 
@@ -139,6 +141,7 @@ En la parte inferior del panel lateral se encuentran los botones de acción. Los
 | **Estilo** | Texto rojo (sin fondo) |
 | **Visible cuando** | El usuario es el creador, un firmante o un **editor** del documento compartido, y el documento todavía no está firmado por todos |
 | **Acción** | Abre el diálogo de rechazo. Ver [Rechazar y Subsanar](rechazar-y-subsanar.md) |
+| **Mientras se firma** | Queda apagado hasta que GDI termina de firmar y numerar |
 
 ### Botón: Cerrar
 
@@ -146,6 +149,10 @@ En la parte inferior del panel lateral se encuentran los botones de acción. Los
 |-----------|-------|
 | **Estilo** | Botón gris (secundario) |
 | **Acción** | Cierra la pantalla y vuelve al listado de documentos |
+| **Mientras se firma** | Queda apagado hasta que GDI termina de firmar y numerar |
+
+!!! info "Por qué se apagan «Cancelar Firma» y «Cerrar»"
+    Firmar y numerar lleva unos segundos. Si en ese momento se cancelara o se cerrara la pantalla, la firma podría quedar a medias. Por eso los dos botones vuelven a prenderse recién cuando la firma terminó.
 
 ---
 
@@ -235,19 +242,19 @@ Cuando firmás varios documentos juntos (**«Firmar todo junto»**) y el sistema
 !!! abstract "Resumen de reglas del proceso de firma"
 
     1. **Solo el creador** puede iniciar el proceso de firma desde la previsualización
-    2. Los **firmantes regulares firman primero**, en el orden en que fueron agregados a la lista
+    2. Los **firmantes regulares firman primero**: los que tienen número, en ese orden; los indistintos, cuando quieran
     3. El **numerador firma último**, independientemente de su posición en la lista original
     4. Al firmar el numerador, se genera el **número oficial** del documento
     5. El **creador o cualquier firmante** pueden cancelar la firma (el documento vuelve a edición)
     6. Al cancelar la firma, **todas las firmas realizadas se eliminan** y el proceso debe reiniciarse
-    7. Un firmante solo puede firmar cuando **es su turno** (todos los anteriores ya firmaron)
+    7. Un firmante solo puede firmar cuando **es su turno**. El indistinto siempre lo tiene; el que tiene número espera a los de un número más bajo
 
 ---
 
 ## Preguntas frecuentes
 
 ??? question "Puedo firmar un documento si no es mi turno?"
-    No. Los firmantes deben firmar en el orden establecido. El botón "Firmar Documento" solo aparece cuando es tu turno.
+    No. El botón "Firmar Documento" se habilita cuando es tu turno. Mientras tanto, el panel dice qué nivel falta firmar.
 
 ??? question "Qué pasa si cancelo la firma después de que otros ya firmaron?"
     Al cancelar la firma, se eliminan todas las firmas realizadas y el documento vuelve al estado "Rechazado". Todos los firmantes deberán firmar nuevamente si se reenvía a firma.

@@ -30,6 +30,8 @@ Busca documentos con filtros opcionales. Soporta paginación.
 | `date_from` | string | - | Rango propio: fecha desde, incluida (`YYYY-MM-DD`) |
 | `date_to` | string | - | Rango propio: fecha hasta, incluida (`YYYY-MM-DD`). Si también mandás `date_filter`, manda `date_filter` |
 
+Un filtro de fecha con otro valor u otro formato da `400` con los valores válidos.
+
 **Ejemplo:**
 
 ```bash
@@ -554,6 +556,7 @@ curl -X POST "https://gateway.your-domain.com/api/v1/documents/import" \
 |--------|-------------|
 | `400` | Archivo no es PDF válido o campos requeridos faltantes |
 | `400` | El PDF trae una firma de certificación que GDI no puede conservar (ver abajo) |
+| `400` | GDI revisó el PDF y no lo aceptó. El texto de `error` dice el motivo y qué hacer. Son los mismos avisos que en la pantalla: ver [Avisos al importar un PDF](../../../usuarios/documentos/documento-importado.md#avisos-al-importar-un-pdf) |
 | `413` | El pedido pesa más de **30 MB** (importar, reemplazar el PDF o adjuntar) |
 | `422` | Archivo excede el tamaño máximo permitido |
 | `422` | El PDF tiene más de **250 páginas** (`error_code: PDF_DEMASIADAS_PAGINAS`): `El PDF tiene más de 250 páginas. Partilo en varios documentos.` |
@@ -591,9 +594,13 @@ Actualiza el contenido y/o metadatos de un documento en estado borrador.
 |-------|------|-----------|-------------|
 | `content` | string | No | Contenido HTML del documento |
 | `reference` | string | No | Nueva referencia o asunto |
-| `signers` | list | No | Lista de UUIDs de firmantes |
+| `signers` | list | No | Lista de firmantes: `user_id`, `is_numerator` y, opcional, `signing_order` |
 | `recipients` | list | No | Lista de UUIDs de destinatarios |
 | `proposed_case_ids` | list | No | Lista de UUIDs de expedientes propuestos |
+
+**Orden de firma (`signing_order`):** `0` o sin dato = indistinto, firma cuando quiere. `1`, `2`, `3`… = en
+ese orden; mismo número = a la vez. El numerador lo ignora: firma último, después de todos. Firmar antes de tiempo
+da `409` y el mensaje dice qué nivel falta.
 
 **Ejemplo:**
 
@@ -604,7 +611,10 @@ curl -X PATCH "https://gateway.your-domain.com/api/v1/documents/f6a7b8c9-d0e1-23
   -H "Content-Type: application/json" \
   -d '{
     "content": "<p>Se informa que el local ubicado en Av. San Martin 1234 cumple con los requisitos de habilitacion vigentes.</p>",
-    "signers": ["550e8400-e29b-41d4-a716-446655440000"],
+    "signers": [
+      {"user_id": "770a0622-a4bd-63f6-c938-668877662222", "is_numerator": false, "signing_order": 1},
+      {"user_id": "550e8400-e29b-41d4-a716-446655440000", "is_numerator": true}
+    ],
     "recipients": ["660f9511-f3ac-52e5-b827-557766551111"]
   }'
 ```
@@ -624,6 +634,7 @@ curl -X PATCH "https://gateway.your-domain.com/api/v1/documents/f6a7b8c9-d0e1-23
 | Código | Descripción |
 |--------|-------------|
 | `400` | El documento no está en estado borrador |
+| `400` | El texto trae una imagen pegada adentro (`<img src="data:...">`). No se guarda ningún cambio. La imagen se sube desde la app, con el botón Insertar imagen |
 | `403` | Sin permisos para editar este documento |
 | `404` | Documento no encontrado |
 
