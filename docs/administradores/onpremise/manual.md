@@ -519,8 +519,9 @@ ALERT_TO_EMAIL=sistemas@<BASE>
 # Licencia (sección 1.1, punto 2)
 GDI_ACTIVATION_CODE=GDI-XXXX-XXXX-XXXX        # 🔐
 
-# IA (sección 5.1): la clave de OpenRouter, o VACÍO si no se usa IA o si se usa otro proveedor
-OPENROUTER_API_KEY=                           # 🔐
+# 🔐 IA (sección 5.1): la clave de OpenRouter, o VACÍO si no se usa IA o si se usa otro proveedor.
+# En una variable vacía el comentario va en la línea de arriba, nunca al lado.
+OPENROUTER_API_KEY=
 ```
 
 Las variables de almacenamiento parecen redundantes y no lo son. El backend firma los enlaces de
@@ -584,10 +585,11 @@ Reglas que conviene saber:
 **Ejemplo de la forma C** (la Municipalidad del Futuro, con el modelo en otro servidor de su red):
 
 ```bash
-OPENROUTER_API_KEY=
 IA_PROVEEDOR=compatible
 IA_BASE_URL=http://ia.mundev.local:8000/v1
-IA_API_KEY=                                   # 🔐 vacío si tu servidor no pide clave
+# 🔐 Vacío si tu servidor no pide clave. La de OpenRouter también queda vacía.
+IA_API_KEY=
+OPENROUTER_API_KEY=
 AGENTELANG_MODEL=<el modelo de texto>
 AGENTELANG_MODEL_TRANSCRIPTION=<un modelo que lea imágenes>
 IA_EMBEDDINGS_MODEL=<el modelo de búsqueda>
