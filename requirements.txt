@@ -1,5 +1,5 @@
 mkdocs==1.6.1
-mkdocs-material==9.6.4
+mkdocs-material==9.8.3
 mkdocs-glightbox==0.3.5
-pymdown-extensions==10.14
-Pygments==2.19.2
+pymdown-extensions==13.1.2
+Pygments==2.21.0
