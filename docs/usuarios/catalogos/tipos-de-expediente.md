@@ -1,6 +1,6 @@
 # Tipos de Expediente
 
-El sistema incluye **30 tipos de expediente** globales. Cada organización habilita su propia selección a partir de este catálogo. El tipo de expediente define la **trata** (categoría del trámite) y aparece en el número oficial del expediente.
+El sistema incluye **29 tipos de expediente** globales. Cada organización habilita su propia selección a partir de este catálogo. El tipo de expediente define la **trata** (categoría del trámite) y aparece en el número oficial del expediente.
 
 !!! info "Disponibilidad por organización"
     Cada organización habilita su propia selección de tipos a partir de este catálogo global. Es posible que no veas todos los tipos listados aquí.
@@ -15,7 +15,6 @@ El sistema incluye **30 tipos de expediente** globales. Cada organización habil
 | LICPUB | Licitación Pública | Proceso de licitación pública | Licitación para compra de camiones |
 | SRRHH | Solicitudes RRHH | Solicitudes internas de RRHH | Solicitud de licencia por enfermedad |
 | ECAPA | Capacitación | Programas de capacitación | Programa de capacitación en GDI |
-| TEST | Testing Automatizado | Expediente para pruebas automatizadas | Pruebas del equipo de QA |
 | HABI | Habilitación Comercial | Trámite de habilitación comercial | Habilitación de panadería |
 | HIND | Permiso Industrial | Permiso para establecimientos industriales | Habilitación de fábrica |
 | COMP | Compras y Contrataciones | Gestión de compras directas | Compra directa de insumos |
@@ -70,6 +69,3 @@ Si no estás seguro de que tipo seleccionar, usa esta guía rápida:
 
 ??? question "Qué hago si mi trámite no encaja en ningún tipo?"
     Usa el tipo **EEVAR (Varios)**. Es un tipo genérico pensado para asuntos que no tienen una categoría específica.
-
-??? question "El tipo TEST es para uso real?"
-    No. El tipo **TEST (Testing Automatizado)** está reservado para pruebas del equipo de desarrollo. No debe usarse para trámites reales.

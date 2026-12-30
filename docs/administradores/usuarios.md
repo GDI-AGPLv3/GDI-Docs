@@ -115,41 +115,53 @@ GDI nunca manda emails a las cuentas de prueba: las casillas que empiezan con `k
 
 ## Creación Masiva (CSV)
 
-Al presionar el botón de **Creación masiva** se abre un **modal** que permite crear múltiples usuarios a la vez importando un archivo CSV.
+El botón **Creación masiva** abre una ventana para crear muchos usuarios juntos. No se sube un archivo: pegás el texto, una línea por usuario, tocás **Analizar** para revisar la lista y después **Crear N Usuarios**.
 
-### Formato del CSV
+### Formato de cada línea
 
-El archivo CSV debe contener las siguientes columnas:
+Los datos van separados por comas, en este orden. **No lleva fila de títulos**: la primera línea ya es un usuario.
 
-| Columna | Obligatoria | Descripción |
-|---------|:-----------:|-------------|
-| **email** | Sí | Correo electrónico del usuario |
-| **nombre** | Sí | Nombre completo |
-| **sello** | Sí | Nombre del sello de firma a asignar |
-| **sector** | Sí | Código o nombre del sector a asignar (formato: `Nombre # CODIGO`) |
-| **busqueda_docs** | No | **Ver todos los documentos**: `1` para habilitar, `0` o vacío para no |
-| **busqueda_exps** | No | **Ver todos los expedientes**: `1` para habilitar, `0` o vacío para no |
-| **archivo** | No | Permiso **Archivo**: `1` para habilitar, `0` o vacío para no. Si lo usás, también tenés que completar las 2 columnas anteriores |
-| **sectores_adicionales** | No | Sectores adicionales separados por punto y coma |
-| **auth_method** | No | Método de acceso: `social` o `database`. Si no se especifica, se usa `social` por defecto |
+| Orden | Dato | Obligatorio | Descripción |
+|:-----:|------|:-----------:|-------------|
+| 1 | Email | Sí | Correo electrónico del usuario |
+| 2 | Nombre completo | Sí | Nombre y apellido |
+| 3 | Sello | Sí | Nombre del sello, tal como figura en **Roles y Sellos** |
+| 4 | Sector principal | Sí | Sigla de la repartición, `#` y sigla del sector. Ejemplo: `HAC#MESA` |
+| 5 | Ver todos los documentos | No | `1` para habilitar, `0` para no |
+| 6 | Ver todos los expedientes | No | `1` para habilitar, `0` para no |
+| 7 | Archivo | No | Permiso **Archivo**: `1` para habilitar, `0` para no. Si lo usás, también tenés que completar los datos 5 y 6 |
+| 8 | Sectores adicionales | No | Con el mismo formato que el sector principal. Si son varios, se separan entre sí con punto y coma |
+| Al final | Método de acceso | No | `; social` o `; database`, después de un punto y coma. Si no lo ponés, queda `social` |
 
-!!! example "Ejemplo de CSV"
-    ```csv
-    email,nombre,sello,sector,busqueda_docs,busqueda_exps,,auth_method
-    jperez@municipio.gob.ar,Juan Perez,Director,Mesa de Entradas # MEN,0,0,,social
-    mgarcia@municipio.gob.ar,Maria Garcia,Secretario,Tesoreria # TES,1,0,,social
-    alopez@correo-propio.gob.ar,Ana Lopez,Director,Obras Privadas # OPR,0,0,,database
+La ventana muestra abajo los sellos y los sectores disponibles, para copiarlos sin errores.
+
+!!! example "Ejemplo"
+    ```text
+    juan.perez@municipio.gob.ar, Juan Pérez, Director, HAC#MESA
+    maria.lopez@municipio.gob.ar, María López, Secretario, HAC#PRIV, 1, 0
+    ana.gomez@municipio.gob.ar, Ana Gómez, Director, LEGAL#PRIV, 1, 1, 1
+    carlos.ruiz@municipio.gob.ar, Carlos Ruiz, Director, OOPU#MESA, 0, 0, HAC#MESA; LEGAL#MESA
+    laura.diaz@correo-propio.gob.ar, Laura Díaz, Director, OOPU#PRIV, 0, 0, ; database
     ```
 
-### Comportamiento según auth_method
+    - Juan queda solo con su sector principal.
+    - María, además, ve todos los documentos.
+    - Ana tiene los 3 permisos, incluido Archivo.
+    - Carlos trabaja también en 2 sectores adicionales.
+    - Laura entra con email y contraseña (`database`).
 
-| Valor | Que pasa al importar |
-|-------|---------------------|
-| `social` (o vacío) | El usuario recibe un email de bienvenida con link a la app. Inicia sesión con Google o Microsoft |
-| `database` | El usuario recibe un email de activación con link para crear su contraseña. El link vence en 5 días |
+!!! tip "Armar la lista con una IA"
+    El botón **Copiar instrucciones** de la ventana copia un texto con el formato, tus sellos y tus sectores. Pegáselo a un asistente de IA junto con tu lista de personas y te devuelve las líneas listas para pegar.
 
-!!! tip "Mezclar métodos en un mismo CSV"
-    Podés combinar usuarios con `social` y `database` en el mismo archivo. El sistema envía el email correspondiente a cada uno según su método.
+### Qué pasa según el método de acceso
+
+| Valor | Qué pasa al crear |
+|-------|-------------------|
+| `social` (o sin indicar) | El usuario recibe un email de bienvenida con el enlace a la app. Inicia sesión con Google o Microsoft |
+| `database` | El usuario recibe un email de activación con un enlace para crear su contraseña. El enlace vence en 5 días |
+
+!!! tip "Mezclar métodos en una misma lista"
+    Podés combinar usuarios con `social` y `database` en la misma lista. El sistema le manda a cada uno el email que le corresponde.
 
 ---
 

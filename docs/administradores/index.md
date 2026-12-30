@@ -131,23 +131,25 @@ Esta sección documenta el uso del BackOffice, la herramienta de administración
 
 ## Menú del BackOffice
 
-El sidebar izquierdo del BackOffice contiene las siguientes secciones:
+El menú de la izquierda del BackOffice tiene 3 grupos:
 
-| Sección | Descripción | Estado |
-|---------|-------------|--------|
-| **Información general** | Datos y branding de la organización | Documentado |
-| **Roles y Sellos** | Jerarquías y sellos de firma | Documentado |
-| **Organigrama** | Estructura organizativa | Documentado |
-| **Tipos de Documentos** | Catálogo de tipos de documento | Documentado |
-| **Tipos de Expedientes** | Catálogo de tipos de expediente | Documentado |
-| **Familias de Registro** | Plantillas para legajos (campos, permisos, estados) | Documentado |
-| **Usuarios** | Gestión de usuarios | Documentado |
-| **Administración** | Permisos de admin | Documentado |
-| **Certificados** | Certificados digitales | Próximamente |
-| **Backups** | Copia local de datos y documentos (GDI Sync) | Documentado |
-| **Integraciones** | Integraciones externas | No disponible |
-| **API Key** | Claves de API | No disponible |
-| **Auditorías** | Registros de auditoría | No disponible |
+| Grupo | Opción del menú | Para qué sirve | Guía |
+|-------|-----------------|----------------|------|
+| **Organización** | Información general | Nombre, logo y color del municipio | [Información General](informacion-general.md) |
+| | Organigrama | Reparticiones, sectores y sus responsables | [Organigrama](organigrama.md) |
+| | Roles y Sellos | Rangos y sellos de firma | [Roles y Sellos](roles-y-sellos.md) |
+| | Usuarios | Alta, permisos y sectores de cada persona | [Usuarios](usuarios.md) |
+| | Ciudadanos | Vecinos cargados para Trámites a Distancia | Todavía sin guía |
+| **Catálogos** | Tipos de Documentos | Qué documentos se pueden crear y quién los firma | [Tipos de Documentos](tipos-de-documentos.md) |
+| | Tipos de Expedientes | Qué trámites se pueden iniciar | [Tipos de Expedientes](tipos-de-expedientes.md) |
+| | Familias de Legajos | Campos, permisos y estados de cada tipo de legajo | [Familias de Registro](familias-registro.md) |
+| **Sistema** | Administración | Quién es administrador del BackOffice | [Administración](administracion.md) |
+| | Certificados | El certificado con el que firma el municipio | [Certificados](certificados.md) |
+| | API Key | Claves para conectar otros sistemas o una IA | [Operar con IA (API)](operar-por-api.md) |
+| | Sync | Copia de los datos y documentos en poder del municipio | [Backups (GDI Sync)](backups.md) |
+| | LOGs | Números de uso y últimos accesos | [LOGs del Sistema](logs.md) |
+
+Al pie del menú, **Documentación** abre este manual.
 
 Si la ventana del navegador es baja (por ejemplo, en una notebook), el menú se desplaza por dentro. El pie del menú, con tu usuario, queda siempre a la vista.
 
