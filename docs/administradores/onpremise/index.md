@@ -15,10 +15,10 @@ infraestructura. Es el mismo sistema que GDI Latam ofrece en la nube.
 
 | | Qué | Quién lo consigue |
 |---|---|---|
-| 1 | **Un servidor Linux** con 4 procesadores, 8 GB de memoria y 80 GB de disco, IP pública fija y los puertos 80 y 443 abiertos | Sistemas del municipio |
+| 1 | **Un servidor Linux** con 4 procesadores, 11 GB de memoria (8 para GDI y 3 para el antivirus) y 81 GB de disco (80 para GDI y 1 para la lista de virus), IP pública fija y los puertos 80 y 443 abiertos | Sistemas del municipio |
 | 2 | **Un dominio** (por ejemplo `municipio.gob.ar`) donde se puedan crear 7 subdominios que apunten al servidor | Sistemas del municipio |
 | 3 | **Una cuenta en el proveedor de autenticación** (el servicio de login, OIDC/OAuth 2.0). Es **obligatoria**. Es del municipio | Sistemas del municipio |
-| 4 | **Salida a internet** del servidor, permanente: la licencia se renueva sola cada semana | Redes del municipio |
+| 4 | **Salida a internet** del servidor, permanente, directa o por el proxy del municipio: la licencia se renueva sola cada semana y el antivirus actualiza su lista de virus cada 4 horas | Redes del municipio |
 | 5 | **El mail de quien va a administrar** | El municipio |
 | 6 | **Token de descarga, código de activación y número de versión** | Los entrega **GDI Latam** al contratar |
 
