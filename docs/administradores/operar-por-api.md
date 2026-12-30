@@ -25,13 +25,6 @@ de endpoints actual.
 [:material-file-document-outline: Referencia de endpoints (.txt)](../descargas/gdi-backoffice-admin-referencia.txt){ .md-button }
 [:material-book-open-variant: Ver los endpoints](operar-por-api-referencia.md){ .md-button }
 
-!!! success "Probado con un agente desde cero"
-    El 04/12/2026 un agente de IA que no sabía nada de GDI siguió esta guía en un municipio de
-    prueba: se conectó, revisó la auditoría, creó una repartición con su sector y consultó los
-    tipos de documento. Con lo que encontró se mejoró la skill: los cuerpos con tildes van en un
-    archivo, la auditoría incluye los cambios de personas y, antes de habilitar un tipo de
-    documento para un sector, la IA revisa si ya lo usan todos, para no restringirlo sin querer.
-
 !!! warning "Todo lo que haga la IA queda a tu nombre"
     La IA opera con **tu usuario de administrador**. Cada cambio queda en la auditoría del
     municipio como hecho por vos. La skill le indica a Claude que te muestre el plan y te pida
@@ -162,7 +155,7 @@ tabla de errores y le explica a Claude qué revisar; los más comunes:
 | Puede | No puede |
 |---|---|
 | Usuarios: alta, edición, sellos, permisos, desactivar, archivar, reenviar invitación | Crear el municipio, el onboarding y la licencia |
-| Organigrama: reparticiones, sectores, titulares, rangos, sellos | Borrar una repartición que alguna vez tuvo un sector de trabajo (hoy la API lo rechaza) |
+| Organigrama: reparticiones, sectores, titulares, rangos, sellos | Borrar una repartición en uso (con sectores activos, titular, usuarios o expedientes) |
 | Tipos de documento y de expediente: habilitar desde el catálogo, configurar | Crear, firmar o asignar documentos y expedientes (eso es la API del Gateway) |
 | Familias de legajos, ciudadanos de la Base TAD, configuración del municipio | Aprobar propuestas al catálogo global (lo hace GDI) |
 | Estadísticas, auditoría, organigrama en Excel | Ver, crear, cambiar o borrar API Keys |

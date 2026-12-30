@@ -66,6 +66,37 @@ DESTRUCTIVE_OPS = {
     ("PATCH", "/admin/sync"),
 }
 
+# Lo que una API Key no puede hacer (403 `..._SOLO_SESION`). El OpenAPI no lo trae: sale de
+# `middleware/admin_auth.py`, `endpoints/users/router.py` y `endpoints/sync/router.py` del
+# BackOffice-Back. Si alla se agrega o se saca una, se cambia aca.
+SESSION_ONLY = "> 🔒 **Solo con sesión de persona** (403 `%s` con key)."
+SESSION_IF_ADMIN = "> 🔒 Si el usuario es **administrador**: solo con sesión de persona (403 `%s` con key)."
+SESSION_NOTES = {
+    ("PATCH", "/admin/users/{user_id}/email"): SESSION_ONLY % "USUARIOS_SOLO_SESION",
+    ("PATCH", "/admin/users/{user_id}/auth-method"): SESSION_ONLY % "USUARIOS_SOLO_SESION",
+    ("POST", "/admin/users/{user_id}/admin-role"): SESSION_ONLY % "USUARIOS_SOLO_SESION",
+    ("DELETE", "/admin/users/{user_id}/admin-role"): SESSION_ONLY % "USUARIOS_SOLO_SESION",
+    ("POST", "/admin/users/{user_id}/activation-link"):
+        SESSION_ONLY % "USUARIOS_SOLO_SESION" + " El admin lo genera desde la pantalla.",
+    ("DELETE", "/admin/users/{user_id}"): SESSION_IF_ADMIN % "USUARIOS_SOLO_SESION",
+    ("POST", "/admin/users/{user_id}/deactivate"): SESSION_IF_ADMIN % "USUARIOS_SOLO_SESION",
+    ("POST", "/admin/users/{user_id}/archive"): SESSION_IF_ADMIN % "USUARIOS_SOLO_SESION",
+    ("POST", "/admin/users/{user_id}/reinvite"): SESSION_IF_ADMIN % "USUARIOS_SOLO_SESION",
+    ("POST", "/admin/sync"): SESSION_ONLY % "SYNC_SOLO_SESION",
+    ("PATCH", "/admin/sync"): SESSION_ONLY % "SYNC_SOLO_SESION",
+    ("DELETE", "/admin/sync"): SESSION_ONLY % "SYNC_SOLO_SESION",
+    ("POST", "/admin/sync/codigo"): SESSION_ONLY % "SYNC_SOLO_SESION",
+}
+GROUP_NOTES = {
+    "Admin - API Keys":
+        "> 🔒 **Todas las rutas de esta sección son solo con sesión de persona** (403\n"
+        "> `API_KEYS_SOLO_SESION` con key), también las de lectura. Se listan como referencia; con tu\n"
+        "> key no se usan.",
+    "Admin - Certificates":
+        "> 🔒 Subir (`POST /admin/certificates`), `generate-csr`, `finalize` y `DELETE` son **solo con\n"
+        "> sesión de persona** (403 `CERTIFICADOS_SOLO_SESION` con key). Ver y `send-instructions` siguen con key.",
+}
+
 
 def resolve(spec, schema):
     if not isinstance(schema, dict):
@@ -101,6 +132,7 @@ INTERNAL = re.compile(
     # Los codigos de card llevan la letra de la PC (GDI-887A): se borra con la letra,
     # si no el texto queda cortado («Permiso Archivo A).»).
     r"\(?\bGDI-\d+[A-Z]?(?: F\d+)?\)?:?\s*|Regla decidida por [^:]+:\s*|Optimizacion S\d+-\d+:?\s*"
+    r"|\s*\((?:entrega \d+, )?regla \d+\)|\s*\([^()]*\bD-\d+[A-Z]?\)"
     r"|\s*\(Fernet \+ CERT_MASTER_KEY\)"
 )
 # Casillas internas del equipo: la guarda de publicacion no las deja pasar.
@@ -172,6 +204,9 @@ def render_op(spec, method, path, op, lines):
     lines.append("")
     lines.append(summary)
     lines.append("")
+    if (method, path) in SESSION_NOTES:
+        lines.append(SESSION_NOTES[(method, path)])
+        lines.append("")
     desc = clean_block(op.get("description"))
     if desc and clean(desc) != summary:
         lines.append(desc)
@@ -259,6 +294,12 @@ def main():
     if unknown:
         sys.exit("Tags sin titulo en TAGS (agregalos o excluilos):\n  " + "\n  ".join(unknown))
 
+    # Una ruta anotada que ya no existe es un aviso perdido: cortar, no callar.
+    present = {(m, p) for ops in groups.values() for m, p, _ in ops}
+    lost = sorted("%s %s" % k for k in set(SESSION_NOTES) - present)
+    if lost:
+        sys.exit("SESSION_NOTES nombra rutas que no estan en el OpenAPI:\n  " + "\n  ".join(lost))
+
     total = sum(len(v) for v in groups.values())
     lines = [
         "# Referencia de endpoints — API del BackOffice GDI",
@@ -284,6 +325,9 @@ def main():
             continue
         lines.append("## %s" % title)
         lines.append("")
+        if tag in GROUP_NOTES:
+            lines.append(GROUP_NOTES[tag])
+            lines.append("")
         for method, path, op in groups[tag]:
             render_op(spec, method, path, op, lines)
 
