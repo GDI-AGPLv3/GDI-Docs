@@ -1,6 +1,6 @@
 # Archivos revisados por el antivirus
 
-Todo archivo que subís a GDI pasa por un **antivirus** antes de guardarse: un PDF que importás, un adjunto de un documento (PDF, Word, Excel, imágenes) o lo que manda un vecino desde un trámite a distancia. Si el archivo trae un virus conocido, **no entra**. Así nadie del municipio baja un archivo infectado desde GDI.
+Los archivos que cargás en documentos y trámites pasan por un **antivirus** antes de guardarse: un PDF que importás, un adjunto de un documento (PDF, Word, Excel, imágenes) o lo que manda un vecino desde un trámite a distancia. Si el archivo trae un virus conocido, **no entra**. Así nadie del municipio baja un archivo infectado desde GDI.
 
 No tenés que hacer nada: la revisión es automática y tarda menos de un segundo en un archivo común. Un PDF muy grande puede tardar unos segundos más.
 
@@ -33,4 +33,5 @@ No tenés que hacer nada: la revisión es automática y tarda menos de un segund
 ## Límites
 
 - El antivirus reconoce los virus **conocidos**. Su lista se actualiza sola varias veces por día.
+- No revisa la foto de perfil ni las imágenes que pegás dentro del texto de un documento.
 - Además del antivirus, GDI le saca a cada PDF el contenido activo (por ejemplo, programas escondidos que se ejecutan al abrirlo). Así también se frena lo que todavía no está en la lista.

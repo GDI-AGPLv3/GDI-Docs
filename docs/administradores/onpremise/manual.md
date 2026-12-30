@@ -177,7 +177,7 @@ variables. Sin eso no entra nadie. Mientras tanto, la salida tiene que ser direc
 `curl -sI http://timestamp.digicert.com | head -1` responden (cualquier código HTTP; un timeout o
 `Could not resolve host` es que no hay salida).
 
-**Antivirus:** el servidor necesita salida a internet para bajar la lista de virus, directa o por el proxy del municipio. Si sale por un proxy, cargá `CLAMAV_HTTP_PROXY_SERVER` y `CLAMAV_HTTP_PROXY_PORT` en el `.env` (y `CLAMAV_HTTP_PROXY_USERNAME` / `CLAMAV_HTTP_PROXY_PASSWORD` si pide usuario). Con una lista de más de 3 días el antivirus sigue revisando, pero queda el aviso `antivirus.firmas_viejas` en el log de `pdfcomposer`.
+**Antivirus:** el servidor necesita salida a internet para bajar la lista de virus, directa o por el proxy del municipio. Si sale por un proxy, cargá `CLAMAV_HTTP_PROXY_SERVER` y `CLAMAV_HTTP_PROXY_PORT` en el `.env` (y `CLAMAV_HTTP_PROXY_USERNAME` / `CLAMAV_HTTP_PROXY_PASSWORD` si pide usuario). Esas variables sirven **solo** para bajar la lista de virus: no hacen que el resto de GDI salga por el proxy. Con una lista de más de 3 días el antivirus sigue revisando, pero queda el aviso `antivirus.firmas_viejas` en el log de `pdfcomposer`.
 
 ### 1.6. Opcional (funciona sin esto, con límites)
 
