@@ -155,7 +155,7 @@ tabla de errores y le explica a Claude qué revisar; los más comunes:
 | Puede | No puede |
 |---|---|
 | Usuarios: alta, edición, sellos, permisos, desactivar, archivar, reenviar invitación | Crear el municipio, el onboarding y la licencia |
-| Organigrama: reparticiones, sectores, titulares, rangos, sellos | Borrar una repartición que alguna vez tuvo un sector de trabajo (hoy la API lo rechaza) |
+| Organigrama: reparticiones, sectores, titulares, rangos, sellos | Borrar una repartición en uso (con sectores activos, titular, usuarios o expedientes) |
 | Tipos de documento y de expediente: habilitar desde el catálogo, configurar | Crear, firmar o asignar documentos y expedientes (eso es la API del Gateway) |
 | Familias de legajos, ciudadanos de la Base TAD, configuración del municipio | Aprobar propuestas al catálogo global (lo hace GDI) |
 | Estadísticas, auditoría, organigrama en Excel | Ver, crear, cambiar o borrar API Keys |

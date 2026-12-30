@@ -211,13 +211,16 @@ Los `{…}` se reemplazan por IDs obtenidos con `GET`. Los cuerpos van en archiv
 ### Mover a una persona de sector o sumarle otro
 
 - **Moverla:** `PATCH /admin/users/{id}` → `{"sector_id": "{sector nuevo}"}`. Cambia su sector
-  principal y deja el anterior.
+  principal y deja el anterior. Si es titular de una repartición, la API lo rechaza (409): primero hay
+  que quitarlo de titular.
 - **Que además vea otro sector, sin dejar el suyo:** leé `GET /admin/users/{id}/sector-permissions` y
   mandá `PUT` a la misma ruta con la **lista completa**, los que ya tenía más el nuevo:
   `{"permissions": [{"sector_id": "{sector}", "can_view": true, "can_edit": false}]}`.
   Ver viene siempre; `can_edit` en `true` lo deja también trabajar ahí.
 - **Al nombrar un titular**, la persona pasa sola al sector `PRIV` de la repartición y su sello puede
   cambiar por el del rango. Avisalo en el plan.
+- **El titular anterior**, al quitarlo o reemplazarlo, **se queda en el sector `PRIV`** y puede quedar sin
+  sello. Preguntá a qué sector va, movelo y revisá su sello (`PUT /admin/users/{id}/seal`).
 
 ### Cambiar el organigrama
 
@@ -226,7 +229,8 @@ Los `{…}` se reemplazan por IDs obtenidos con `GET`. Los cuerpos van en archiv
 - Nombre: `{"name": "…"}`. La sigla no cambia sola.
 - De quién depende: `{"parent_id": "{nuevo padre}"}`.
 
-Una repartición que tuvo sectores de trabajo puede no poder borrarse después: decilo antes de crearla.
+Una repartición con sectores de trabajo activos, titular, usuarios, expedientes o reparticiones que
+dependen de ella no se puede borrar: decilo antes de crearla.
 
 ### Dar de baja a un empleado ⚠️
 
@@ -287,14 +291,17 @@ El pedido típico es *"habilitá Acta para Tránsito"*. Hay 3 casos; **siempre l
 
 1. Fijate primero si ya existe uno que sirva, en el municipio y en el catálogo global con
    `?include_copied=true`. La sigla no puede estar usada en ninguno de los dos y **no se cambia después**.
-2. `POST /admin/document-types` con nombre, sigla, `type` y `required_signature`. Nace **abierto a todos
-   los sectores**: el alta no acepta sectores.
+2. `POST /admin/document-types` con `name`, `acronym`, `type`, `signature_policy` (los mismos valores que
+   `required_signature`, que es el nombre al cambiarlo) y `visibility` (`interno`, `reservado` o `publico`:
+   **preguntala siempre**; si no la mandás queda `interno`). Nace **abierto a todos los sectores**: el alta
+   no acepta sectores.
 3. Si es solo para algunos, restringilo enseguida con `PATCH /admin/document-types/{id}` →
    `{"enabled_sector_ids": ["{sector}"]}`.
 
 ### Crear o cambiar un tipo de expediente
 
-1. Si está en el catálogo: `GET /admin/case-templates/global` y `POST /admin/case-templates/from-global`.
+1. Si está en el catálogo: `GET /admin/case-templates/global` y `POST /admin/case-templates/from-global`,
+   con `filing_department_id` y `filing_sector_id` (obligatorios: dónde se radica).
 2. Si es propio: `POST /admin/case-templates` con `type_name`, `acronym` (2 a 6 letras, **no se cambia
    después**), `filing_department_id` y `filing_sector_id` (dónde se radica) y `visibility` (`interno` o
    `reservado`, **no se cambia después**: preguntala siempre).
@@ -368,5 +375,5 @@ GET /admin/audit?tables=departments&tables=sectors&tables=ranks&tables=users&tab
   los sigue creando, editando, desactivando y reinvitando por acá.
 - **Certificados de firma** (subir, generar el pedido, terminar y borrar): solo desde la pantalla
   (403 `CERTIFICADOS_SOLO_SESION`). El logo conviene subirlo desde la pantalla.
-- **Borrar una repartición que alguna vez tuvo un sector de trabajo**: hoy la API lo rechaza
-  aunque el sector esté desactivado. Si el admin lo necesita, que contacte a GDI.
+- **Borrar una repartición en uso**: la API lo rechaza si tiene sectores de trabajo activos, titular,
+  usuarios, expedientes o reparticiones que dependen de ella. El error dice qué la traba.
