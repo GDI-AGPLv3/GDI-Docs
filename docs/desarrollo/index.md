@@ -27,4 +27,20 @@ Si querés conectar tu sistema o un agente de IA con GDI, esta es la sección. T
 
     [:octicons-arrow-right-24: Ver Operar con IA](../administradores/operar-por-api.md)
 
+-   :material-earth:{ .lg .middle } **API pública**
+
+    ---
+
+    Para la web del municipio: mostrar los documentos y legajos que el municipio decidió publicar (digesto, transparencia).
+
+    [:octicons-arrow-right-24: Ver API pública](gateway/rest-api/publica.md)
+
+-   :material-book-open-variant:{ .lg .middle } **API del BackOffice**
+
+    ---
+
+    Referencia de todos los pedidos de configuración: organigrama, usuarios, tipos de documento y de expediente.
+
+    [:octicons-arrow-right-24: Ver la referencia](../administradores/operar-por-api-referencia.md)
+
 </div>

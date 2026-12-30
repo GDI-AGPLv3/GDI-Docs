@@ -140,7 +140,7 @@ Con todo publicado, el digesto se consume desde la **API pública** de solo lect
 | Texto completo de la norma en HTML | `GET .../documents/{document_id}/content` |
 | Descarga del PDF oficial firmado | `pdf_url` (link directo, sin API Key) |
 
-La referencia completa — autenticación con `X-API-Key`, parámetros, ejemplos de request/respuesta, códigos de error y buenas prácticas — está en [API pública](documentos-publicos.md#api-publica).
+La referencia completa — autenticación con `X-API-Key`, parámetros, ejemplos de request/respuesta, códigos de error y buenas prácticas — está en [API pública de documentos y legajos](../desarrollo/gateway/rest-api/publica.md).
 
 !!! warning "La API Key vive en el servidor del municipio"
     La API se consume **server-to-server**: el backend del portal municipal llama a GDI con su API Key y arma las páginas. La clave **nunca** debe viajar al navegador. El único recurso de acceso directo y anónimo es el `pdf_url` de cada PDF público.

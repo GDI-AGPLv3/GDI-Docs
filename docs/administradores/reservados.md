@@ -3,7 +3,7 @@
 Los **expedientes y documentos reservados** son ítems confidenciales cuya existencia y contenido solo son visibles para un conjunto acotado de personas. Sirven para trámites sensibles (sumarios, RRHH, legales, seguridad) que no deben aparecer en búsquedas, listados ni en el asistente de IA para quien no tiene acceso.
 
 !!! abstract "La idea en una frase"
-    La reserva se marca **por TIPO** (no ítem por ítem), eligiendo la visibilidad **Reservado** en el tipo. Con eso, todas las puertas del sistema (interfaz, API REST, Gateway y MCP) aplican solas las mismas reglas de acceso, sin necesidad de dar permisos a mano.
+    La reserva se marca **por TIPO** (no ítem por ítem), eligiendo la visibilidad **Reservado** en el tipo. Con eso, todas las entradas al sistema (la pantalla, la API y los asistentes de IA) aplican solas las mismas reglas de acceso, sin necesidad de dar permisos a mano.
 
 ---
 
@@ -11,22 +11,20 @@ Los **expedientes y documentos reservados** son ítems confidenciales cuya exist
 
 La confidencialidad se define a nivel de **tipo**, no de cada expediente o documento individual:
 
-| Donde se marca | Campo | Valores | Efecto |
-|----------------|-------|---------|--------|
-| Tipo de Documento (`document_types`) | `visibility` | Interno / Reservado / Público | Con *Reservado*, todo documento de ese tipo nace reservado |
-| Tipo de Expediente (`case_templates`) | `visibility` | Interno / Reservado | Con *Reservado*, todo expediente de ese tipo nace reservado |
+| Dónde se marca | Opciones de visibilidad | Efecto |
+|----------------|-------------------------|--------|
+| Tipo de Documento | Interno / Reservado / Público | Con *Reservado*, todo documento de ese tipo nace reservado |
+| Tipo de Expediente | Interno / Reservado | Con *Reservado*, todo expediente de ese tipo nace reservado |
 
-Por debajo, el sistema deriva de `visibility` la marca de solo lectura `is_reserved` (`visibility = 'reservado'`), que es la que consultan todas las reglas de acceso.
+La ventaja de hacerlo por tipo: no hay que dar permisos a mano, expediente por expediente. Las reglas son fijas y dependen de la visibilidad del tipo.
 
-La ventaja de hacerlo por tipo: cero tablas nuevas de permisos y cero pantallas para dar acceso manual. Las reglas son fijas y viven en la visibilidad del tipo.
-
-!!! warning "La reserva es irreversible y solo se activa en tipos virgenes"
+!!! warning "La reserva es irreversible y solo se activa en tipos sin usar"
     - Marcar un tipo como reservado **solo se permite si el tipo no tiene ningún ítem creado** (0 expedientes o 0 documentos). Un tipo con ítems ya usados no se puede pasar a reservado.
     - Una vez marcado como reservado, **no se puede volver a Interno** (es irreversible).
 
-    Esto garantiza que nunca exista un ítem que haya sido público antes y luego se oculte (o al revés), y elimina cualquier ambiguedad histórica.
+    Esto garantiza que nunca exista un ítem que haya sido público antes y luego se oculte (o al revés), y elimina cualquier ambigüedad histórica.
 
-Quien puede marcarlo: el mismo administrador del BackOffice que edita hoy los tipos de documento y expediente. La opción **Reservado** aparece en el selector de visibilidad del ABM de **Tipos de Documentos** y **Tipos de Expedientes**, con la descripción *"Confidencial e irreversible"*. En la práctica se elige al dar de alta el tipo.
+Quién puede marcarlo: el mismo administrador del BackOffice que edita hoy los tipos de documento y expediente. La opción **Reservado** aparece en el selector de visibilidad de las pantallas **Tipos de Documentos** y **Tipos de Expedientes**, con la descripción *"Confidencial e irreversible"*. En la práctica se elige al dar de alta el tipo.
 
 !!! danger "Un expediente reservado no se crea por TAD"
     Un **Tipo de Expediente reservado** solo admite el canal de creación **APP Interna**: no se puede iniciar por Trámites a Distancia (TAD). El BackOffice lo controla en los dos sentidos:
@@ -36,36 +34,36 @@ Quien puede marcarlo: el mismo administrador del BackOffice que edita hoy los ti
 
 ---
 
-## Quien puede ver un expediente reservado
+## Quién puede ver un expediente reservado
 
-Para un expediente reservado, el modelo de acceso habitual por sector **no aplica**: pertenecer al sector administrador o a un sector asignado ya **no alcanza** para verlo. En términos de negocio lo ven solo **el titular de la repartición y los responsables del expediente**. Técnicamente son cuatro condiciones (modelo R1 / R2 / R3 / R4), porque hay dos formas de ser responsable y dos de ser titular:
+Para un expediente reservado, el modelo de acceso habitual por sector **no aplica**: pertenecer al sector administrador o a un sector asignado ya **no alcanza** para verlo. En términos de negocio lo ven solo **el titular de la repartición y los responsables del expediente**. Son cuatro casos, porque hay dos formas de ser responsable y dos de ser titular:
 
-| Rama | Quien | Detalle |
+| Caso | Quién | Detalle |
 |------|-------|---------|
-| **R1** | Responsables del expediente | Usuarios cargados en la lista de responsables del expediente (titular o adicionales) que estén activos |
-| **R2** | Titular de la repartición administradora | El titular **directo** de la repartición del **sector administrador actual** del expediente |
-| **R3** | Titular de cada repartición asignada | El titular **directo** de la repartición de **cada sector asignado activo** del expediente |
-| **R4** | Responsables de una actuación | Usuarios designados responsables de una actuación o tarea del expediente (actuantes). Es la otra forma de ser responsable del expediente: vale mientras la actuación este abierta; al cerrarse, el acceso por esta vía se pierde (salvo que la persona siga cumpliendo R1, R2 o R3) |
+| **1** | Responsables del expediente | Usuarios cargados en la lista de responsables del expediente (titular o adicionales) que estén activos |
+| **2** | Titular de la repartición administradora | El titular **directo** de la repartición del **sector administrador actual** del expediente |
+| **3** | Titular de cada repartición asignada | El titular **directo** de la repartición de **cada sector asignado activo** del expediente |
+| **4** | Responsables de una actuación | Usuarios designados responsables de una actuación o tarea del expediente (actuantes). Es la otra forma de ser responsable del expediente: vale mientras la actuación esté abierta; al cerrarse, el acceso por esta vía se pierde (salvo que la persona siga en alguno de los otros tres casos) |
 
-!!! note "R1 y R4 son el mismo concepto"
-    El **responsable directo** (R1) y el **designado en una actuación** (R4) son lo mismo para el negocio: personas responsables del expediente. La diferencia es solo la vigencia: el alta directa dura hasta que se la quite, la de la actuación dura mientras la actuación siga abierta.
+!!! note "Los casos 1 y 4 son la misma idea"
+    El **responsable directo** (caso 1) y el **designado en una actuación** (caso 4) son lo mismo para el municipio: personas responsables del expediente. La diferencia es solo la vigencia: el alta directa dura hasta que se la quite, la de la actuación dura mientras la actuación siga abierta.
 
 !!! note "Solo la repartición directa"
-    R2 y R3 se refieren al titular de la repartición **directa** del sector, nunca al titular de una repartición padre ni al Intendente. Si un sector no tiene titular cargado, esa vía simplemente no aporta ningún visor: en ese caso, la única forma de acceder es figurar como responsable (R1).
+    Los casos 2 y 3 se refieren al titular de la repartición **directa** del sector, nunca al titular de una repartición padre ni al Intendente. Si un sector no tiene titular cargado, esa vía simplemente no aporta ningún visor: en ese caso, la única forma de acceder es figurar como responsable (caso 1).
 
-!!! danger "Nadie hace bypass"
-    Ni el permiso de **búsqueda global** de expedientes, ni pertenecer al sector, ni un super-rol, ni haber creado el expediente abren un expediente reservado fuera del modelo R1/R2/R3/R4. Para quien no cumple ninguna rama, el expediente no aparece en listados, contadores, búsquedas ni tareas del Inicio, y abrirlo da *no encontrado*. Tampoco puede operarlo (pasar, asignar, archivar, vincular documentos ni subsanar). La única excepción es la búsqueda por número exacto para proponer un documento, que **no** abre el expediente (ver [Búsqueda por número](#busqueda-por-numero)).
+!!! danger "Nadie se saltea esta regla"
+    Ni el permiso de **búsqueda global** de expedientes, ni pertenecer al sector, ni tener un rol con más permisos, ni haber creado el expediente abren un expediente reservado fuera de esos cuatro casos. Para quien no está en ninguno, el expediente no aparece en listados, contadores, búsquedas ni tareas del Inicio, y abrirlo da *no encontrado*. Tampoco puede operarlo (pasar, asignar, archivar, vincular documentos ni subsanar). La única excepción es la búsqueda por número exacto para proponer un documento, que **no** abre el expediente (ver [Búsqueda por número](#busqueda-por-numero)).
 
 ### El creador y su propio expediente
 
 El creador de un expediente **no tiene acceso por el solo hecho de haberlo creado**. Para que no quede afuera de su propio trámite al nacer, al crear un expediente reservado el sistema lo **auto-agrega como responsable**.
 
 !!! question "Responsable de qué, exactamente"
-    Al crear un expediente reservado, el creador queda dado de alta automáticamente como **responsable ADMIN del expediente, en el Sector Administrador** del expediente. Es decir, responsable/actuante del propio expediente (la misma lista de responsables que usa R1), no de un documento ni de otra cosa. Ese alta es **removible** después (por ejemplo con "sacarme como responsable"): si se lo quita, deja de verlo, salvo que acceda por otra vía (R2/R3/R4).
+    Al crear un expediente reservado, el creador queda dado de alta automáticamente como **responsable ADMIN del expediente, en el Sector Administrador** del expediente. Es decir, responsable/actuante del propio expediente (la misma lista de responsables del caso 1), no de un documento ni de otra cosa. Ese alta es **removible** después (por ejemplo con "sacarme como responsable"): si se lo quita, deja de verlo, salvo que acceda por otra vía (casos 2, 3 o 4).
 
 ---
 
-## Quien puede ver un documento reservado
+## Quién puede ver un documento reservado
 
 Un documento de tipo reservado es visible únicamente para:
 
@@ -110,22 +108,24 @@ Además, un documento reservado **nunca aporta datos** (número, referencia, tip
 El **asistente de IA (chat)** no cita ni menciona el contenido de un documento reservado.
 
 !!! warning "Los expedientes reservados NO tienen resumen de IA"
-    El resumen automático de IA **no se genera** para ningún expediente de tipo reservado, aunque adentro tenga documentos no reservados. La búsqueda inteligente solo muestra un expediente reservado a quien cumple R1/R2/R3/R4.
+    El resumen automático de IA **no se genera** para ningún expediente de tipo reservado, aunque adentro tenga documentos no reservados. La búsqueda inteligente solo muestra un expediente reservado a quien está en alguno de los cuatro casos.
 
 ---
 
-## Paridad de puertas
+## Vale igual por todas las entradas
 
-El mismo dato se expone por tres puertas: la **interfaz / API REST**, el **Gateway** y el **MCP** (asistente de IA). Las tres aplican exactamente los mismos permisos.
+El mismo dato se puede pedir por tres entradas: la **pantalla**, la **API** (sistemas externos) y los **asistentes de IA**. Las tres aplican exactamente los mismos permisos.
 
 !!! tip "Regla de oro"
-    Si un ítem reservado no se ve por la interfaz, **tampoco se ve por MCP ni por el Gateway**. Ninguna puerta es más permisiva que otra para el mismo dato.
+    Si un ítem reservado no se ve en la pantalla, **tampoco se ve por la API ni por un asistente de IA**. Ninguna entrada es más permisiva que otra para el mismo dato.
+
+El detalle para programadores está en [Integrar con GDI › Expedientes](../desarrollo/gateway/rest-api/expedientes.md).
 
 ---
 
 ## Búsqueda por número
 
-Un expediente o documento reservado al que no tenés acceso **no aparece** en la búsqueda global, en los listados ni en los buscadores por texto. Se comporta igual que cualquier otra puerta: si no tenés acceso (según R1/R2/R3/R4 para expedientes, o firmante/creador/herencia para documentos), no aparece.
+Un expediente o documento reservado al que no tenés acceso **no aparece** en la búsqueda global, en los listados ni en los buscadores por texto. Vale lo mismo que en el resto del sistema: si no tenés acceso (los cuatro casos para expedientes, o firmante, creador o herencia para documentos), no aparece.
 
 !!! info "Excepción: el número exacto de un expediente reservado, para proponerle un documento"
     Quien escribe el **número exacto y completo** de un expediente reservado al vincular un documento recibe un resultado **mínimo**: solo el número, con el candado y la leyenda *"Expediente reservado"*. **No** se muestra la referencia, el tipo, los sectores ni las fechas. Sirve para poder **proponerle** un documento al expediente; la propuesta la acepta o la rechaza alguien con acceso.
@@ -139,9 +139,9 @@ Un expediente o documento reservado al que no tenés acceso **no aparece** en la
 
 ## Aviso de responsable
 
-Cuando a alguien lo nombran responsable de un expediente reservado, el aviso del **Inicio** ("Te nombraron responsable") muestra el número y la referencia del expediente, **aunque después lo hayan quitado** como responsable. Es intencional: si se ocultará, la persona nunca se enteraría de que la nombraron. Al intentar abrirlo sin acceso, el sistema lo rechaza.
+Cuando a alguien lo nombran responsable de un expediente reservado, el aviso del **Inicio** ("Te nombraron responsable") muestra el número y la referencia del expediente, **aunque después lo hayan quitado** como responsable. Es intencional: si se ocultara, la persona nunca se enteraría de que la nombraron. Al intentar abrirlo sin acceso, el sistema lo rechaza.
 
 ---
 
 !!! example "Estado de la funcionalidad"
-    El comportamiento descripto en esta página está **en producción** y fue verificado contra el código en octubre de 2026. La versión para usuarios finales está en [Expedientes reservados](../usuarios/expedientes/reservados.md).
+    El comportamiento descripto en esta página está **en producción** y fue verificado en octubre de 2026. La versión para usuarios finales está en [Expedientes reservados](../usuarios/expedientes/reservados.md).
