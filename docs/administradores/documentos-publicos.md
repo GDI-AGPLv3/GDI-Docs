@@ -12,7 +12,7 @@ La **visibilidad pública** es la tercera pata del modelo de visibilidad del sis
 
 ## Las tres visibilidades
 
-Cada Tipo de Documento tiene un campo `visibility` con uno de tres valores:
+Cada Tipo de Documento tiene una **visibilidad**, con una de tres opciones:
 
 | Visibilidad | Quien lo ve | Donde se configura |
 |-------------|-------------|--------------------|
@@ -48,15 +48,15 @@ Al elegir **Público** y presionar *Crear tipo*, el sistema pide una **confirmac
 
 ### Qué se publica exactamente
 
-Cuando un documento de un tipo público se **firma**, su **PDF oficial** se copia automáticamente a un bucket público y queda accesible por una URL estable. Solo se publican **documentos oficiales firmados** (`signed_at` presente): un borrador nunca sale a internet.
+Cuando un documento de un tipo público se **firma**, su **PDF oficial** se copia automáticamente a un espacio público y queda accesible por un enlace estable. Solo se publican **documentos oficiales firmados**: un borrador nunca sale a internet.
 
 !!! danger "Irreversibilidad y prudencia"
     - La visibilidad de un tipo de documento se define **una sola vez, al crearlo**, y es **irreversible**: un tipo público no se puede volver a interno.
     - En el detalle del tipo la visibilidad aparece como una etiqueta de **solo lectura** (*"La visibilidad se define al crear el tipo y no se puede cambiar."*).
     - Una vez que un PDF se publicó, aunque después se despublique o borre, **puede seguir cacheado o indexado** por buscadores. Nunca marques como publico un tipo que pueda contener datos personales o sensibles.
 
-!!! info "Solo tipos virgenes"
-    Por debajo, el único cambio de visibilidad que el sistema acepta por edición es `interno → publico` (o `interno → reservado`) y **solo si el tipo no tiene ningún documento creado todavía**. En la práctica esto se resuelve eligiendo la visibilidad en el momento del alta.
+!!! info "Solo tipos sin usar"
+    El único cambio de visibilidad que el sistema acepta después del alta es de Interno a Público (o de Interno a Reservado), y **solo si el tipo no tiene ningún documento creado todavía**. En la práctica esto se resuelve eligiendo la visibilidad en el momento del alta.
 
 ---
 
@@ -80,7 +80,7 @@ Al activar el toggle **"Familia pública"** el sistema pide confirmación:
 
     **Botones:** *Cancelar* / *Sí, activar*
 
-Con la familia pública, se configura **exactamente que se expone** (`public_config`):
+Con la familia pública, se configura **exactamente qué se expone**:
 
 | Opción | Que controla |
 |--------|--------------|
@@ -102,9 +102,9 @@ Con la familia pública, se configura **exactamente que se expone** (`public_con
 
 ## El acrónimo queda congelado
 
-Las URLs públicas dependen del **acrónimo del municipio** (viaja en la ruta, ver [API pública](#api-publica)). Por eso, mientras el tenant tenga **algún tipo de documento público** o **alguna familia pública** activa, **no se puede cambiar el acrónimo** del municipio.
+Las URLs públicas dependen del **acrónimo del municipio** (viaja en la ruta, ver [API pública](#api-publica)). Por eso, mientras el municipio tenga **algún tipo de documento público** o **alguna familia pública** activa, **no se puede cambiar el acrónimo** del municipio.
 
-!!! danger "Error 409 al cambiar el acrónimo"
+!!! danger "Error al cambiar el acrónimo"
     Si se intenta cambiar el acrónimo de un municipio con publicaciones activas, el sistema responde:
 
     > *No se puede cambiar el acrónimo: el tenant tiene tipos de documento o familias de legajos públicos activos. Las URLs públicas dependen del acrónimo.*
@@ -117,205 +117,28 @@ Las URLs públicas dependen del **acrónimo del municipio** (viaja en la ruta, v
 
 El almacenamiento público donde se sirven los PDFs **viene habilitado de fábrica**: toda instancia nace con su espacio de publicación propio, creado automáticamente en el alta del municipio. El administrador **no tiene que configurar ni pedir nada** — alcanza con marcar un tipo de documento como público para que sus PDFs firmados empiecen a publicarse.
 
-- Cuando se firma un documento de un tipo publico, el PDF oficial se copia automáticamente al espacio público y su `pdf_url` aparece en la API.
-- Si un documento vinculado **no** es de tipo público, su `pdf_url` viene `null`: es el comportamiento esperado, no una falla.
+- Cuando se firma un documento de un tipo público, el PDF oficial se copia automáticamente al espacio público y queda con un enlace propio.
+- Un documento vinculado que **no** es de tipo público no tiene enlace: es lo esperado, no una falla.
 
 !!! note "Auditoría"
-    Todo cambio de visibilidad (crear un tipo público, prender/apagar una familia, editar su `public_config`) queda registrado en la auditoría del sistema, en la misma transacción que el cambio.
+    Todo cambio de visibilidad (crear un tipo público, prender/apagar una familia, cambiar su configuración pública) queda registrado en la auditoría del sistema, en la misma transacción que el cambio.
 
 ---
 
 ## API pública
 
-La información publicada se consume por un **bloque de API de solo lectura** pensado para portales de transparencia, integraciones y consultas de la ciudadanía. Vive bajo el prefijo `/api/v1/public/{muni}/...`, donde `{muni}` es el **acrónimo del municipio** (en minúsculas).
+Lo que el municipio publica se puede mostrar en su propia web: un portal de transparencia, el digesto normativo o un buscador de ordenanzas. Para eso existe una **API pública de solo lectura**: la web del municipio le pide los datos a GDI y los muestra.
 
-!!! abstract "Qué necesita el equipo técnico del municipio para integrar"
-    1. La **URL base** del ambiente (la entrega GDI en la puesta en marcha).
-    2. La **API Key del municipio** (la entrega GDI por un canal seguro; nunca por mail junto con la URL).
-    3. El **acrónimo** del municipio, que va en la ruta.
-    4. Un cliente **server-to-server** (backend propio, no un navegador).
+Esto lo arma el equipo técnico del municipio o quien le hace la web. El administrador solo tiene que pasarle tres datos:
 
-!!! warning "Requiere API Key del municipio (no es anónima)"
-    Aunque la información sea publica, la API **no es anónima**: cada pedido debe incluir el header **`X-API-Key`** con una **clave de municipio**. No lleva `X-User-ID` (la clave es del municipio, no de un usuario). La clave debe corresponder al `{muni}` de la URL; si no coincide, la respuesta es **403**. Estas claves son server-to-server: **no deben viajar a un navegador** (por eso las respuestas se sirven como `Cache-Control: private`).
+1. La **URL base** del ambiente (la entrega GDI en la puesta en marcha).
+2. La **API Key del municipio** (la entrega GDI por un canal seguro; nunca por mail junto con la URL).
+3. El **acrónimo** del municipio.
 
-### Endpoints
+[:material-code-braces: Guía para el equipo técnico](../desarrollo/gateway/rest-api/publica.md){ .md-button }
 
-| Método y ruta | Que devuelve |
-|---------------|--------------|
-| `GET /api/v1/public/{muni}/search?q=...` | Búsqueda combinada de documentos públicos + legajos públicos en un único listado |
-| `GET /api/v1/public/{muni}/registries` | Familias de registro públicas del municipio, con sus campos públicos |
-| `GET /api/v1/public/{muni}/registries/{code}/records` | Legajos públicos de la familia `code` (paginado) |
-| `GET /api/v1/public/{muni}/records/{record_number}` | Detalle de un legajo público |
-| `GET /api/v1/public/{muni}/documents/{document_id}/content` | Contenido (texto completo, en HTML) de un documento público, identificado por su `document_id` (UUID) |
-
-**Parámetros y notas:**
-
-- **`search`**: `q` obligatorio (mínimo 2 caracteres). Cada resultado es de tipo `document` (con `official_number`, `document_type`, `resume`, `snippet`, `pdf_url`, ...) o `record` (legajo, con `record_number`, `display_name`, `registry_code`, `fields`).
-- **`registries/{code}/records`**: acepta `page` (default 1), `page_size` (default 20, tope 25: valores mayores se ajustan a 25 sin error) y `search` (opcional, min 2 caracteres: con menos, el filtro se ignora y se devuelve el listado completo). Una familia inexistente o no pública devuelve **404** (no distingue "no existe" de "privada").
-- **`records/{record_number}`**: devuelve `record_number`, `display_name`, `state`, `registry` y los `fields` públicos; además `documents`, `cases` y `related_records` **solo** si la familia los habilitó. Un legajo que no existe, cuya familia no es pública, o cuyo estado no está en `visible_states`, devuelve **404**.
-    - **Resumen de los vinculados:** cada `documents` incluye `resume` **solo si el documento es público** (mismo criterio que `pdf_url`); si no es público, `resume` viene `null`. Cada `related_records` incluye `resume` **solo si el legajo destino es público y navegable** (mismo criterio que `linked`); si no, `resume` viene `null`. Los `cases` (expedientes) **nunca** incluyen resumen: siguen devolviendo solo `case_number` y `reference`.
-    - **`document_id` de los vinculados:** cada `documents` incluye además un `document_id` (UUID) **solo si el documento es público**; si no lo es, viene `null`. Ese identificador es el que se usa en el endpoint de contenido (abajo). Es la única forma de obtenerlo: la API nunca expone el UUID de un documento no público.
-- **`documents/{document_id}/content`**: devuelve el **texto completo del documento en HTML**, además de `official_number`, `reference`, `document_type` y `signed_at`. El `document_id` es el UUID que trae el detalle de legajo (`documents[].document_id`). Solo responde para documentos **públicos y firmados**; para cualquier otro caso —no existe, no es público, no está firmado, o el `document_id` no es un UUID válido— devuelve **404** con el mismo cuerpo (`{"error": "Documento no encontrado"}`), sin distinguir el motivo. El PDF de ese mismo documento se sigue descargando por `pdf_url`; el endpoint de contenido es el complemento en texto (para indexar, mostrar en HTML, etc.).
-
-### Ejemplos de uso
-
-Listar las familias públicas del municipio:
-
-```bash
-curl -H "X-API-Key: $API_KEY" \
-  "https://URL-BASE/api/v1/public/muni/registries"
-```
-
-```json
-{
-  "registries": [
-    {
-      "code": "NORMA",
-      "name": "Normativa HCD",
-      "description": "Registro de normativa emitida por el Honorable Concejo Deliberante",
-      "fields": ["materia", "tipo_norma", "numero_norma", "fecha_sancion"]
-    }
-  ],
-  "total": 1
-}
-```
-
-Listar los legajos de una familia, paginados:
-
-```bash
-curl -H "X-API-Key: $API_KEY" \
-  "https://URL-BASE/api/v1/public/muni/registries/NORMA/records?page=1&page_size=5"
-```
-
-```json
-{
-  "records": [
-    {
-      "record_number": "RLM-2026-00000036-MUNI-NORMA",
-      "display_name": "Ordenanza 5383 - Regula contrataciones municipales",
-      "state": "Vigente",
-      "registry_code": "NORMA",
-      "fields": {
-        "materia": {"value": "Presupuesto"},
-        "tipo_norma": {"value": "Ordenanza"},
-        "numero_norma": {"value": "5383"}
-      }
-    }
-  ],
-  "total": 10,
-  "page": 1,
-  "page_size": 5,
-  "total_pages": 2
-}
-```
-
-Detalle de un legajo, con sus documentos públicos:
-
-```bash
-curl -H "X-API-Key: $API_KEY" \
-  "https://URL-BASE/api/v1/public/muni/records/RLM-2026-00000036-MUNI-NORMA"
-```
-
-```json
-{
-  "record_number": "RLM-2026-00000036-MUNI-NORMA",
-  "display_name": "Ordenanza 5383 - Regula contrataciones municipales",
-  "state": "Vigente",
-  "registry": {"code": "NORMA", "name": "Normativa HCD"},
-  "fields": {
-    "materia": {"value": "Presupuesto"},
-    "tipo_norma": {"value": "Ordenanza"},
-    "numero_norma": {"value": "5383"}
-  },
-  "documents": [
-    {
-      "official_number": "NORPU-2026-00001234-MUNI-HCD",
-      "reference": "5383/26",
-      "document_id": "07669375-29d9-4446-b18c-239e8038d60c",
-      "pdf_url": "https://URL-PDF/NORPU-2026-00001234-MUNI-HCD.pdf",
-      "resume": "Resumen del contenido generado automaticamente..."
-    },
-    {
-      "official_number": "ANEXO-2026-00001235-MUNI-HCD",
-      "reference": "Anexo interno",
-      "document_id": null,
-      "pdf_url": null,
-      "resume": null
-    }
-  ]
-}
-```
-
-!!! tip "pdf_url: null NO es un error"
-    Un documento vinculado al legajo que **no** sea de tipo público aparece en la lista con `pdf_url: null` y `resume: null`. Es el comportamiento esperado: el legajo muestra que el documento existe, pero su contenido no es publico. El PDF de los documentos públicos se descarga directo de `pdf_url`, **sin API Key** (es un link público).
-
-Contenido (texto completo en HTML) de un documento publico. El `document_id` sale del detalle de legajo de arriba (`documents[].document_id`):
-
-```bash
-curl -H "X-API-Key: $API_KEY" \
-  "https://URL-BASE/api/v1/public/muni/documents/07669375-29d9-4446-b18c-239e8038d60c/content"
-```
-
-```json
-{
-  "document_id": "07669375-29d9-4446-b18c-239e8038d60c",
-  "official_number": "NORPU-2026-00001234-MUNI-HCD",
-  "reference": "5383/26",
-  "document_type": {"name": "Norma Publicada", "acronym": "NORPU"},
-  "content": {"html": "<div class=\"transcription\">...texto completo del documento...</div>", "format": "html"},
-  "signed_at": "2026-07-21T18:57:14+00:00"
-}
-```
-
-!!! tip "PDF y contenido son complementarios"
-    El detalle de legajo entrega, para cada documento público, tanto el `pdf_url` (para descargar el PDF firmado) como el `document_id` (para pedir el texto en HTML por este endpoint). Sirven a fines distintos: el PDF es el documento oficial descargable; el contenido HTML es útil para indexar, buscar o mostrar el texto embebido en un portal sin abrir el PDF.
-
-!!! warning "Sanitizar el HTML antes de mostrarlo en un navegador"
-    El `content.html` es el texto del documento tal como quedo en el sistema; la API lo devuelve **sin sanitizar** (es una API server-to-server, no pensada para render directo en un browser). Si el portal del municipio lo va a inyectar en una página, **debe pasarlo antes por un sanitizador** (por ejemplo DOMPurify) — nunca hacer `dangerouslySetInnerHTML` / `innerHTML` con el HTML crudo. Es la misma precaución que con cualquier contenido de origen externo.
-
-!!! info "Flujo típico de integración"
-    1. `GET /registries` -> familias públicas del municipio.
-    2. `GET /registries/{code}/records` -> legajos de una familia.
-    3. `GET /records/{record_number}` -> detalle del legajo; de acá sale, por cada documento público, su `pdf_url` y su `document_id`.
-    4. `GET /documents/{document_id}/content` -> texto completo en HTML de ese documento.
-
-Búsqueda combinada:
-
-```bash
-curl -H "X-API-Key: $API_KEY" \
-  "https://URL-BASE/api/v1/public/muni/search?q=ordenanza%205383"
-```
-
-Cada resultado trae `type` (`record` o `document`). Los resultados `document` incluyen además `linked_records`, con los legajos públicos a los que está vinculado el documento.
-
-### Respuestas de error
-
-| Caso | Código | Cuerpo |
-|------|--------|--------|
-| Sin header `X-API-Key` | 401 | `{"error": "X-API-Key requerido"}` |
-| Clave inválida, inactiva, vencida o revocada | 401 | `{"error": "API Key invalida"}` (mensaje genérico a propósito) |
-| Clave válida pero de **otro** municipio | 403 | `{"error": "API Key no valida para este municipio"}` |
-| Familia inexistente o no pública | 404 | `{"error": "Familia no encontrada"}` |
-| Legajo inexistente, no público o en estado no visible | 404 | `{"error": "Legajo no encontrado"}` |
-| Documento inexistente, no público, sin firmar, o `document_id` mal formado | 404 | `{"error": "Documento no encontrado"}` |
-| `q` de búsqueda con menos de 2 caracteres | 400 | `{"error": "q requerido (min 2 caracteres)"}` |
-| Exceso de consultas | 429 | `{"error": "Rate limit exceeded. Retry after 60s"}` |
-
-!!! tip "Buenas prácticas de integración"
-    - **Cachear en el servidor** las respuestas hasta 60 segundos (las respuestas ya lo indican con `Cache-Control: private, max-age=60`). Un portal de transparencia no necesita pegarle a la API en cada visita.
-    - Ante un **429**, esperar 60 segundos y reintentar: es la protección contra abuso funcionando, no una falla.
-    - La API Key vive **solo en el backend** del municipio. Si aparece en el código del frontend, en un repositorio o en un navegador, hay que pedir a GDI que la **rote** (revocar y emitir una nueva).
-    - Al reportar un problema a GDI, enviar URL completa, fecha/hora, código HTTP y cuerpo de la respuesta. **Nunca incluir la API Key** en el reporte.
-
-### URLs de los PDFs
-
-Los PDFs públicos se sirven con una URL plana y estable, cuyo nombre de archivo es el **número oficial** del documento:
-
-```
-{url-base-de-publicacion}/{numero_oficial}.pdf
-```
-
-La URL base de publicación depende del ambiente; el integrador **no necesita construirla**: siempre llega completa en el campo `pdf_url` de las respuestas. La URL se incluye solo para documentos de **tipo público**; para el resto el campo `pdf_url` viene `null`. La descarga del PDF **no requiere API Key**.
+!!! note "Los PDFs se abren sin clave"
+    El PDF firmado de un documento público tiene un enlace propio, que cualquier persona puede abrir. La API Key hace falta solo para buscar y listar.
 
 ---
 
@@ -325,7 +148,7 @@ El bloque público se diseñó con la seguridad como prioridad. Sin entrar en de
 
 | Garantía | Que significa |
 |----------|---------------|
-| **Acceso autenticado y aislado** | Cada pedido se valida contra una clave de municipio y queda acotado a ese municipio: no hay forma de acceder a la información de otro (403 si la clave no corresponde) |
+| **Acceso autenticado y aislado** | Cada pedido se valida contra una clave de municipio y queda acotado a ese municipio: no hay forma de acceder a la información de otro |
 | **Solo lectura y protegida contra abuso** | La API no permite modificar nada y limita la cantidad de consultas por origen; los excesos se rechazan automáticamente |
 | **Solo se expone lo que marcás** | Únicamente salen los campos que el administrador tilda explícitamente en la configuración publica; el resto nunca se publica |
 | **Nunca expone reservados** | Documentos y expedientes reservados jamás aparecen: se filtran en origen, antes de armar la respuesta |

@@ -59,7 +59,7 @@ Diciembre 2026: un funcionario firma «a cargo» de la repartición de otro que 
 
     ![Mi perfil › Revisores de firma, con Ana Gómez en «Tus revisores» y el buscador «Sumar un revisor»](usuarios/capturas/novedades-1112-panel-revisores-de-firma.png)
 
-    ![Documentos › A mi firma: un informe con las etiquetas «Firmar ahora» y «En revisión · Ana Gómez»](usuarios/capturas/novedades-1112-a-mi-firma-en-revision.png)
+    ![Documentos › A mi firma: un informe con las etiquetas «Firmar ahora» y «En revisión», con el nombre del revisor](usuarios/capturas/novedades-1112-a-mi-firma-en-revision.png)
 
 - **La key del GDI Sync la genera el municipio** (Administración). Un administrador entra al BackOffice, en Sistema › Sync, y toca «Generar key del Sync». Le llega al mail un código de 6 números para confirmar. La pantalla muestra la key una sola vez: la copiás en la PC que guarda la copia del municipio. Si generás una nueva, la anterior deja de andar y todos los administradores reciben un mail. Las keys del Sync que ya andaban siguen andando. [Ver la guía](administradores/backups.md#paso-1-generar-la-key-del-sync)
 

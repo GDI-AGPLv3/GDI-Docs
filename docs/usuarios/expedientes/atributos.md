@@ -119,7 +119,7 @@ En un expediente **Cerrado** o **En creación**, la tarjeta es de solo lectura p
 2. En la tarjeta **Datos del trámite**, completá o corregí los campos.
 3. Tocá **Guardar**.
 
-Cada campo admite hasta **1.000 caracteres**. Ningún campo es obligatorio: podés guardar con campos vacíos y completarlos después.
+Un texto corto admite hasta **1.000 caracteres**; un texto largo, hasta **5.000**; y un email, hasta **64**. Ningún campo es obligatorio: podés guardar con campos vacíos y completarlos después.
 
 ### Queda en el Historial
 

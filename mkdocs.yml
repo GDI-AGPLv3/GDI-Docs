@@ -132,6 +132,7 @@ nav:
           - Crear y Editar Documento: usuarios/documentos/crear-editar-documento.md
           - Documento Importado (PDF): usuarios/documentos/documento-importado.md
           - Importar desde PC: usuarios/documentos/importar-desde-pc.md
+          - Archivos revisados por el antivirus: usuarios/documentos/archivos-revisados.md
           - Documento tipo NOTA: usuarios/documentos/documento-nota.md
           - Documento FFCC (Formulario Controlado): usuarios/documentos/documento-ffcc.md
           - Previsualizar Documento: usuarios/documentos/previsualizar-documento.md
@@ -184,9 +185,7 @@ nav:
       - Familias de Registro: administradores/familias-registro.md
       - Usuarios: administradores/usuarios.md
       - Administración: administradores/administracion.md
-      - Operar con IA (API):
-          - administradores/operar-por-api.md
-          - Referencia de Endpoints: administradores/operar-por-api-referencia.md
+      - Operar con IA (API): administradores/operar-por-api.md
       - Certificados: administradores/certificados.md
       - Backups (GDI Sync): administradores/backups.md
       - LOGs del Sistema: administradores/logs.md
@@ -222,6 +221,7 @@ nav:
               - Sistema y Catálogos: desarrollo/gateway/rest-api/sistema.md
               - Notas: desarrollo/gateway/rest-api/notas.md
               - Legajos (RLM): desarrollo/gateway/rest-api/legajos.md
+              - API pública (web del municipio): desarrollo/gateway/rest-api/publica.md
               - TAD Ciudadano:
                   - desarrollo/gateway/rest-api/tad/index.md
                   - Conectar el Portal de Trámites: desarrollo/gateway/rest-api/tad/conectar-portal.md
@@ -232,6 +232,7 @@ nav:
           - Flujos Completos: desarrollo/gateway/flujos.md
           - Errores y Códigos: desarrollo/gateway/errores.md
           - Cambios de la API: desarrollo/gateway/changelog.md
+      - API del BackOffice (referencia): administradores/operar-por-api-referencia.md
 
   - Glosario: glosario.md
 

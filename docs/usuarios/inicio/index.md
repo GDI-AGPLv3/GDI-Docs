@@ -134,6 +134,9 @@ A la izquierda están tus datos:
 - **Revisores de mi firma**, con el botón **Gestionar revisores de firma** (ver [Revisor de firma](../documentos/revisor-de-firma.md));
 - **Cerrar sesión**. GDI te pide que confirmes.
 
+!!! info "Qué foto se ve"
+    Si subís una foto, se ve esa en la computadora, en el celular y en el BackOffice. Si no subiste ninguna y entrás con Google, se ve la de Google. Si entrás con usuario y contraseña, se ven tus iniciales. En el BackOffice, una foto recién cambiada aparece cuando volvés a entrar.
+
 Lo que ves a la derecha depende de tus sectores:
 
 | Trabajás en | Qué ves a la derecha |

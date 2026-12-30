@@ -86,8 +86,8 @@ proveedor soportado hoy (Keycloak dentro del compose está planificado).
 |---|---|
 | Sistema | Ubuntu 22.04 o 24.04 (probado en 24.04). Windows solo con WSL2, sin soporte |
 | CPU | 4 vCPU |
-| RAM | 8 GB recomendado · 4 GB mínimo (medido: ~2,1 GB en uso con los 16 contenedores) |
-| Disco | 80 GB (crece con los documentos si usás el almacenamiento local) |
+| RAM | 11 GB recomendado · 7 GB mínimo: 8 GB / 4 GB para GDI (medido: ~2,1 GB en uso con los 16 contenedores) **más 3 GB para el antivirus** (ver [7.2](#72-recursos-por-contenedor-cpu-y-memoria), «Antivirus»). Con menos de 11 GB, el antivirus va en modo «Servidor chico» |
+| Disco | 80 GB (crece con los documentos si usás el almacenamiento local), **más 1 GB para la lista de virus del antivirus** |
 | IP | pública y fija |
 | Puertos de entrada | **80 y 443 abiertos a internet** (Let's Encrypt valida por el 80; la gente entra por el 443) · 22 para administrar |
 | Acceso | SSH con un usuario con `sudo` |
@@ -138,7 +138,7 @@ Para qué se usa, en corto:
 - **Login:** cada persona entra por Auth0; el servidor valida contra él y da de alta usuarios.
 - **Firmas:** el sello de tiempo de cada documento firmado viene de una autoridad de sello de tiempo de afuera.
 - **Certificados HTTPS:** se emiten y se renuevan solos contra Let's Encrypt.
-- **Antivirus** (cuando entre el antivirus de documentos): baja la lista de virus cada 4 horas.
+- **Antivirus**: baja la lista de virus cada 4 horas.
 - **Mails, IA, copias de seguridad y monitoreo:** si se usan.
 
 Puerto de salida **443 (HTTPS)**, salvo donde la tabla dice otro.
@@ -146,7 +146,7 @@ Puerto de salida **443 (HTTPS)**, salvo donde la tabla dice otro.
 | Destino | Para qué | Cuándo | Dónde se ve |
 |---|---|---|---|
 | `ghcr.io` y `pkg-containers.githubusercontent.com` | instalador e imágenes de GDI | al instalar y actualizar | `docker login ghcr.io` (paso de instalación) |
-| `registry-1.docker.io`, `auth.docker.io` y `production.cloudflare.docker.com` (Docker Hub) | imágenes públicas: `valkey/valkey` (la caché), `tecnativa/docker-socket-proxy`, `willfarrell/autoheal` y, según lo que se instale, `postgres`, `python`, `grafana/alloy` y `edoburu/pgbouncer`. El proxy **no** sale de acá: sale de `ghcr.io` | al instalar y actualizar | `image:` sin `ghcr.io` en los `docker-compose*.yml` |
+| `registry-1.docker.io`, `auth.docker.io` y `production.cloudflare.docker.com` (Docker Hub) | imágenes públicas: `valkey/valkey` (la caché), `clamav/clamav` (el antivirus), `tecnativa/docker-socket-proxy`, `willfarrell/autoheal` y, según lo que se instale, `postgres`, `python`, `grafana/alloy` y `edoburu/pgbouncer`. El proxy **no** sale de acá: sale de `ghcr.io` | al instalar y actualizar | `image:` sin `ghcr.io` en los `docker-compose*.yml` |
 | `download.docker.com`, `get.docker.com` | instalar Docker | una vez | `scripts/instalar-desatendido.sh` |
 | los repositorios de paquetes del sistema operativo (en Ubuntu: `archive.ubuntu.com`, `security.ubuntu.com` o el espejo que traiga la imagen) | instalar `curl`, `jq` e `iptables-persistent` (paso 2), y los parches de seguridad | al instalar y en cada parche | `apt-get` del paso 2 |
 | `license.gdilatam.com` | activar y **renovar** la licencia (cada semana) | **siempre** | `GDI_LICENSE_HEARTBEAT_URL` en `.env.example` |
@@ -154,8 +154,8 @@ Puerto de salida **443 (HTTPS)**, salvo donde la tabla dice otro.
 | `<AUTH0_DOMAIN>` | validar logins y dar de alta usuarios | **siempre** | `AUTH0_DOMAIN` en `.env.example` |
 | `timestamp.digicert.com` (**puerto 80**, HTTP) | sello de tiempo de las firmas | **siempre** (cada firma) | default de `TSA_URL` en Notary; el compose on-premise no lo cambia. Si el municipio usa otra autoridad, es la que ponga en `TSA_URL` |
 | `acme-v02.api.letsencrypt.org` | certificados HTTPS | al instalar y en cada renovación (~60 días) | proxy (Nginx Proxy Manager) |
-| lista de virus de ClamAV | antivirus de documentos | cada 4 horas | **a confirmar**: el destino exacto (y si sale directo o por un espejo) se confirma cuando el antivirus esté disponible |
-| `openrouter.ai` | IA: resúmenes, búsqueda inteligente, asistente (si se usa) | siempre | `OPENROUTER_API_KEY` en `.env.example` |
+| `database.clamav.net` | lista de virus del antivirus (ClamAV) | **siempre** (cada 4 h) | `scripts/clamav-arranque.sh` |
+| el proveedor de IA que elijas ([sección 5.1](#51-inteligencia-artificial-opcional)): `openrouter.ai`, `api.openai.com` o **ninguno** si usás un modelo propio en tu red | IA: resúmenes, búsqueda inteligente, asistente (si se usa) | siempre | `OPENROUTER_API_KEY`, `IA_PROVEEDOR` e `IA_BASE_URL` en `.env.example` |
 | el servidor SMTP del municipio (puerto **587**, **465** o **25**, según `SMTP_PORT`) | mails (si se usa SMTP) | siempre | `SMTP_*` en `.env.example` |
 | `api.resend.com` | mails (si se usa Resend en vez de SMTP) y avisos de autoheal | siempre | `RESEND_API_KEY` en `docker-compose.yml`; `scripts/autoheal-notify.sh` |
 | `<cuenta>.r2.cloudflarestorage.com` | documentos, **solo** si se elige Cloudflare R2 en vez del almacenamiento local | siempre | `CF_R2_ENDPOINT` en `.env.example` |
@@ -177,12 +177,14 @@ variables. Sin eso no entra nadie. Mientras tanto, la salida tiene que ser direc
 `curl -sI http://timestamp.digicert.com | head -1` responden (cualquier código HTTP; un timeout o
 `Could not resolve host` es que no hay salida).
 
+**Antivirus:** el servidor necesita salida a internet para bajar la lista de virus, directa o por el proxy del municipio. Si sale por un proxy, cargá `CLAMAV_HTTP_PROXY_SERVER` y `CLAMAV_HTTP_PROXY_PORT` en el `.env` (y `CLAMAV_HTTP_PROXY_USERNAME` / `CLAMAV_HTTP_PROXY_PASSWORD` si pide usuario). Esas variables sirven **solo** para bajar la lista de virus: no hacen que el resto de GDI salga por el proxy. Con una lista de más de 3 días el antivirus sigue revisando, pero queda el aviso `antivirus.firmas_viejas` en el log de `pdfcomposer`.
+
 ### 1.6. Opcional (funciona sin esto, con límites)
 
 | Qué | Sin esto… |
 |---|---|
 | **Correo**: SMTP del municipio o cuenta de Resend | no salen mails: el enlace de activación de cada usuario aparece en pantalla y hay que pasarlo a mano. Las alertas del sistema quedan solo en los logs |
-| **Clave de OpenRouter** (`sk-or-…`) | la IA no responde (resúmenes, búsqueda inteligente, asistente). En cada documento, el panel «Resumen del documento» dice *«La IA no está configurada en este servidor.»* |
+| **Un proveedor de IA**: una clave de OpenRouter o de OpenAI, o un modelo propio en tu red ([sección 5.1](#51-inteligencia-artificial-opcional)) | la IA no responde (resúmenes, búsqueda inteligente, asistente). En cada documento, el panel «Resumen del documento» dice *«La IA no está configurada en este servidor.»* |
 | **Certificado de firma del municipio** (`.p12`) | se firma con un certificado **autofirmado** que el sistema genera solo: sirve para probar, **no tiene validez legal** ([paso 10](#10-certificado-de-firma)) |
 | **Credenciales propias de Google** (Google Cloud) | para login con Google en producción: Auth0 trae claves de desarrollo que no son para producción |
 
@@ -519,8 +521,9 @@ ALERT_TO_EMAIL=sistemas@<BASE>
 # Licencia (sección 1.1, punto 2)
 GDI_ACTIVATION_CODE=GDI-XXXX-XXXX-XXXX        # 🔐
 
-# IA: la clave de OpenRouter, o VACÍO si no se usa IA (no dejes el ejemplo sk-or-xxx)
-OPENROUTER_API_KEY=                           # 🔐
+# 🔐 IA (sección 5.1): la clave de OpenRouter, o VACÍO si no se usa IA o si se usa otro proveedor.
+# En una variable vacía el comentario va en la línea de arriba, nunca al lado.
+OPENROUTER_API_KEY=
 ```
 
 Las variables de almacenamiento parecen redundantes y no lo son. El backend firma los enlaces de
@@ -560,6 +563,89 @@ stat -c %u license                                 # → 999
 ```
 
 Si el segundo da más de 0: `sed -i 's/\r$//' .env`.
+
+### 5.1. Inteligencia artificial (opcional)
+
+El proveedor de IA lo elegís, lo contratás y lo pagás vos. GDI funciona entero sin IA: solo faltan
+los resúmenes, la búsqueda inteligente y el asistente. Hay 3 formas de conectarla:
+
+| Forma | Qué completar en el `.env` | A dónde van los documentos |
+|---|---|---|
+| **A. OpenRouter** (lo más simple) | `OPENROUTER_API_KEY` 🔐 | a `openrouter.ai`, solo a servidores que no guardan los datos |
+| **B. OpenAI directo** | `IA_PROVEEDOR=openai` e `IA_API_KEY` 🔐 | a `api.openai.com` |
+| **C. Un modelo propio** (vLLM, Ollama o cualquier servidor que hable como OpenAI) | `IA_PROVEEDOR=compatible`, `IA_BASE_URL`, `AGENTELANG_MODEL`, `IA_EMBEDDINGS_MODEL` e `IA_PRECIOS=0` | **no salen de tu red** |
+
+Claude (Anthropic) directo llega en una próxima versión. Hoy se usa por la forma A.
+
+Reglas que conviene saber:
+
+- Si `IA_PROVEEDOR` tiene un valor, manda sobre `OPENROUTER_API_KEY`.
+- Con la forma C mal cargada (sin dirección o sin modelo) la IA queda **apagada con un aviso**.
+  Nunca usa OpenRouter «por las dudas», aunque la clave esté cargada.
+- La dirección del proveedor solo se cambia en el `.env` del servidor. No hay pantalla para eso.
+
+**Ejemplo de la forma C** (la Municipalidad del Futuro, con el modelo en otro servidor de su red):
+
+```bash
+IA_PROVEEDOR=compatible
+IA_BASE_URL=http://ia.mundev.local:8000/v1
+# 🔐 Vacío si tu servidor no pide clave. La de OpenRouter también queda vacía.
+IA_API_KEY=
+OPENROUTER_API_KEY=
+AGENTELANG_MODEL=<el modelo de texto>
+AGENTELANG_MODEL_TRANSCRIPTION=<un modelo que lea imágenes>
+IA_EMBEDDINGS_MODEL=<el modelo de búsqueda>
+IA_PRECIOS=0
+```
+
+**`localhost` no es tu servidor.** GDI corre adentro de contenedores, y ahí `localhost` y
+`127.0.0.1` son el contenedor mismo. En `IA_BASE_URL` poné el nombre o la IP de la máquina donde
+corre el modelo, aunque sea esta misma. El instalador corta si ve `localhost`.
+
+**Lo que tu modelo tiene que saber hacer:**
+
+1. **Texto con herramientas y respuestas en JSON.** El chat del expediente usa herramientas. Va en
+   `AGENTELANG_MODEL`.
+2. **Leer imágenes**, para los PDF escaneados. Va en `AGENTELANG_MODEL_TRANSCRIPTION` (puede ser el
+   mismo modelo). Sin él, los PDF con texto se procesan igual y los escaneados quedan en espera
+   (no se pierden): se leen solos cuando se carga el modelo y se reinicia el servicio.
+3. **Búsqueda:** un modelo que devuelva vectores de **768 números**, que sirva **recortado a 256**
+   (el índice de GDI usa los primeros 256) y que ande bien en castellano. Va en
+   `IA_EMBEDDINGS_MODEL`. Si devuelve otro largo, GDI lo rechaza y lo avisa. Sin modelo de
+   búsqueda, la búsqueda inteligente queda apagada y se busca por texto.
+
+**No cambies el modelo de búsqueda con documentos ya cargados.** Los vectores de dos modelos no se
+pueden comparar. Si lo cambiás, en cada municipio que ya tenía documentos la búsqueda por
+significado se frena (sigue la búsqueda por texto) y no se indexa nada nuevo, hasta que vuelvas al
+modelo anterior. Los documentos no se pierden.
+
+**El tope de gasto.** Cada municipio tiene un tope diario de IA, en dólares. GDI necesita saber
+cuánto cuesta tu modelo: `IA_PRECIOS=0` si no pagás por uso, o
+`IA_PRECIOS=modelo=entrada/salida;otro=entrada/salida` (dólares por millón de tokens). Si un modelo
+no tiene precio, GDI lo cuenta al precio más alto y el tope frena la IA enseguida; el aviso en el
+registro nombra la variable.
+
+**Si tu modelo es lento**, hay 4 valores para darle más tiempo (vacío = el valor por defecto):
+`TRANSCRIPTION_TIMEOUT_PER_PAGE` (segundos por página escaneada, 90),
+`TRANSCRIPTION_MAX_PARALLEL_PAGES` (páginas a la vez, 5), `AI_WORKER_CONCURRENCY` (documentos a la
+vez, 8) y `EMBED_BUDGET_SECONDS` (segundos que el buscador espera a la IA antes de buscar solo por
+texto, 3.0).
+
+**Si la búsqueda va a otro servidor** que el texto, completá `IA_EMBEDDINGS_PROVEEDOR`,
+`IA_EMBEDDINGS_BASE_URL` y, si pide clave, `IA_EMBEDDINGS_API_KEY` 🔐. La clave del texto nunca se
+le manda a otro servidor.
+
+**Sin cifrar.** `http://` se acepta dentro de tu red. Si la dirección es de internet, usá
+`https://`: GDI avisa en el registro cuando ve `http://` hacia un servidor que no es de la red interna.
+
+**CHECK** (después de levantar GDI, [paso 7](#7-levantar-gdi)):
+
+```bash
+gdi logs agentelang | grep -E 'FALTA|IA: proveedor'   # → sin líneas [FALTA]
+```
+
+Una línea `[FALTA]` dice qué variable cargar. Una clave o un modelo mal escritos no arruinan
+documentos: la IA queda en pausa y retoma sola cuando lo corregís y reiniciás.
 
 ---
 
@@ -605,7 +691,7 @@ gdi ps -a --format '{{.Service}}\t{{.Status}}'
 ```
 
 - `migrator`, `storage-users` y `storage-init` → **Exited (0)**. Cualquier otro código → [14](#14-problemas).
-- Todos los servicios de larga vida (`postgres`, `redis`, `storage`, `backend`, `backend-worker`, `gateway`, `frontend`, `pdfcomposer`, `notary`, `npm`, `storage-vencimiento`, `autoheal` y los del premium) → `healthy` (desde esta versión todos traen healthcheck; antes faltaban varios). `autoheal-proxy` y `autoheal-oom` → `Up` (no tienen healthcheck). `autoheal` y `autoheal-proxy` se explican en [7.1](#71-reinicio-automatico-de-servicios-colgados-autoheal); `autoheal-oom`, en [7.2](#72-recursos-por-contenedor-cpu-y-memoria).
+- Todos los servicios de larga vida (`postgres`, `redis`, `storage`, `backend`, `backend-worker`, `gateway`, `frontend`, `pdfcomposer`, `clamav`, `notary`, `npm`, `storage-vencimiento`, `autoheal` y los del premium) → `healthy` (desde esta versión todos traen healthcheck; antes faltaban varios). `autoheal-proxy` y `autoheal-oom` → `Up` (no tienen healthcheck). `autoheal` y `autoheal-proxy` se explican en [7.1](#71-reinicio-automatico-de-servicios-colgados-autoheal); `autoheal-oom`, en [7.2](#72-recursos-por-contenedor-cpu-y-memoria).
 
 ```bash
 gdi logs storage-init | tail -1
@@ -795,17 +881,18 @@ es lo que se puede poner. Los de CPU son los defaults. Vacío = dejar el default
 |---|---|---|---|
 | `POSTGRES_MEM_RESERVA` | 512m | 2g | 8g |
 | `POSTGRES_CPUSET` / `APP_CPUSET` | — (todos comparten) | — | `0,1` / `2-7` (2 núcleos solo para la base) |
-| `BACKEND_CPUS` / `BACKEND_MEM` | 2 / sin tope | 2 / 2g | 2 / 3g |
+| `BACKEND_CPUS` / `BACKEND_MEM` | 2 / sin tope | 2 / 1536m | 2 / 3g |
 | `BACKEND_WORKER_CPUS` / `_MEM` | 2 / sin tope | 1 / 1g | 1.5 / 2g |
 | `GATEWAY_CPUS` / `GATEWAY_MEM` | 2 / sin tope | 2 / 1g | 2 / 1536m |
 | `PDFCOMPOSER_CPUS` / `_MEM` | 2 / sin tope | 1.5 / 1536m | 1.5 / 2g |
 | `NOTARY_CPUS` / `NOTARY_MEM` | 2 / sin tope | 1.5 / 1536m | 1.5 / 2g |
-| `AGENTELANG_CPUS` / `_MEM` | 2 / sin tope | 1 / 1536m | 1 / 2560m |
-| `FRONTEND_CPUS` / `_MEM` | 1 / sin tope | 1 / 768m | 1 / 1536m |
+| `CLAMAV_MEM` / `CLAMAV_RELOAD_CONCURRENT` | 4g / yes | 2g / no (ver «Antivirus», más abajo) | 4g / yes |
+| `AGENTELANG_CPUS` / `_MEM` | 2 / sin tope | 1 / 1g | 1 / 2g |
+| `FRONTEND_CPUS` / `_MEM` | 1 / sin tope | 1 / 512m | 1 / 1g |
 | `BACKOFFICE_BACK_CPUS` / `_MEM` | 1 / sin tope | 1 / 1g | 1 / 1g |
-| `BACKOFFICE_FRONT_CPUS` / `_MEM` | 1 / sin tope | 0.5 / 512m | 0.5 / 768m |
-| `REDIS_CPUS` / `REDIS_MEM` / `REDIS_MEM_RESERVA` | 1 / sin tope / 128m | 0.5 / 256m / 64m | 0.5 / 1g / 256m |
-| `NPM_CPUS` / `NPM_MEM` | 1 / sin tope | 0.5 / 384m | 0.5 / 512m |
+| `BACKOFFICE_FRONT_CPUS` / `_MEM` | 1 / sin tope | 0.5 / 384m | 0.5 / 512m |
+| `REDIS_CPUS` / `REDIS_MEM` / `REDIS_MEM_RESERVA` | 1 / sin tope / 128m | 0.5 / 128m / 64m | 0.5 / 256m / 128m |
+| `NPM_CPUS` / `NPM_MEM` | 1 / sin tope | 0.5 / 384m | 0.5 / 384m |
 | `STORAGE_CPUS` / `STORAGE_MEM` | 1 / sin tope | (sin almacenamiento local) | (sin almacenamiento local) |
 | `PANEL_BACK_*` / `PANEL_FRONT_*` | 0.5 / sin tope | (sin Panel) | (sin Panel) |
 
@@ -841,7 +928,9 @@ le da prioridad, no inmunidad).
 - A mano, en cualquier modo: `gdi config --format json | python3 scripts/memoria-compose.py
   --compose-json - --ram-kib "$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)"`. O sumá los `*_MEM`
   efectivos más `POSTGRES_MEM_RESERVA` y comparalo con `free -g`.
-- Ninguno de los valores de la tabla se midió bajo carga: son un punto de partida. Si un servicio
+- Los topes del Asistente (`AGENTELANG_MEM`), la pantalla (`FRONTEND_MEM`) y Redis salen de 14 días de uso real
+  (el Asistente llegó a 479 MB, la pantalla a 250 MB y Redis usa ~10 MB) y dejan el doble o más de margen.
+- El resto no se midió bajo carga: es un punto de partida. Si un servicio
   muere por memoria, subile el tope a ese y bajá otro.
 - Señal de que pasó: `journalctl -k | grep -i 'out of memory'` muestra al kernel matando un proceso
   que no estaba en su tope (OOM del servidor, no del contenedor); `gdi logs autoheal-oom` muestra los
@@ -859,6 +948,35 @@ En `docker stats`, la columna de memoria muestra `uso / tope`; sin tope muestra 
 servidor. Para saber si un servicio murió por memoria:
 `docker inspect -f '{{.State.OOMKilled}}' $(gdi ps -q <servicio>)` → `true`. Si se repite, ponele
 un `*_MEM` más alto a ese servicio.
+
+#### Antivirus
+
+Cada archivo que entra (PDF importado o adjunto) pasa por el antivirus (ClamAV) antes de guardarse. Corre en su propio contenedor, `clamav`, sin puerto publicado: solo lo ve `pdfcomposer` por la red interna. La lista de virus se guarda en el volumen `clamav_firmas` (~1 GB) y se actualiza cada 4 h.
+
+- **Memoria:** la lista de virus ocupa ~1 GB en memoria y, al recargar una lista nueva sin dejar de revisar, necesita el doble un rato. Por eso trae tope de 4 GB (`CLAMAV_MEM=4g`, el único tope de memoria que viene puesto de fábrica) y pide **3 GB más de RAM** en el servidor.
+- **Primer arranque:** la imagen ya trae una lista de virus; queda `healthy` en menos de un minuto y después baja la lista del día. Mientras no está `healthy`, `pdfcomposer` contesta 503 a lo que necesita revisar (importar y adjuntar); el resto de GDI anda normal.
+- **Si el antivirus no responde, no entra nada sin revisar:** quien sube un archivo ve «No pudimos revisar el archivo. Probá en unos minutos» y no se pierde nada.
+
+| Variable | Default | Para qué |
+|---|---|---|
+| `CLAMAV_MEM` | `4g` | tope de memoria del antivirus. Menos de 3 GB con recarga simultánea lo hace morir al recargar la lista |
+| `CLAMAV_CPUS` | `1` | tope de CPU |
+| `CLAMAV_RELOAD_CONCURRENT` | `yes` | `yes` = recarga la lista sin dejar de revisar (doble memoria un rato). `no` = usa la mitad, pero no revisa durante la recarga (hasta 1 minuto) |
+| `FRESHCLAM_CHECKS` | `6` | veces por día que busca una lista nueva (6 = cada 4 h) |
+| `CLAMAV_HTTP_PROXY_SERVER`, `CLAMAV_HTTP_PROXY_PORT` | vacías | proxy de salida para bajar la lista. Vacías = salida directa |
+| `CLAMAV_HTTP_PROXY_USERNAME`, `CLAMAV_HTTP_PROXY_PASSWORD` | vacías | usuario del proxy, si lo pide (van juntas; quedan en un archivo que solo lee root dentro del contenedor) |
+| `ANTIVIRUS_FIRMAS_MAX_DIAS` | `3` | antigüedad de la lista a partir de la cual `pdfcomposer` escribe `antivirus.firmas_viejas` en su log |
+
+**Servidor chico (menos de 11 GB de RAM).** Con 11 GB alcanza el modo normal: sin topes, GDI usa ~2,1 GB y el antivirus llega a ~1,9 GB al recargar la lista. Con menos, poné `CLAMAV_MEM=2g` y `CLAMAV_RELOAD_CONCURRENT=no`: el antivirus actualiza su lista sin copia de respaldo en memoria. Qué se nota:
+
+- Cada 4 horas, durante hasta 1 minuto, el antivirus no revisa archivos. En una prueba real duró unos 8 segundos y las subidas esperaron sin fallar.
+- En el peor caso, si alguien sube un archivo justo en ese momento, GDI le dice «Probá en unos minutos». No se pierde nada: vuelve a subirlo y entra.
+- El resto de GDI anda normal.
+- Para no pasarse de los 2 GB, la lista nueva no se prueba cargando una segunda copia (lo pone solo el arranque del antivirus). Si una lista nueva llegara rota, el antivirus queda sin servicio y GDI rechaza los archivos que no pudo revisar hasta que se arregle: nunca deja pasar un archivo sin revisar.
+
+Para que no pase, el antivirus necesita **2 GB más de memoria**: `CLAMAV_MEM=4g` y `CLAMAV_RELOAD_CONCURRENT=yes`. El instalador desatendido lo avisa (no corta): con `CLAMAV_RELOAD_CONCURRENT=no` explica la pausa, con un valor que no sea `yes` ni `no` (en minúscula) avisa que el antivirus no va a arrancar, y en un servidor con menos de 11 GB de RAM que no lo puso en `no` sugiere `CLAMAV_RELOAD_CONCURRENT=no` y `CLAMAV_MEM=2g` (no lo cambia solo).
+
+**CHECK:** `gdi ps clamav` → `healthy`; `gdi logs clamav | grep -i -E 'clamav-arranque|database'` muestra la configuración aplicada y la versión de la lista de virus.
 
 #### Firmas en paralelo
 
@@ -1222,7 +1340,7 @@ Un servidor perdido se recupera con **cinco** cosas:
 cd /opt/gdi && mkdir -p -m 700 backups && FECHA=$(date +%F)
 gdi exec -T postgres pg_dump -U postgres railway -Fc > backups/gdi-$FECHA.dump
 gdi stop storage     # unos segundos: que no entre un documento a medio guardar
-docker run --rm -v gdi_storage_data:/srv:ro -v /opt/gdi/backups:/backup valkey/valkey:8.1.11-alpine tar czf /backup/documentos-$FECHA.tar.gz -C /srv .
+docker run --rm -v gdi_storage_data:/srv:ro -v /opt/gdi/backups:/backup valkey/valkey:8.1.13-alpine tar czf /backup/documentos-$FECHA.tar.gz -C /srv .
 gdi start storage
 # sudo: license/registro.token es del usuario del BackOffice (uid 999) y solo él lo puede leer
 sudo tar czf backups/config-$FECHA.tar.gz .env license/ $( [ -f npm-admin.txt ] && echo npm-admin.txt ) \

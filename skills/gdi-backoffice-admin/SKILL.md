@@ -132,9 +132,9 @@ curl -sS -X POST "$GDI_BO_URL/admin/departments" \
    sin ningún administrador activo.
 8. **Links de activación**: funcionan como una contraseña (sirven una vez, vencen a los 5 días).
    Con tu key **no podés pedirlos** (`POST /admin/users/{id}/activation-link` da 403
-   `USUARIOS_SOLO_SESION`): si el administrador lo necesita, lo genera él desde la pantalla. Si
-   alguna vez ves un `activation_url` en una respuesta, **nunca lo pongas en un listado, un
-   resumen ni un archivo**.
+   `USUARIOS_SOLO_SESION`): si el administrador lo necesita, lo genera él desde la pantalla.
+   **La respuesta del alta de un usuario puede traer un `activation_url`**: ocultalo antes de
+   imprimirla y nunca lo pongas en un listado, un resumen ni un archivo.
 
 ## 4. Cómo está organizado un municipio en GDI
 
@@ -208,6 +208,30 @@ Los `{…}` se reemplazan por IDs obtenidos con `GET`. Los cuerpos van en archiv
 5. Titular: `GET /admin/departments/{rep}/available-users` y después
    `PATCH /admin/departments/{rep}/head` → `{"head_user_id": "{usuario}"}` (`null` lo quita).
 
+### Mover a una persona de sector o sumarle otro
+
+- **Moverla:** `PATCH /admin/users/{id}` → `{"sector_id": "{sector nuevo}"}`. Cambia su sector
+  principal y deja el anterior. Si es titular de una repartición, la API lo rechaza (409): primero hay
+  que quitarlo de titular.
+- **Que además vea otro sector, sin dejar el suyo:** leé `GET /admin/users/{id}/sector-permissions` y
+  mandá `PUT` a la misma ruta con la **lista completa**, los que ya tenía más el nuevo:
+  `{"permissions": [{"sector_id": "{sector}", "can_view": true, "can_edit": false}]}`.
+  Ver viene siempre; `can_edit` en `true` lo deja también trabajar ahí.
+- **Al nombrar un titular**, la persona pasa sola al sector `PRIV` de la repartición y su sello puede
+  cambiar por el del rango. Avisalo en el plan.
+- **El titular anterior**, al quitarlo o reemplazarlo, **se queda en el sector `PRIV`** y puede quedar sin
+  sello. Preguntá a qué sector va, movelo y revisá su sello (`PUT /admin/users/{id}/seal`).
+
+### Cambiar el organigrama
+
+`PATCH /admin/departments/{id}` con lo que cambia:
+
+- Nombre: `{"name": "…"}`. La sigla no cambia sola.
+- De quién depende: `{"parent_id": "{nuevo padre}"}`.
+
+Una repartición con sectores de trabajo activos, titular, usuarios, expedientes o reparticiones que
+dependen de ella no se puede borrar: decilo antes de crearla.
+
 ### Dar de baja a un empleado ⚠️
 
 1. `GET /admin/users/{id}`: confirmá con el admin que es la persona correcta.
@@ -234,9 +258,11 @@ El pedido típico es *"habilitá Acta para Tránsito"*. Hay 3 casos; **siempre l
      el admin. **No hay que hacer nada.** Decíselo. No mandes `enabled_sector_ids: ["{sector}"]`:
      eso lo dejaría **solo** para ese sector y se lo sacaría a todos los demás.
    - **`enabled_sectors` con sectores:** el tipo está restringido. Para sumar el sector nuevo,
-     mandá la **lista actual más el nuevo**:
-     `PATCH /admin/document-types/{id}` → `{"enabled_sector_ids": ["{actual1}", "{actual2}", "{nuevo}"]}`.
-     Ojo: la lectura devuelve `enabled_sectors` (objetos con `id`); la escritura recibe
+     `POST /admin/document-types/{id}/sectors/{sector_id}`. Suma ese solo y no toca a los demás.
+     Para sacar uno: `DELETE` a la misma ruta ⚠️.
+   - **Lista completa de una vez** (solo para restringir, punto 3):
+     `PATCH /admin/document-types/{id}` → `{"enabled_sector_ids": ["{sector1}", "{sector2}"]}`.
+     Ojo: la lectura devuelve `enabled_sectors` (objetos con `sector_id`); la escritura recibe
      `enabled_sector_ids` (solo los IDs).
 3. **Si el admin quiere restringir** (*"que Acta la use solo Legales"*): es una restricción ⚠️.
    Mostrale cuántos sectores lo usan hoy y cuáles lo van a seguir usando, y pedí un "sí" claro.
@@ -248,8 +274,8 @@ El pedido típico es *"habilitá Acta para Tránsito"*. Hay 3 casos; **siempre l
 
 ### Habilitar un tipo de documento del catálogo global
 
-1. `GET /admin/document-types/global` → los que tienen `is_copied: false` están disponibles
-   (los que tienen `is_copied: true` ya están en el municipio, con su `local_id`).
+1. `GET /admin/document-types/global` → los que están disponibles. Para ver también los que ya están
+   en el municipio (`is_copied: true`, con su `local_id`), agregá `?include_copied=true`.
 2. `POST /admin/document-types/from-global` → `{"global_document_type_id": "{id}"}`.
    Opcional `"type"` (`HTML`, `Importado`, `NOTA`, `MEMO`) si el municipio lo usa distinto
    del catálogo (ej. decretos escaneados = `Importado`).
@@ -261,15 +287,30 @@ El pedido típico es *"habilitá Acta para Tránsito"*. Hay 3 casos; **siempre l
    - Opciones: `GET /admin/document-types/options/sectors` y `…/options/ranks`.
 4. No se borran: se desactivan con `{"is_active": false}` ⚠️.
 
+### Crear un tipo de documento propio del municipio
+
+1. Fijate primero si ya existe uno que sirva, en el municipio y en el catálogo global con
+   `?include_copied=true`. La sigla no puede estar usada en ninguno de los dos y **no se cambia después**.
+2. `POST /admin/document-types` con `name`, `acronym`, `type`, `signature_policy` (los mismos valores que
+   `required_signature`, que es el nombre al cambiarlo) y `visibility` (`interno`, `reservado` o `publico`:
+   **preguntala siempre**; si no la mandás queda `interno`). Nace **abierto a todos los sectores**: el alta
+   no acepta sectores.
+3. Si es solo para algunos, restringilo enseguida con `PATCH /admin/document-types/{id}` →
+   `{"enabled_sector_ids": ["{sector}"]}`.
+
+### Crear o cambiar un tipo de expediente
+
+1. Si está en el catálogo: `GET /admin/case-templates/global` y `POST /admin/case-templates/from-global`,
+   con `filing_department_id` y `filing_sector_id` (obligatorios: dónde se radica).
+2. Si es propio: `POST /admin/case-templates` con `type_name`, `acronym` (2 a 6 letras, **no se cambia
+   después**), `filing_department_id` y `filing_sector_id` (dónde se radica) y `visibility` (`interno` o
+   `reservado`, **no se cambia después**: preguntala siempre).
+3. Cambiarlo: `PATCH /admin/case-templates/{id}`. Desactivarlo: `{"is_active": false}` ⚠️.
+
 ### ¿Qué tipos de documento puede usar un sector?
 
-No hay un pedido directo: lleva **una llamada por tipo** (con 50 tipos, casi un minuto, cerca del
-tope de 60 pedidos por minuto). Avisale al admin que tarda. Recorré los tipos activos:
-
-1. `GET /admin/document-types` → los activos.
-2. Por cada uno, `GET /admin/document-types/{id}` (de a uno por segundo): el sector puede usarlo si
-   `enabled_sectors` está vacío o si lo incluye.
-3. Mostrá primero los que lo nombran a él en particular y después "y todos los de uso general (N)".
+1. `GET /admin/sectors/{sector_id}/document-types` → una sola llamada.
+2. Mostrá primero los que lo nombran a él en particular y después "y todos los de uso general (N)".
 
 ### ¿Quién cambió qué? (auditoría)
 
@@ -334,5 +375,5 @@ GET /admin/audit?tables=departments&tables=sectors&tables=ranks&tables=users&tab
   los sigue creando, editando, desactivando y reinvitando por acá.
 - **Certificados de firma** (subir, generar el pedido, terminar y borrar): solo desde la pantalla
   (403 `CERTIFICADOS_SOLO_SESION`). El logo conviene subirlo desde la pantalla.
-- **Borrar una repartición que alguna vez tuvo un sector de trabajo**: hoy la API lo rechaza
-  aunque el sector esté desactivado. Si el admin lo necesita, que contacte a GDI.
+- **Borrar una repartición en uso**: la API lo rechaza si tiene sectores de trabajo activos, titular,
+  usuarios, expedientes o reparticiones que dependen de ella. El error dice qué la traba.

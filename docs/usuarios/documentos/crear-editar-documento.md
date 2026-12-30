@@ -168,7 +168,7 @@ El botón de imagen de la barra está en los documentos redactados en el editor,
 | Propiedad | Valor |
 |-----------|-------|
 | **Formatos** | PNG, JPEG o WEBP |
-| **Tamaño máximo** | 4 MB |
+| **Tamaño máximo** | 5 MB |
 | **Texto alternativo** | Opcional, hasta 255 caracteres |
 | **Valores iniciales** | Centro y 400px |
 

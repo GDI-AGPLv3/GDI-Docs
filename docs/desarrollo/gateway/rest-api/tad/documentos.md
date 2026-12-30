@@ -108,7 +108,7 @@ Los campos los define el municipio; el portal tiene que saber leerlos todos. `la
 | `boolean` | `true` o `false` (JSON, no `"true"`) | — |
 | `file` | **no disponible por API**: enviar `null` u omitir | — |
 
-Si el campo no declara sus propios límites, igual rigen topes de cordura: los `number` deben ser finitos y de magnitud razonable (hasta ±1 000 000 000 000), los textos tienen tope de 20 000 caracteres y las fechas deben ser reales y con año entre 1900 y 2200. Si el campo si declara `min`/`max`/`max_length`, mandan esos.
+Si el campo no declara sus propios límites, igual rigen topes de cordura: los `number` deben ser finitos y de magnitud razonable (hasta ±1 000 000 000 000), los textos tienen un tope según el tipo (`text` 1000 caracteres, `textarea` 5000, `email` 64) y las fechas deben ser reales y con año entre 1900 y 2200. Si el campo declara `min` o `max`, mandan esos. `max_length` puede bajar el tope del tipo, nunca subirlo.
 
 Un campo opcional se omite del `form_data` o se manda en `null`: no se valida su tipo.
 
