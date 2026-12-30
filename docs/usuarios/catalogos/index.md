@@ -18,7 +18,7 @@ Los catálogos son las listas maestras del sistema. Cada organización habilita 
 
     ---
 
-    Los 30 tipos de expediente disponibles para clasificar trámites municipales: habilitaciones, compras, obras, RRHH y más.
+    Los 29 tipos de expediente disponibles para clasificar trámites municipales: habilitaciones, compras, obras, RRHH y más.
 
     [:octicons-arrow-right-24: Ver catálogo](tipos-de-expediente.md)
 

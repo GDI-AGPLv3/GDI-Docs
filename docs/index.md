@@ -75,5 +75,5 @@ hide:
 </div>
 
 <div class="gdi-novedad" markdown>
-:material-star-four-points-outline: **Lo nuevo de noviembre:** borradores que se escriben entre dos y formularios con grupos que se repiten. [Ver las novedades](novedades.md)
+:material-star-four-points-outline: **Lo nuevo de diciembre:** elegís en qué orden firma cada uno y los filtros están en el mismo lugar en todas las listas. [Ver las novedades](novedades.md)
 </div>

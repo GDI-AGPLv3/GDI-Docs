@@ -28,7 +28,7 @@ En ambos casos el sistema primero verifica los permisos (muestra *"Verificando p
 | Solo podés ver el expediente | El modal en modo «solo proponer»: arriba, la franja *"No podés vincular en este expediente: lo que elijas queda como propuesta."* No aparece la pestaña Nuevo Documento |
 | No ves el expediente | El aviso **"Sin permisos para actuar sobre este expediente"** |
 
-Se abre el modal **"Vincular Documento — <numero>"**, que tiene dos pestañas:
+Se abre el modal **"Vincular Documento — &lt;número&gt;"**, que tiene dos pestañas:
 
 - **Documentos Existentes**: el flujo clásico de buscar y seleccionar un documento ya firmado para vincularlo.
 - **Nuevo Documento**: crear un documento nuevo que, al firmarse, se vincula a este expediente (vinculación automática) o queda propuesto.
@@ -83,7 +83,7 @@ La tabla muestra 10 documentos por página. En la parte inferior se indica la p�
 | **Cancelar** | Cierra el modal sin vincular nada |
 | **Continuar** | Pasa al segundo paso (vista previa y confirmación). Solo se habilita con un documento seleccionado |
 
-La selección es **de a un documento por vez**: al elegir una fila, sobre los botones aparece la tarjeta *"Seleccionado: <numero> - <referencia>"*.
+La selección es **de a un documento por vez**: al elegir una fila, sobre los botones aparece la tarjeta *"Seleccionado: &lt;número&gt; - &lt;referencia&gt;"*.
 
 ---
 
@@ -95,7 +95,7 @@ Al presionar **"Continuar"** el modal cambia de paso (no se abre una ventana nue
 |----------|-------------|
 | **Vista previa PDF** | Preview del documento seleccionado con su membrete y contenido |
 | **Panel lateral** | Documento seleccionado, sector creador y resumen automático del documento |
-| **Aviso de confirmación** | Cartel azul **"Atención"**: *"Al presionar Vincular, el documento <numero> será vinculado al Expediente."* |
+| **Aviso de confirmación** | Cartel azul **"Atención"**: *"Al presionar Vincular, el documento &lt;número&gt; será vinculado al Expediente."* |
 
 ### Botones del paso de confirmación
 
@@ -131,7 +131,7 @@ Además de vincular documentos ya existentes, podés crear un documento nuevo di
 
 ![Pestana Nuevo Documento](../capturas/vincular-nuevo-documento.png)
 
-En el modal **"Vincular Documento — <numero>"**, abrir la pestaña **"Nuevo Documento"**. El texto guía indica: *"Crea un documento nuevo y vinculalo a este expediente al firmar."* Completar los campos:
+En el modal **"Vincular Documento — &lt;número&gt;"**, abrir la pestaña **"Nuevo Documento"**. El texto guía indica: *"Crea un documento nuevo y vinculalo a este expediente al firmar."* Completar los campos:
 
 | Campo | Descripción |
 |-------|-------------|
@@ -146,7 +146,7 @@ Presionar **"Crear y Vincular"**. El sistema abre el editor del documento ya con
 
 En el editor (título **"Crear Documento: TIPO - Nombre"**), además de redactar el contenido, vas a ver la sección **"Proponer vinculación"**, que muestra:
 
-- **Expedientes vinculados: <numero>** — el expediente desde el que se inició la creación.
+- **Expedientes vinculados: &lt;número&gt;** — el expediente desde el que se inició la creación.
 - Un checkbox **"Vincular automáticamente cuando se firme"**, **tildado**, con la nota: *"Al firmarse el documento, se vinculará solo a los expedientes propuestos, sin esperar aceptación manual."*
 
 El checkbox arranca tildado y **se puede destildar**:
@@ -181,12 +181,12 @@ Si un borrador reservado ya tenía un expediente propuesto, lo seguís viendo y 
 
 ![Firma con vinculacion automatica](../capturas/firmar-vinculacion-automatica.png)
 
-En el modal **"Firmar — <numero>"**, antes de confirmar la firma, el sistema avisa qué va a pasar con el documento:
+En el modal **"Firmar — &lt;número&gt;"**, antes de confirmar la firma, el sistema avisa qué va a pasar con el documento:
 
 | Checkbox | Texto del aviso |
 |----------|-----------------|
-| Tildado | *"Al numerarse será vinculado a: <numero> <titulo del expediente>"* |
-| Destildado | *"Al numerarse quedará propuesto a: <numero> <titulo del expediente>"* |
+| Tildado | *"Al numerarse será vinculado a: &lt;número&gt; &lt;título del expediente&gt;"* |
+| Destildado | *"Al numerarse quedará propuesto a: &lt;número&gt; &lt;título del expediente&gt;"* |
 
 Si el documento es un [PDF certificado de origen](../documentos/documento-importado.md#pdf-certificado-de-origen), al terminar la firma aparece el mismo aviso que en la bandeja de firma: GDI no firmó el PDF y quedó registrada tu conformidad. Pasa también cuando la firma se completa unos segundos después (firma diferida).
 
@@ -194,7 +194,7 @@ Si el documento es un [PDF certificado de origen](../documentos/documento-import
 
 ![Resultado vinculacion automatica](../capturas/vincular-automatico-resultado.png)
 
-Al firmar, aparece la confirmación **"Documento firmado y numerado — El documento se firmó correctamente y quedó vinculado al expediente."**, con el número asignado al documento y la leyenda *"Se vinculó al Expediente <numero>"*.
+Al firmar, aparece la confirmación **"Documento firmado y numerado — El documento se firmó correctamente y quedó vinculado al expediente."**, con el número asignado al documento y la leyenda *"Se vinculó al Expediente &lt;número&gt;"*.
 
 El documento queda **directamente como documento oficial** del expediente, sin pasar por la sección "DOCUMENTOS PROPUESTOS" ni requerir aceptación manual.
 
@@ -249,7 +249,7 @@ Para aceptar la vinculación de un documento propuesto:
 1. Ubicar el documento en la sección **"Vinculaciones Propuestas"**
 2. Hacer click en el botón **"Acciones"** del documento
 3. Seleccionar **"Aceptar Vinculación"** (icono check verde)
-4. Confirmar en el mensaje que aparece en la misma fila: *"Se vinculará <referencia> al expediente. Confirmar?"*
+4. Confirmar en el mensaje que aparece en la misma fila: *"Se vinculará &lt;referencia&gt; al expediente. Confirmar?"*
 
 El documento se incorpora a la lista de **documentos oficiales** del expediente y recibe un número de orden secuencial.
 
@@ -267,7 +267,7 @@ Para rechazar la vinculación de un documento propuesto:
 1. Ubicar el documento en la sección **"Vinculaciones Propuestas"**
 2. Hacer click en el botón **"Acciones"** del documento
 3. Seleccionar **"Rechazar Vinculación"** (icono X rojo)
-4. Confirmar en el mensaje que aparece en la misma fila: *"Se descartará la propuesta de <referencia>. Confirmar?"*
+4. Confirmar en el mensaje que aparece en la misma fila: *"Se descartará la propuesta de &lt;referencia&gt;. Confirmar?"*
 
 El documento se elimina de la lista de propuestos. No se incorpora al expediente.
 
