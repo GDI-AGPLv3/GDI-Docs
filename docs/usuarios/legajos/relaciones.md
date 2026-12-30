@@ -112,6 +112,7 @@ Cada legajo mantiene un **historial completo** de todas las acciones realizadas 
 | Verificación | Campo verificado, documento de respaldo, verificador, fecha |
 | Cambio de estado | Estado anterior, estado nuevo, usuario, fecha |
 | Vinculación | Tipo de vínculo (documento, expediente o legajo), elemento vinculado, usuario, fecha |
+| Relación eliminada | Número y nombre del otro legajo, usuario, fecha. Queda en el legajo desde el que se borró la relación |
 | Generación de IFRLM | Número del informe generado, usuario, fecha |
 
 ### Cómo consultar el historial

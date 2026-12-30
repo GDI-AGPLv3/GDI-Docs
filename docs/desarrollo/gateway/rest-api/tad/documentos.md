@@ -357,6 +357,7 @@ escalarlo con el `session_id`.
 | `pdf_certified` | El servicio de firma recibió un PDF certificado que no se podía firmar | **No reintentar igual**: escalar con el `session_id` |
 | `certified_hash_mismatch` | El PDF certificado cambió entre la verificación y la numeración | Rehacer el alta; si se repite, escalar |
 | `certified_check_retry` | GDI no pudo comprobar el PDF certificado en ese momento | Reintentar |
+| otro que empieza con `pdf_` | GDI revisó el PDF y no lo aceptó: está dañado o trae algo que no se puede guardar | **No reintentar igual**: exportar el PDF de nuevo desde el programa original |
 | cualquier otro | — | Reintentar una vez; escalar si se repite |
 
 !!! warning "Un `failed` no siempre es culpa del contenido"

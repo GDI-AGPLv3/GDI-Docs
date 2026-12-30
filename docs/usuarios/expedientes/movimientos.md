@@ -34,9 +34,22 @@ El área central muestra los eventos del expediente en **orden cronológico**. C
 | **Vinculación automática al numerar** | El documento se vinculó solo al obtener su número oficial |
 | **Pase** | Movimiento del expediente hacia un sector. Muestra el estado (ej: *En curso*) |
 | **Asignación de responsable** | Se designó o cambio un responsable del expediente |
-| **Propuesta** | Se propuso la vinculación de un documento, pendiente de aceptación |
+| **Propuesta** | Se propuso la vinculación de un documento. Si ya se resolvió, dice cómo terminó (ver [abajo](#propuestas-aceptadas-y-rechazadas)) |
+| **Rechazo** | Se rechazó la propuesta de un documento |
 | **Resumen IA** | Resumen del expediente generado por inteligencia artificial (ver abajo) |
 | **Comentario** | Anotación informal cargada desde el chat (ver [Chat de comentarios](#chat-de-comentarios)) |
+
+### Propuestas aceptadas y rechazadas
+
+Una propuesta queda en el Historial aunque ya esté resuelta. Al lado de **Propuesta** hay una etiqueta que dice cómo terminó:
+
+| Etiqueta | Qué pasó |
+|----------|----------|
+| **Vinculada** | El documento entró al expediente |
+| **Rechazada** | La propuesta se rechazó. El documento no entró al expediente |
+| Sin etiqueta | Está pendiente o se retiró. En algunas propuestas viejas, GDI no tiene el dato |
+
+Ejemplo: en la Municipalidad del Futuro, Ana Pérez propone un informe y Obras Públicas lo rechaza. En el Historial se ven la propuesta de Ana, con la etiqueta **Rechazada**, y el **Rechazo** de Obras Públicas.
 
 ### Resumen IA
 
@@ -116,4 +129,4 @@ El comentario ya publicado muestra:
     Es el **Resumen IA**: un resumen no oficial del expediente generado por inteligencia artificial, titulado *"Historial no oficial del expediente &lt;número&gt;"*. Es un apoyo informativo, no reemplaza los documentos oficiales.
 
 ??? question "Qué tipos de eventos veo en la timeline?"
-    Caratulación, Vinculación (con resumen del documento), Vinculación automática al numerar, Pase, Asignación de responsable, Propuesta, Resumen IA y Comentario.
+    Caratulación, Vinculación (con resumen del documento), Vinculación automática al numerar, Pase, Asignación de responsable, Propuesta, Rechazo, Resumen IA y Comentario.

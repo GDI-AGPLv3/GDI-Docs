@@ -10,9 +10,13 @@ Un legajo es una ficha digital que agrupa campos de datos verificables sobre un 
 
 El listado muestra cada legajo como una **card** con la siguiente información en una sola fila: código de familia, nombre del legajo, estado, número oficial (con botón para copiar), próxima fecha de vencimiento (en amarillo si vence en 30 días o menos) y fecha de última actualización. Si el legajo tiene un resumen generado por IA, aparece en itálica debajo del nombre.
 
+### Filtros
+
+Los filtros **Familia** y **Estado** están dentro del buscador, en el botón de la punta derecha. Funcionan igual que en [Documentos](../documentos/index.md#filtros). Si la lista no se puede cargar, GDI muestra un aviso y el botón **Reintentar**.
+
 ### Filtro por familia
 
-Al elegir una familia arriba del listado, la lista muestra solo los legajos de esa familia y el total baja. Ejemplo: en la **Municipalidad del Futuro** hay 120 legajos, 30 de la familia *Ordenanzas*. Elegís *Ordenanzas* y quedan 30.
+Al elegir una **Familia**, la lista muestra solo los legajos de esa familia y el total baja. Ejemplo: en la **Municipalidad del Futuro** hay 120 legajos, 30 de la familia *Ordenanzas*. Elegís *Ordenanzas* y quedan 30.
 
 ### Filtro «Estado»
 
@@ -21,7 +25,7 @@ El filtro **Estado** del listado muestra los estados de la familia que elegiste.
 !!! example "Ejemplo"
     En la **Municipalidad del Futuro**, la familia *Habilitaciones comerciales* tiene los estados *Ingresado*, *En revisión*, *Aprobado* y *Vencido*. Elegís esa familia y el filtro **Estado** te ofrece esos 4.
 
-En el celular funciona igual.
+En el celular también podés filtrar por familia y por estado.
 
 ---
 

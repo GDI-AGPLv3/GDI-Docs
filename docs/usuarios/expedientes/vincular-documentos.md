@@ -56,6 +56,9 @@ En la parte superior del modal hay un campo de búsqueda con el texto guía: *"S
     - Si el texto ingresado tiene forma de **número oficial**, la búsqueda se hace en **todo el sistema** y el resultado se marca con una etiqueta **"Global"** u **"Oficial"**. Es la forma de vincular un documento de otro sector.
     - Si el expediente **no** es reservado, los documentos reservados quedan excluidos de la búsqueda.
 
+!!! note "Si buscás un documento reservado desde un expediente común"
+    No aparece. Cuando una búsqueda no trae resultados, debajo dice: *«Los documentos reservados solo se pueden vincular a un expediente reservado.»* El aviso sale siempre que no hay resultados, exista o no el documento que buscabas. Ver [Documentos reservados](#documentos-reservados).
+
 ### Tabla de resultados
 
 Los documentos se muestran en una tabla paginada con las siguientes columnas:
@@ -104,7 +107,7 @@ Los botones están apilados en el panel derecho:
 | **Proponer al expediente** | Deja el documento como **propuesta**: *"Queda pendiente hasta que un responsable lo acepte o rechace."* Si no podés vincular, es el único botón |
 | **‹ Volver** | Regresa al buscador sin vincular ni proponer |
 
-Después de proponer aparece el aviso *"Documento propuesto. Lo va a ver el responsable en Documentos propuestos."* y el modal se cierra.
+Después de proponer, el modal se cierra y aparece la ventana **"Documento propuesto"**: *"El documento fue propuesto en el expediente. Quien tenga permisos para actuar sobre el expediente lo verá y podrá aprobarlo o rechazarlo."* Tocá **"Entendido"** para cerrarla.
 
 !!! info "Cuándo conviene proponer"
     Proponer sirve cuando el documento tiene que entrar al expediente pero lo tiene que aprobar el área responsable. Ejemplo: en la Municipalidad del Futuro, Legal ve un expediente de Obras Públicas y propone su dictamen; Obras Públicas lo acepta o lo rechaza desde **Vinculaciones Propuestas**.
@@ -197,9 +200,9 @@ El documento queda **directamente como documento oficial** del expediente, sin p
 
 ### 4 bis. Resultado con el checkbox destildado: documento firmado y propuesto
 
-Si destildaste el checkbox, al firmar aparece el cartel **"Documento firmado y propuesto"**: *"Lo va a ver el responsable en Documentos propuestos."* El documento no entra a **Docs Oficiales** hasta que el responsable lo acepta. Ver [Aceptar vinculación](#aceptar-vinculacion).
+Si destildaste el checkbox, al firmar aparece el cartel **"Documento firmado y propuesto"**: *"El documento fue propuesto en el expediente. Quien tenga permisos para actuar sobre el expediente lo verá y podrá aprobarlo o rechazarlo."* El documento no entra a **Docs Oficiales** hasta que el responsable lo acepta. Ver [Aceptar vinculación](#aceptar-vinculacion).
 
-Si vos no numerás el documento (por ejemplo, firma otra persona después), el cartel dice **"Se inició el proceso de firmas"**: *"Al numerarse, el documento quedará propuesto al expediente. Lo va a ver el responsable en Documentos propuestos."*
+Si vos no numerás el documento (por ejemplo, firma otra persona después), el cartel dice **"Se inició el proceso de firmas"**: *"Al numerarse, el documento quedará propuesto en el expediente. Quien tenga permisos para actuar sobre el expediente lo verá y podrá aprobarlo o rechazarlo."*
 
 !!! note "Diferencia clave con la vinculación clásica"
     Con la **vinculación automática** el documento se incorpora solo al firmarse. El flujo clásico —queda como propuesta que el administrador del expediente acepta o rechaza— es el que se da cuando se destilda el checkbox (desde el expediente o desde **Documentos › Crear documento**), o cuando se elige **«Proponer al expediente»** sobre un documento existente.
@@ -221,6 +224,21 @@ Cada documento propuesto muestra:
 | **Menú "Acciones"** | Desplegable con las opciones disponibles |
 
 Al seleccionar una propuesta, el panel derecho del expediente muestra su contenido (el PDF si ya está firmado, o el borrador si todavía no), junto con quien la propuso, la fecha y el resumen del documento.
+
+### Firmar una propuesta sin salir del expediente
+
+Si la propuesta está **«En firma»**, al elegirla se ve el PDF y, arriba, una franja que dice a quién le toca:
+
+| La franja dice | Botón | Qué hace |
+|----------------|-------|----------|
+| **Te toca firmar** este documento | **Firmar** | Abre el panel de firma ahí mismo, en el expediente |
+| **Te toca revisar** este documento | **Revisar** | Abre el panel para aprobarlo o devolverlo. Ver [Revisor de firma](../documentos/revisor-de-firma.md) |
+| Faltan firmas | **Ver firmas** | Muestra quiénes firman y quién falta. No es tu turno, o no sos firmante |
+| Hay una firma en curso | **Ver firmas** | GDI está firmando en ese momento. Esperá a que termine |
+
+No hace falta ir a **Documentos** para firmarla. El panel es el mismo del [Proceso de Firma](../documentos/proceso-de-firma.md).
+
+Ejemplo: en la Municipalidad del Futuro, Carlos Gómez propone un informe en un expediente de Habilitaciones y pone a Ana Ruiz como firmante. Ana abre el expediente, elige la propuesta, ve *«Te toca firmar este documento»* y toca **Firmar**.
 
 ---
 
@@ -252,6 +270,8 @@ Para rechazar la vinculación de un documento propuesto:
 4. Confirmar en el mensaje que aparece en la misma fila: *"Se descartará la propuesta de <referencia>. Confirmar?"*
 
 El documento se elimina de la lista de propuestos. No se incorpora al expediente.
+
+La propuesta queda en el [Historial](movimientos.md#propuestas-aceptadas-y-rechazadas), con la etiqueta **Rechazada**.
 
 !!! note "Rechazar documentos en firma"
     A diferencia de la aceptación, la opción de rechazar está disponible **siempre**, tanto para documentos "En firma" como para documentos "Firmados".

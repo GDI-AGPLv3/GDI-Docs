@@ -122,6 +122,30 @@ Resumen de contexto del usuario: **organización** (municipio activo), **sello**
 
 ---
 
+## Tu cuenta
+
+Tocá tu nombre, abajo a la izquierda en el menú. Se abre una ventana grande con tu cuenta. Es la misma para todos, trabajes en un sector o en varios.
+
+A la izquierda están tus datos:
+
+- tu foto, tu nombre y tu email. Tocá la foto para cambiarla;
+- **Firmás desde:** la repartición con la que firmás;
+- **Tu sello**, si tenés uno asignado;
+- **Revisores de mi firma**, con el botón **Gestionar revisores de firma** (ver [Revisor de firma](../documentos/revisor-de-firma.md));
+- **Cerrar sesión**. GDI te pide que confirmes.
+
+Lo que ves a la derecha depende de tus sectores:
+
+| Trabajás en | Qué ves a la derecha |
+|-------------|----------------------|
+| **Un solo sector** | El panel **Revisores de firma** |
+| **Dos sectores o más** | **¿Qué sectores querés ver?** Tildás los sectores y tocás **Aplicar**. Para pasar a los revisores, tocá **Gestionar revisores de firma**. Para volver, tocá **Elegir sectores** |
+
+!!! info "Qué cambia al elegir sectores"
+    Ves solo lo de los sectores tildados en Inicio, Documentos, Expedientes, Legajos y CCOO. No cambian los buscadores, tus memos ni **A mi firma**. Firmás siempre con tu sector principal.
+
+---
+
 ## Cómo se comporta la pantalla
 
 | Comportamiento | Detalle |

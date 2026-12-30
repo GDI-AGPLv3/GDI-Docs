@@ -62,7 +62,7 @@ Sin **todo** lo de la tabla 1.1 la instalación no termina. Juntalo antes de toc
 | 4 | **Servidor Linux** | el municipio | ver 1.3 | — |
 | 5 | **Dominio con 7 registros DNS** tipo A → `<IP>` | el municipio | ver 1.4 | sin HTTPS no hay login |
 | 6 | **Tenant de Auth0** | el municipio (cuenta gratis) | el login de todas las personas | **no hay alternativa**: ver 1.2 |
-| 7 | **Salida a internet** del servidor | la red del municipio | ver 1.5 | la licencia no se activa ni se renueva |
+| 7 | **Salida a internet** del servidor, **siempre**; hoy directa (por el proxy del municipio, todavía no: ver 1.5) | la red del municipio | ver 1.5 | no se instala: sin licencia, sin login, sin sello de tiempo en las firmas |
 | 8 | **Un mail de administrador** | el municipio | entra al Panel (`PANEL_ADMIN_EMAILS`) | nadie puede crear municipios |
 
 > **No confundas el código con el número de licencia.** El código tiene tres grupos de 4
@@ -94,7 +94,22 @@ proveedor soportado hoy (Keycloak dentro del compose está planificado).
 
 El puerto 81 (panel del proxy) **no** se abre: escucha solo en `localhost` a propósito.
 
+**Los puertos se abren en dos capas.** Las dos tienen que dejar pasar el 80 y el 443:
+1. **El firewall del proveedor de nube.** Se configura en su consola (según el proveedor se llama «security list», «security group» o «reglas de firewall»).
+2. **El firewall del sistema operativo**, dentro del servidor. En algunas nubes, la imagen de
+   Ubuntu ya trae reglas `REJECT` que cierran todo menos el 22. Se
+   arregla en el [paso 2](#2-preparar-el-servidor), antes de instalar Docker.
+
+Abrir solo una de las dos no alcanza. Ejemplo: la Municipalidad del Futuro abre el 80 y el 443
+en la consola de la nube, pero la imagen trae el `REJECT`; Let's Encrypt no llega al 80 y el
+paso 8 falla sin decir por qué.
+
 ### 1.4. Los 7 registros DNS
+
+**Los DNS los carga una persona, no el instalador.** Si los maneja otra área del municipio o
+tu proveedor de DNS y vos no tenés acceso
+directo, pedilos **con anticipación**, apenas tengas la IP. Es lo único que frena la
+instalación: todo lo demás lo hace quien instala.
 
 Todos tipo **A**, apuntando a `<IP>`, cargados **antes** del paso 8:
 
@@ -110,22 +125,57 @@ Todos tipo **A**, apuntando a `<IP>`, cargados **antes** del paso 8:
 
 **CHECK** (desde cualquier máquina): `dig +short gdi.<BASE>` y los otros seis devuelven `<IP>`.
 
-### 1.5. Salida a internet (HTTPS, puerto 443)
+### 1.5. Salida a internet (OBLIGATORIA)
 
-| Destino | Para qué | Cuándo |
-|---|---|---|
-| `ghcr.io` y `pkg-containers.githubusercontent.com` | instalador e imágenes de GDI | al instalar y actualizar |
-| `registry-1.docker.io` | proxy, Valkey (la caché) y el antivirus (ClamAV) | al instalar y actualizar |
-| `database.clamav.net` | lista de virus del antivirus (la baja freshclam) | **siempre** (cada 4 h) |
-| `download.docker.com`, `get.docker.com` | instalar Docker | una vez |
-| `license.gdilatam.com` | activar y **renovar** la licencia (cada semana) | **siempre** |
-| `acronimos.gdilatam.com` | registro central de siglas (no puede haber dos municipios con la misma) | al crear municipios |
-| `<AUTH0_DOMAIN>` | validar logins y dar de alta usuarios | **siempre** |
-| `acme-v02.api.letsencrypt.org` | certificados HTTPS | al instalar y en cada renovación (~60 días) |
-| `openrouter.ai` | IA (si se usa) | siempre |
-| el servidor SMTP del municipio | mails (si se usa) | siempre |
+**El servidor tiene que tener salida a internet siempre, no solo al instalar.** Es un requisito
+de instalación, no una opción: sin salida no se instala. Hoy tiene que ser directa: la salida
+por el proxy del municipio todavía no está soportada (ver «Con proxy», abajo). **No existe modo
+sin conexión.**
 
-**No existe modo sin conexión.** La licencia se activa y se renueva solo contra GDI.
+Para qué se usa, en corto:
+- **Instalar y actualizar:** bajar el instalador, las imágenes y Docker.
+- **Licencia:** activarla y renovarla todas las semanas contra GDI. Sin renovación, se vence.
+- **Login:** cada persona entra por Auth0; el servidor valida contra él y da de alta usuarios.
+- **Firmas:** el sello de tiempo de cada documento firmado viene de una autoridad de sello de tiempo de afuera.
+- **Certificados HTTPS:** se emiten y se renuevan solos contra Let's Encrypt.
+- **Antivirus**: baja la lista de virus cada 4 horas.
+- **Mails, IA, copias de seguridad y monitoreo:** si se usan.
+
+Puerto de salida **443 (HTTPS)**, salvo donde la tabla dice otro.
+
+| Destino | Para qué | Cuándo | Dónde se ve |
+|---|---|---|---|
+| `ghcr.io` y `pkg-containers.githubusercontent.com` | instalador e imágenes de GDI | al instalar y actualizar | `docker login ghcr.io` (paso de instalación) |
+| `registry-1.docker.io`, `auth.docker.io` y `production.cloudflare.docker.com` (Docker Hub) | imágenes públicas: `valkey/valkey` (la caché), `clamav/clamav` (el antivirus), `tecnativa/docker-socket-proxy`, `willfarrell/autoheal` y, según lo que se instale, `postgres`, `python`, `grafana/alloy` y `edoburu/pgbouncer`. El proxy **no** sale de acá: sale de `ghcr.io` | al instalar y actualizar | `image:` sin `ghcr.io` en los `docker-compose*.yml` |
+| `download.docker.com`, `get.docker.com` | instalar Docker | una vez | `scripts/instalar-desatendido.sh` |
+| los repositorios de paquetes del sistema operativo (en Ubuntu: `archive.ubuntu.com`, `security.ubuntu.com` o el espejo que traiga la imagen) | instalar `curl`, `jq` e `iptables-persistent` (paso 2), y los parches de seguridad | al instalar y en cada parche | `apt-get` del paso 2 |
+| `license.gdilatam.com` | activar y **renovar** la licencia (cada semana) | **siempre** | `GDI_LICENSE_HEARTBEAT_URL` en `.env.example` |
+| `acronimos.gdilatam.com` | registro central de siglas (no puede haber dos municipios con la misma) | al crear municipios | `docker-compose.premium.yml` |
+| `<AUTH0_DOMAIN>` | validar logins y dar de alta usuarios | **siempre** | `AUTH0_DOMAIN` en `.env.example` |
+| `timestamp.digicert.com` (**puerto 80**, HTTP) | sello de tiempo de las firmas | **siempre** (cada firma) | default de `TSA_URL` en Notary; el compose on-premise no lo cambia. Si el municipio usa otra autoridad, es la que ponga en `TSA_URL` |
+| `acme-v02.api.letsencrypt.org` | certificados HTTPS | al instalar y en cada renovación (~60 días) | proxy (Nginx Proxy Manager) |
+| `database.clamav.net` | lista de virus del antivirus (ClamAV) | **siempre** (cada 4 h) | `scripts/clamav-arranque.sh` |
+| el proveedor de IA que elijas ([sección 5.1](#51-inteligencia-artificial-opcional)): `openrouter.ai`, `api.openai.com` o **ninguno** si usás un modelo propio en tu red | IA: resúmenes, búsqueda inteligente, asistente (si se usa) | siempre | `OPENROUTER_API_KEY`, `IA_PROVEEDOR` e `IA_BASE_URL` en `.env.example` |
+| el servidor SMTP del municipio (puerto **587**, **465** o **25**, según `SMTP_PORT`) | mails (si se usa SMTP) | siempre | `SMTP_*` en `.env.example` |
+| `api.resend.com` | mails (si se usa Resend en vez de SMTP) y avisos de autoheal | siempre | `RESEND_API_KEY` en `docker-compose.yml`; `scripts/autoheal-notify.sh` |
+| `<cuenta>.r2.cloudflarestorage.com` | documentos, **solo** si se elige Cloudflare R2 en vez del almacenamiento local | siempre | `CF_R2_ENDPOINT` en `.env.example` |
+| el S3 de `PITR_S3_ENDPOINT` (Backblaze B2, R2, MinIO, AWS…) | copia de la base minuto a minuto (si `BACKUP_PITR=on`) | siempre (sube cada ~1 min) | `docker-compose.backup.yml` |
+| `hc-ping.com` | aviso de que la copia anduvo (si se completan `HC_PING_PITR_*`) | cada copia | `.env.example` |
+| la URL de `AUTOHEAL_WEBHOOK_URL` | aviso a Slack, Mattermost, ntfy… (si se completa) | cuando hay reinicios | `.env.example` |
+| las URL de `MONITOREO_PROM_URL` y `MONITOREO_LOKI_URL` (Grafana Cloud) | métricas y logs (solo con el monitoreo prendido) | siempre | `docker-compose.monitoreo.yml` |
+| la plataforma TAD del municipio (webhooks) | avisos a TAD | si se usa, **a confirmar** | sale directo: no usa proxy |
+
+**Las PCs que firman con token** (no el servidor) tienen que llegar a `firmadorgdi.gdilatam.com`:
+de ahí bajan el firmador.
+
+**Con proxy del municipio: todavía no soportado. Avisá a GDI Latam antes de instalar.** Hoy no
+funciona: Docker necesita su propia configuración de proxy, el compose no pasa
+`HTTP_PROXY`, `HTTPS_PROXY` ni `NO_PROXY` a los contenedores, y las pantallas (Node) ignoran esas
+variables. Sin eso no entra nadie. Mientras tanto, la salida tiene que ser directa.
+
+**CHECK** (desde el servidor): `curl -sI https://license.gdilatam.com | head -1` y
+`curl -sI http://timestamp.digicert.com | head -1` responden (cualquier código HTTP; un timeout o
+`Could not resolve host` es que no hay salida).
 
 **Antivirus:** el servidor necesita salida a internet para bajar la lista de virus, directa o por el proxy del municipio. Si sale por un proxy, cargá `CLAMAV_HTTP_PROXY_SERVER` y `CLAMAV_HTTP_PROXY_PORT` en el `.env` (y `CLAMAV_HTTP_PROXY_USERNAME` / `CLAMAV_HTTP_PROXY_PASSWORD` si pide usuario). Con una lista de más de 3 días el antivirus sigue revisando, pero queda el aviso `antivirus.firmas_viejas` en el log de `pdfcomposer`.
 
@@ -134,13 +184,47 @@ Todos tipo **A**, apuntando a `<IP>`, cargados **antes** del paso 8:
 | Qué | Sin esto… |
 |---|---|
 | **Correo**: SMTP del municipio o cuenta de Resend | no salen mails: el enlace de activación de cada usuario aparece en pantalla y hay que pasarlo a mano. Las alertas del sistema quedan solo en los logs |
-| **Clave de OpenRouter** (`sk-or-…`) | la IA no responde (resúmenes, búsqueda inteligente, asistente) |
+| **Un proveedor de IA**: una clave de OpenRouter o de OpenAI, o un modelo propio en tu red ([sección 5.1](#51-inteligencia-artificial-opcional)) | la IA no responde (resúmenes, búsqueda inteligente, asistente). En cada documento, el panel «Resumen del documento» dice *«La IA no está configurada en este servidor.»* |
 | **Certificado de firma del municipio** (`.p12`) | se firma con un certificado **autofirmado** que el sistema genera solo: sirve para probar, **no tiene validez legal** ([paso 10](#10-certificado-de-firma)) |
 | **Credenciales propias de Google** (Google Cloud) | para login con Google en producción: Auth0 trae claves de desarrollo que no son para producción |
 
 ---
 
 ## 2. Preparar el servidor
+
+**Primero, el firewall del sistema operativo** (capa 2 de [1.3](#13-el-servidor)). Mirá si la
+imagen trae reglas `REJECT`:
+
+```bash
+sudo iptables -L INPUT -n --line-numbers
+```
+
+Si aparece una línea `REJECT` (en las imágenes que lo traen suele estar en la posición 5 o 6), abrí el 80 y el 443
+**antes** de esa línea y guardá las reglas para que sobrevivan un reinicio:
+
+```bash
+sudo iptables -I INPUT 5 -p tcp --dport 80 -j ACCEPT
+sudo iptables -I INPUT 5 -p tcp --dport 443 -j ACCEPT
+sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y iptables-persistent
+sudo netfilter-persistent save
+```
+
+El `5` es la posición: va antes del `REJECT`. Si en tu imagen el `REJECT` está en otra posición,
+usá ese número.
+
+El `DEBIAN_FRONTEND=noninteractive` evita que la instalación pregunte si guardar las reglas.
+Las guarda el `netfilter-persistent save` de la línea siguiente.
+
+**Por qué antes de Docker:** Docker agrega sus propias reglas al firewall al instalarse, y en
+`iptables` el orden importa (gana la primera regla que coincide). Si abrís los puertos después,
+el `netfilter-persistent save` guarda también las reglas de Docker y una regla mal ubicada puede
+dejar el 80 cerrado. Además, guardar después de Docker deja en `rules.v4` las cadenas `DOCKER` y
+su NAT de ese momento. Al reiniciar, esas reglas viejas vuelven aunque los contenedores hayan cambiado.
+
+**CHECK:** `sudo iptables -L INPUT -n --line-numbers` muestra los `ACCEPT` del 80 y el 443
+**arriba** del `REJECT`. Si la imagen no trae `REJECT`, no hay nada que hacer en esta capa.
+
+Después, Docker:
 
 ```bash
 sudo apt-get update && sudo apt-get install -y curl jq
@@ -231,19 +315,24 @@ Crear una cuenta en [auth0.com](https://auth0.com) y un tenant. Su dominio (por 
 Las **Logout URLs** importan: si no coinciden, nadie puede cerrar sesión.
 
 #### Duración de la sesión (recomendado)
-GDI saca a la persona después de **48 h sin uso** y, sí o sí, a los **10 días** de haber entrado.
-Con los valores de fábrica, Auth0 recuerda el ingreso hasta 30 días: cuando GDI te saca, volvés a
-entrar sin escribir la clave. Para que el reingreso pida la clave, Auth0 tiene que durar lo mismo que GDI:
+GDI saca a la persona después de **3 días sin uso** y, sí o sí, a los **30 días** de haber entrado.
+Auth0 tiene que tener los mismos números. Si dura menos, la sesión se corta antes de lo que GDI
+permite. Si dura más, cuando GDI te saca volvés a entrar sin escribir la clave.
 
-- *Settings → Advanced → Login Session Management:* **Inactivity timeout** = 48 h (2.880 minutos)
-  y **Require log in after** = 240 h (14.400 minutos), o sea 10 días.
+- *Settings → Advanced → Login Session Management:* **Inactivity timeout** = 72 h (4.320 minutos,
+  `idle_session_lifetime`) y **Require log in after** = 720 h (43.200 minutos, `session_lifetime`),
+  o sea 30 días. Son los valores de fábrica de Auth0: si nunca los cambiaste, ya están bien.
 - En `GDI Frontend` y `GDI BackOffice`, abrí *Settings → Refresh Token Expiration*:
-  - **Set Maximum Refresh Token Lifetime: ON**, 867.600 segundos (10 días y 1 hora).
-  - **Set Idle Refresh Token Lifetime: ON**, 259.200 segundos (72 h).
+  - **Set Maximum Refresh Token Lifetime: ON**, 2.595.600 segundos (30 días y 1 hora).
+  - **Set Idle Refresh Token Lifetime: ON**, 345.600 segundos (96 h: los 3 días sin uso y 24 h de
+    margen entre una renovación y el último uso).
   - **Refresh Token Rotation: OFF**.
   - El Panel y el asistente (MCP) no se tocan.
 
-Si no se cambia nada, GDI funciona igual. La única diferencia es que el reingreso entra sin pedir la clave.
+> **Si instalaste con una versión anterior (48 h / 10 días)**, actualizá estos números en Auth0 al
+> instalar esta versión: si no, la sesión se corta a los 10 días aunque GDI permita 30.
+
+En una instalación nueva, si no se cambia nada, GDI funciona igual. La única diferencia es que el reingreso puede entrar sin pedir la clave.
 
 ### 4.4. Conexiones en las tres aplicaciones
 En **cada una** de las tres: pestaña **Connections** → activar **Username-Password-Authentication**
@@ -432,8 +521,9 @@ ALERT_TO_EMAIL=sistemas@<BASE>
 # Licencia (sección 1.1, punto 2)
 GDI_ACTIVATION_CODE=GDI-XXXX-XXXX-XXXX        # 🔐
 
-# IA: la clave de OpenRouter, o VACÍO si no se usa IA (no dejes el ejemplo sk-or-xxx)
-OPENROUTER_API_KEY=                           # 🔐
+# 🔐 IA (sección 5.1): la clave de OpenRouter, o VACÍO si no se usa IA o si se usa otro proveedor.
+# En una variable vacía el comentario va en la línea de arriba, nunca al lado.
+OPENROUTER_API_KEY=
 ```
 
 Las variables de almacenamiento parecen redundantes y no lo son. El backend firma los enlaces de
@@ -473,6 +563,89 @@ stat -c %u license                                 # → 999
 ```
 
 Si el segundo da más de 0: `sed -i 's/\r$//' .env`.
+
+### 5.1. Inteligencia artificial (opcional)
+
+El proveedor de IA lo elegís, lo contratás y lo pagás vos. GDI funciona entero sin IA: solo faltan
+los resúmenes, la búsqueda inteligente y el asistente. Hay 3 formas de conectarla:
+
+| Forma | Qué completar en el `.env` | A dónde van los documentos |
+|---|---|---|
+| **A. OpenRouter** (lo más simple) | `OPENROUTER_API_KEY` 🔐 | a `openrouter.ai`, solo a servidores que no guardan los datos |
+| **B. OpenAI directo** | `IA_PROVEEDOR=openai` e `IA_API_KEY` 🔐 | a `api.openai.com` |
+| **C. Un modelo propio** (vLLM, Ollama o cualquier servidor que hable como OpenAI) | `IA_PROVEEDOR=compatible`, `IA_BASE_URL`, `AGENTELANG_MODEL`, `IA_EMBEDDINGS_MODEL` e `IA_PRECIOS=0` | **no salen de tu red** |
+
+Claude (Anthropic) directo llega en una próxima versión. Hoy se usa por la forma A.
+
+Reglas que conviene saber:
+
+- Si `IA_PROVEEDOR` tiene un valor, manda sobre `OPENROUTER_API_KEY`.
+- Con la forma C mal cargada (sin dirección o sin modelo) la IA queda **apagada con un aviso**.
+  Nunca usa OpenRouter «por las dudas», aunque la clave esté cargada.
+- La dirección del proveedor solo se cambia en el `.env` del servidor. No hay pantalla para eso.
+
+**Ejemplo de la forma C** (la Municipalidad del Futuro, con el modelo en otro servidor de su red):
+
+```bash
+IA_PROVEEDOR=compatible
+IA_BASE_URL=http://ia.mundev.local:8000/v1
+# 🔐 Vacío si tu servidor no pide clave. La de OpenRouter también queda vacía.
+IA_API_KEY=
+OPENROUTER_API_KEY=
+AGENTELANG_MODEL=<el modelo de texto>
+AGENTELANG_MODEL_TRANSCRIPTION=<un modelo que lea imágenes>
+IA_EMBEDDINGS_MODEL=<el modelo de búsqueda>
+IA_PRECIOS=0
+```
+
+**`localhost` no es tu servidor.** GDI corre adentro de contenedores, y ahí `localhost` y
+`127.0.0.1` son el contenedor mismo. En `IA_BASE_URL` poné el nombre o la IP de la máquina donde
+corre el modelo, aunque sea esta misma. El instalador corta si ve `localhost`.
+
+**Lo que tu modelo tiene que saber hacer:**
+
+1. **Texto con herramientas y respuestas en JSON.** El chat del expediente usa herramientas. Va en
+   `AGENTELANG_MODEL`.
+2. **Leer imágenes**, para los PDF escaneados. Va en `AGENTELANG_MODEL_TRANSCRIPTION` (puede ser el
+   mismo modelo). Sin él, los PDF con texto se procesan igual y los escaneados quedan en espera
+   (no se pierden): se leen solos cuando se carga el modelo y se reinicia el servicio.
+3. **Búsqueda:** un modelo que devuelva vectores de **768 números**, que sirva **recortado a 256**
+   (el índice de GDI usa los primeros 256) y que ande bien en castellano. Va en
+   `IA_EMBEDDINGS_MODEL`. Si devuelve otro largo, GDI lo rechaza y lo avisa. Sin modelo de
+   búsqueda, la búsqueda inteligente queda apagada y se busca por texto.
+
+**No cambies el modelo de búsqueda con documentos ya cargados.** Los vectores de dos modelos no se
+pueden comparar. Si lo cambiás, en cada municipio que ya tenía documentos la búsqueda por
+significado se frena (sigue la búsqueda por texto) y no se indexa nada nuevo, hasta que vuelvas al
+modelo anterior. Los documentos no se pierden.
+
+**El tope de gasto.** Cada municipio tiene un tope diario de IA, en dólares. GDI necesita saber
+cuánto cuesta tu modelo: `IA_PRECIOS=0` si no pagás por uso, o
+`IA_PRECIOS=modelo=entrada/salida;otro=entrada/salida` (dólares por millón de tokens). Si un modelo
+no tiene precio, GDI lo cuenta al precio más alto y el tope frena la IA enseguida; el aviso en el
+registro nombra la variable.
+
+**Si tu modelo es lento**, hay 4 valores para darle más tiempo (vacío = el valor por defecto):
+`TRANSCRIPTION_TIMEOUT_PER_PAGE` (segundos por página escaneada, 90),
+`TRANSCRIPTION_MAX_PARALLEL_PAGES` (páginas a la vez, 5), `AI_WORKER_CONCURRENCY` (documentos a la
+vez, 8) y `EMBED_BUDGET_SECONDS` (segundos que el buscador espera a la IA antes de buscar solo por
+texto, 3.0).
+
+**Si la búsqueda va a otro servidor** que el texto, completá `IA_EMBEDDINGS_PROVEEDOR`,
+`IA_EMBEDDINGS_BASE_URL` y, si pide clave, `IA_EMBEDDINGS_API_KEY` 🔐. La clave del texto nunca se
+le manda a otro servidor.
+
+**Sin cifrar.** `http://` se acepta dentro de tu red. Si la dirección es de internet, usá
+`https://`: GDI avisa en el registro cuando ve `http://` hacia un servidor que no es de la red interna.
+
+**CHECK** (después de levantar GDI, [paso 7](#7-levantar-gdi)):
+
+```bash
+gdi logs agentelang | grep -E 'FALTA|IA: proveedor'   # → sin líneas [FALTA]
+```
+
+Una línea `[FALTA]` dice qué variable cargar. Una clave o un modelo mal escritos no arruinan
+documentos: la IA queda en pausa y retoma sola cuando lo corregís y reiniciás.
 
 ---
 
@@ -1167,7 +1340,7 @@ Un servidor perdido se recupera con **cinco** cosas:
 cd /opt/gdi && mkdir -p -m 700 backups && FECHA=$(date +%F)
 gdi exec -T postgres pg_dump -U postgres railway -Fc > backups/gdi-$FECHA.dump
 gdi stop storage     # unos segundos: que no entre un documento a medio guardar
-docker run --rm -v gdi_storage_data:/srv:ro -v /opt/gdi/backups:/backup valkey/valkey:8.1.11-alpine tar czf /backup/documentos-$FECHA.tar.gz -C /srv .
+docker run --rm -v gdi_storage_data:/srv:ro -v /opt/gdi/backups:/backup valkey/valkey:8.1.13-alpine tar czf /backup/documentos-$FECHA.tar.gz -C /srv .
 gdi start storage
 # sudo: license/registro.token es del usuario del BackOffice (uid 999) y solo él lo puede leer
 sudo tar czf backups/config-$FECHA.tar.gz .env license/ $( [ -f npm-admin.txt ] && echo npm-admin.txt ) \

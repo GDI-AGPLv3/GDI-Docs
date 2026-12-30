@@ -85,6 +85,9 @@ Los rangos definen la jerarquía de la organización. Cada rango tiene un sello 
 !!! info "Relación Rango - Tipo de Documento"
     Algunos tipos de documento requieren un rango mínimo para poder ser numerados. Por ejemplo, un **Decreto** solo puede ser numerado por un funcionario con rango de **Intendente** (Nivel 1). Esta restricción se configura en [Tipos de Documentos](tipos-de-documentos.md) > Restricción por Rango.
 
+!!! warning "No puede haber dos rangos con el mismo nivel"
+    Si creás o editás un rango con un nivel que ya está usado, el BackOffice no lo guarda y avisa cuál lo tiene. Por ejemplo: *«Ya existe un rango con el nivel 2 (Secretario)»*. Elegí otro nivel o cambiá primero el del rango que lo ocupa.
+
 ### Acciones por rango
 
 | Acción | Descripción |

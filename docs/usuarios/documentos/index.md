@@ -21,6 +21,9 @@ Arriba del listado hay 4 solapas. Cada una tiene un ícono y su nombre, estés e
 | **Compartidos conmigo** | Dos personas | Los documentos que otra persona te compartió para que los edites |
 | **Documentos de mi sector** | Papeles apilados | Los documentos de otros usuarios de tus sectores (el principal y los adicionales), en proceso de firma o firmados |
 
+!!! info "Notas y memos en «Documentos de mi sector»"
+    Las **notas** de tu sector aparecen en esta solapa. Los **memos** no: un memo lo ven solo las personas involucradas. Ver [Quién ve un memo](../memos/index.md#quien-ve-un-memo).
+
 ### Punto rojo
 
 Un **punto rojo** (sin número) arriba del ícono avisa que hay algo para mirar:
@@ -42,15 +45,37 @@ Ejemplo: en la Municipalidad del Futuro, Juana Pérez le comparte a Carlos Góme
 !!! info "Los documentos que arma el sistema no aparecen acá"
     La carátula, el pase y el documento de cierre (`CIEX`) los genera el sistema solo. No aparecen en **Mis Documentos**, ni en **Documentos mi sector**, ni en **A mi firma**, aunque salgan a tu nombre. Los encontrás en el expediente, en **Docs Oficiales**.
 
-### Filtros adicionales
+### Filtros
 
-En la parte superior derecha del listado se encuentran tres selectores:
+Los filtros están **dentro del buscador**, en el botón de la punta derecha. Funcionan igual en Documentos, [Expedientes](../expedientes/index.md#filtros), [CCOO](../memos/index.md#busqueda-y-filtros) y [Legajos](../legajos/index.md#filtros).
 
-| Filtro | Opciones | Descripción |
-|--------|----------|-------------|
-| **Estado** | Todos, En edición, En proceso de firma, Firmado, Rechazado | Filtrar documentos por su estado actual |
-| **Fecha** | Todos, Hoy, Esta semana, Este mes | Filtrar por rango de fecha de última modificación |
-| **Tipo** | Todos, IF, NOTA, DICTA, etc. | Filtrar por tipo de documento |
+1. Tocá el botón de filtros, a la derecha del buscador. Se abre un panel.
+2. Elegí una opción en cada filtro que necesites. La lista cambia sola.
+3. Para sacar todos los filtros, tocá **Limpiar filtros**, abajo en el panel.
+
+Cuando hay filtros puestos, el botón muestra **cuántos**. Al pasar el mouse por el botón, ves cuáles son. Un filtro sin nada elegido dice **Todos** o **Todas**.
+
+En Documentos hay 3 filtros:
+
+| Filtro | Opciones |
+|--------|----------|
+| **Estado** | Todos, En edición, En proceso de firma, Firmar ahora, Firmado. No está en la solapa **A mi firma** |
+| **Fecha** | Todas, Hoy, Ayer, Esta semana, Este mes |
+| **Tipo** | Todos, o un tipo de documento. Tiene un buscador adentro: escribís la sigla o el nombre |
+
+!!! example "Ejemplo"
+    En la Municipalidad del Futuro, Juana Pérez busca los informes firmados de esta semana. Toca el botón de filtros y elige **Estado: Firmado**, **Fecha: Esta semana** y **Tipo: IF**. El botón muestra un **3**.
+
+### Si la lista no carga
+
+Cuando GDI no puede traer la lista, te lo dice con un aviso y el botón **Reintentar**. Ya no muestra una lista vacía, como si no hubiera nada.
+
+| Aviso | Qué hacer |
+|-------|-----------|
+| *«Hiciste muchos pedidos seguidos. Esperá unos segundos y volvé a intentar.»* | Esperá unos segundos y tocá **Reintentar** |
+| *«No se pudo cargar la lista. Probá de nuevo en unos segundos.»* | Tocá **Reintentar**. Si sigue, avisale al administrador del municipio |
+
+Pasa lo mismo en Expedientes, el Archivo, CCOO, Legajos y el buscador para vincular documentos. También en el celular.
 
 ### Tarjetas del listado
 
@@ -77,7 +102,7 @@ Cada documento se muestra como una tarjeta de dos filas.
 
 ### Buscador
 
-En la parte superior central hay un campo de búsqueda con placeholder *"Que estás buscando?"*. Permite buscar por **referencia o número**. No busca dentro del cuerpo del documento: para eso está la [búsqueda inteligente](../busqueda/buscador-general.md) del Home.
+En la parte superior central hay un campo de búsqueda con el texto *"Buscá por número o referencia"*. Permite buscar por **referencia o número**. No busca dentro del cuerpo del documento: para eso está la [búsqueda inteligente](../busqueda/buscador-general.md) del Home.
 
 ### Botón Crear
 

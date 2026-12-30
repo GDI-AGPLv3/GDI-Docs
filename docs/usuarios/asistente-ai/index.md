@@ -68,7 +68,12 @@ Ejemplos de preguntas que se pueden hacer:
     No. El asistente es de **solo lectura**. Puede consultar información, generar resúmenes y responder preguntas, pero no puede crear, editar ni firmar documentos.
 
 ??? question "De dónde saca la información el asistente?"
-    De los **resúmenes de los documentos** vinculados al expediente y del **historial de movimientos** (pases, asignaciones, acciones). Con eso arma el resumen automático y responde tus preguntas.
+    De los **documentos vinculados** al expediente (los de la pestaña Documentos) y del **historial de movimientos** (pases, asignaciones, acciones). Con eso arma el resumen automático y responde tus preguntas.
+
+??? question "¿Qué documentos del expediente puede leer?"
+    Todos los vinculados que vos podés ver, también los que entraron por una **propuesta**. Un documento que todavía no tiene resumen igual lo puede leer.
+
+    No lee los documentos **reservados**, los **desvinculados** ni las propuestas que todavía no están firmadas.
 
 ??? question "Pregunte por un documento recién creado y no aparece su contenido"
     Cuando un documento se acaba de crear, su contenido puede tardar un momento en quedar indexado para el asistente. En ese caso el asistente lo aclara. Si esperás unos instantes y volvés a preguntar, ya debería poder leerlo.

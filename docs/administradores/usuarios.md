@@ -49,11 +49,18 @@ Al presionar **Nuevo usuario** se abre un **modal** con el formulario de creaci�
 
 | Campo | Descripción |
 |-------|-------------|
-| **Email** | Correo electrónico del usuario (ej: `usuario@municipio.gob.ar`) |
-| **Nombre completo** | Nombre y apellido |
+| **Email** | Correo electrónico del usuario (ej: `usuario@municipio.gob.ar`). Sin tildes ni eñes (ver abajo) |
+| **Nombre completo** | Nombre y apellido. Es el nombre con el que la persona firma |
 | **Sello** | Sello de firma a asignar (obligatorio) |
 | **Método de acceso** | Como va a iniciar sesión el usuario (ver abajo) |
 | **Sector** | Sector principal al que se asigna |
+
+!!! warning "El email va sin tildes ni eñes"
+    Una casilla con tilde o eñe no recibe correo: la invitación no llegaría nunca. Por eso el BackOffice avisa antes de guardar: *«El email no puede llevar tildes, eñes ni otros caracteres especiales (revisá: ñ)»*, y nombra la letra a revisar.
+
+    El aviso sale en el alta, al cambiar el email de un usuario y en la carga por planilla. En la planilla se separa solo la línea con el problema; las demás se cargan.
+
+    GDI no corrige el email solo: `peña@…` sin la eñe puede ser la casilla de otra persona. Pedile a la persona su dirección exacta.
 
 El modal es ancho. **Repartición · Sector principal** ocupa una fila entera, así se lee completo. El **DNI** va al lado del **Sello de firma**.
 
@@ -156,7 +163,7 @@ Al hacer clic en un usuario se muestra su ficha completa:
 
 | Campo | Descripción |
 |-------|-------------|
-| **Nombre completo** | Nombre y apellido del usuario |
+| **Nombre completo** | Nombre y apellido del usuario. Es el nombre que sale en la firma. Se cambia solo acá, en el BackOffice: la persona no lo puede cambiar por su cuenta |
 | **Email** | Correo electrónico institucional |
 | **Método de acceso** | Como inicia sesión: `Email y Contrasena`, `Google`, `Microsoft` o `Pendiente activacion` si todavía no activo su cuenta |
 | **Sector** | Sector principal asignado (ej: *Tesorería # PRIV*) |

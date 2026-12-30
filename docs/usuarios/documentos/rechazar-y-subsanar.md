@@ -115,7 +115,7 @@ Para corregir un documento importado rechazado:
 4. Hacer click en **"Previsualizar"** y comenzar el proceso de firma de nuevo.
 
 !!! note "Caso poco común: el documento vuelve sin PDF"
-    Si GDI no encuentra una copia del PDF sin firmas, el documento rechazado vuelve sin PDF. En ese caso, hay que importar el archivo de nuevo.
+    Si GDI no encuentra una copia del PDF sin firmas, el documento rechazado vuelve sin PDF. Al rechazarlo, la pantalla avisa: *«El documento volvió sin PDF. Quien lo preparó tiene que subirlo de nuevo con «Reemplazar PDF».»* Quien preparó el documento lo abre, toca **"Reemplazar PDF"** y sube el archivo otra vez.
 
 ---
 

@@ -18,8 +18,8 @@ La revisión **no es una firma**. No sale en el PDF, no lleva sello y no usa cer
 
 Los revisores los elegís vos, en tu cuenta. El administrador no los carga.
 
-1. Tocá tu nombre, abajo a la izquierda. Se abre tu perfil.
-2. En la tarjeta **Revisores de mi firma**, tocá **Gestionar revisores de firma**. A la derecha se abre el panel **Revisores de firma**.
+1. Tocá tu nombre, abajo a la izquierda. Se abre la ventana [**Tu cuenta**](../inicio/index.md#tu-cuenta).
+2. En la tarjeta **Revisores de mi firma**, tocá **Gestionar revisores de firma**. A la derecha se abre el panel **Revisores de firma**. Si trabajás en un solo sector, el panel ya está abierto.
 3. En **Sumar un revisor**, buscá a la persona por su nombre y tocá **Agregar**. Podés elegir **hasta 5**.
 4. Los cambios se guardan solos. Tocá **Listo** para cerrar.
 
