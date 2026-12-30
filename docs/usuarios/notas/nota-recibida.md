@@ -40,7 +40,7 @@ El área central muestra el documento PDF con los mismos elementos que en la vis
 |----------|-------------|
 | **Membrete** | Encabezado oficial con el tipo "NOTA - Nota" |
 | **Referencia** | Título descriptivo de la nota (ej: *Observación rendiciones pendientes áreas*) |
-| **Recuadro de destinatarios** | Bloque con los sectores destinatarios en modalidad PARA y CC |
+| **Recuadro de destinatarios** | Bloque con los sectores destinatarios en modalidad PARA y CC. Cada uno con la repartición, el sector y la sigla completa (ej: *Secretaría de Cultura, Sector TEATRO (CULTU#TEATRO)*) |
 | **Cuerpo** | Contenido completo de la nota |
 | **Firma** | Nombre, cargo y sector del firmante (ej: *PATRICIA GARCIA / Director / Contabilidad*) |
 
@@ -63,7 +63,7 @@ El botón **"Archivar"** se encuentra en la esquina superior derecha de la panta
 
 ## Panel lateral
 
-A la derecha del PDF se encuentra el panel lateral con dos secciones.
+A la derecha del PDF se encuentra el panel lateral con dos secciones. Si la nota está vinculada a un expediente, se suma una tercera: **Vinculada a expediente**.
 
 ### Destinatarios
 
@@ -77,6 +77,13 @@ Muestra los sectores a los que fue dirigida la nota, agrupados por modalidad:
 ### Resumen IA
 
 Tarjeta violeta con un resumen automático del contenido de la nota, generado por inteligencia artificial. Ofrece una visión rápida del contenido sin necesidad de leer el PDF completo.
+
+### Vinculada a expediente
+
+Si la nota está vinculada a un expediente, la caja **«Vinculada a expediente»** muestra su número. El número es un enlace: lo tocás y abrís el expediente. Es la misma caja que ves cuando abrís la nota desde **Documentos**.
+
+- Si alguien propuso vincularla a un expediente y la propuesta todavía no se aceptó, ese expediente va en otra caja: **«Propuesto para vincular a:»**.
+- Un expediente [reservado](../expedientes/reservados.md) solo aparece si tenés permiso para verlo.
 
 ---
 
