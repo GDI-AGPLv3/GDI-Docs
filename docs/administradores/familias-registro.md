@@ -152,6 +152,8 @@ Cada familia define un esquema de datos: los campos que va a tener cada legajo c
 | **boolean** | Casilla de verificación (si/no) | Tiene plano aprobado, Requiere inspección |
 | **file** | Archivo adjunto | Plano aprobado, Foto del frente, Certificado escaneado |
 
+Un campo `text` admite hasta **1.000 caracteres** y uno `textarea`, hasta **5.000**. Son los mismos largos que en los formularios FFCC y en los datos del trámite.
+
 !!! tip "Campo tipo select"
     Para campos de tipo `select`, se configura la lista de opciones disponibles. Por ejemplo, para un campo "Estado de obra" las opciones podrían ser: *En curso*, *Finalizada*, *Paralizada*, *Demolición*.
 

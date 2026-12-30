@@ -33,9 +33,19 @@ En lugar del editor de texto, el panel central muestra los campos del tipo. Cada
 | **Fecha** | Selector de fecha (día / mes / año) |
 | **Selección (lista)** | Desplegable con opciones predefinidas |
 | **Sí / No** | Casilla de verificación |
-| **Documento adjunto** | Carga de un archivo |
+| **Documento adjunto** | Botón para elegir un documento oficial ya firmado |
 
 Los campos marcados con asterisco (**\***) son **obligatorios**: hay que completarlos antes de poder firmar.
+
+### Cuánto se puede escribir
+
+| Tipo de campo | Largo máximo |
+|---------------|--------------|
+| **Texto corto** | 1.000 caracteres |
+| **Texto largo** | 5.000 caracteres |
+| **Email** | 64 caracteres |
+
+El administrador puede fijar un largo menor en cada campo. Al llegar al tope, el campo no deja escribir más. Los mismos largos valen en los [datos del trámite](../expedientes/atributos.md#datos-del-tramite) y en los [legajos](../legajos/crear-legajo.md).
 
 ### Grupos que se repiten
 
@@ -87,6 +97,12 @@ Persona 2   Apellido y nombre [Gómez, Carlos]  DNI [30222222]           ✕
 Al previsualizar o firmar, el sistema genera el PDF oficial con el membrete del organismo y una **tabla de campos y valores**: cada fila muestra la etiqueta del campo y el valor cargado.
 
 ![PDF generado de un documento FFCC](../capturas/documento-ffcc-pdf.png)
+
+Si un campo cita un documento oficial, salen su **número y su referencia**. Por ejemplo:
+
+> **Informe técnico:** IF-2026-00000123-MUNDEV-DOBRAS — Relevamiento de veredas
+
+Si no podés ver ese documento, en su lugar sale `-- N/A --`. Los formularios que ya estaban firmados no cambian.
 
 Si el formulario tiene un grupo y el tipo no tiene plantilla, cada bloque sale con su título y debajo sus campos:
 

@@ -77,7 +77,12 @@ Cuando el documento ya tiene un PDF, el panel central muestra el visor. Arriba a
 
 Para dejar el PDF anterior sin cambios, hacer click en **"Cancelar"**.
 
+Mientras el PDF sube, el botón dice *"Subiendo PDF…"* y no se puede tocar. Esperá a que termine: la vista previa se abre sola.
+
 El PDF se puede reemplazar mientras el documento está en edición o rechazado.
+
+!!! warning "Si ya lo enviaste a firmar, el PDF no se cambia"
+    Desde que el documento se envía a firmar, GDI no deja reemplazar el PDF. Así, lo que se firma es lo que se vio en la vista previa. Si hace falta cambiarlo, rechazá el documento y después reemplazá el PDF. Ver [Rechazar y Subsanar](rechazar-y-subsanar.md#rechazar-un-documento-importado).
 
 !!! note "Un PDF principal por documento"
     Cada documento importado tiene un solo PDF principal. Si el tipo de documento lo permite, se le pueden sumar archivos adjuntos. Ver [Archivos adjuntos](#archivos-adjuntos).
@@ -125,9 +130,15 @@ GDI lista solo estos formatos: **PDF, Word (DOC, DOCX), Excel (XLS, XLSX) e imá
 
 ### PDF con un campo de firma vacío
 
-Algunos programas dejan en el PDF un **campo de firma vacío** (un recuadro para firmar, sin firma). Si ese campo tiene el nombre que usa GDI para sus firmas, GDI **no firma** el PDF: la firma podría quedar invisible en la hoja. La firma da error y el documento no avanza.
+Algunos programas dejan en el PDF un **campo de firma vacío** (un recuadro para firmar, sin firma). Si ese campo tiene el nombre que usa GDI para sus firmas, GDI **no firma** el PDF: la firma podría quedar invisible en la hoja. El documento no avanza.
 
-Si te pasa: rechazá el documento, volvé a exportar el PDF sin campos de firma e importalo de nuevo.
+Al firmar, GDI te avisa: *"Este PDF trae un campo de firma vacío y no se puede firmar"*. Volver a intentar no sirve. Hacé esto:
+
+1. Rechazá el documento y borralo.
+2. Volvé a exportar el PDF, sin campos de firma.
+3. Importalo de nuevo.
+
+Si firmás con token, el aviso puede ser otro y pedirte que vuelvas a intentar. Si se repite con el mismo PDF, revisá si trae un campo de firma vacío.
 
 ---
 
