@@ -77,7 +77,12 @@ Cuando el documento ya tiene un PDF, el panel central muestra el visor. Arriba a
 
 Para dejar el PDF anterior sin cambios, hacer click en **"Cancelar"**.
 
+Mientras el PDF sube, el botón dice *"Subiendo PDF…"* y no se puede tocar. Esperá a que termine: la vista previa se abre sola.
+
 El PDF se puede reemplazar mientras el documento está en edición o rechazado.
+
+!!! warning "Si ya lo enviaste a firmar, el PDF no se cambia"
+    Desde que el documento se envía a firmar, GDI no deja reemplazar el PDF. Así, lo que se firma es lo que se vio en la vista previa. Si hace falta cambiarlo, rechazá el documento y después reemplazá el PDF. Ver [Rechazar y Subsanar](rechazar-y-subsanar.md#rechazar-un-documento-importado).
 
 !!! note "Un PDF principal por documento"
     Cada documento importado tiene un solo PDF principal. Si el tipo de documento lo permite, se le pueden sumar archivos adjuntos. Ver [Archivos adjuntos](#archivos-adjuntos).
@@ -102,6 +107,9 @@ Algunos tipos de documento importado aceptan **archivos adjuntos**: planillas, f
 
 Cada adjunto de la lista tiene un botón para descargarlo y otro para quitarlo.
 
+!!! info "Cada adjunto pasa por el antivirus"
+    Antes de guardarse, cada adjunto se revisa con un antivirus. Si trae un virus, o si es un PDF con clave para abrirlo, no se carga y la pantalla te dice por qué. Ver [Archivos revisados por el antivirus](archivos-revisados.md).
+
 ### Qué pasa con los adjuntos al firmar
 
 Al comenzar el proceso de firma, GDI guarda los adjuntos **dentro del PDF firmado**. Los adjuntos viajan con el documento oficial: no quedan como archivos sueltos.
@@ -125,9 +133,15 @@ GDI lista solo estos formatos: **PDF, Word (DOC, DOCX), Excel (XLS, XLSX) e imá
 
 ### PDF con un campo de firma vacío
 
-Algunos programas dejan en el PDF un **campo de firma vacío** (un recuadro para firmar, sin firma). Si ese campo tiene el nombre que usa GDI para sus firmas, GDI **no firma** el PDF: la firma podría quedar invisible en la hoja. La firma da error y el documento no avanza.
+Algunos programas dejan en el PDF un **campo de firma vacío** (un recuadro para firmar, sin firma). Si ese campo tiene el nombre que usa GDI para sus firmas, GDI **no firma** el PDF: la firma podría quedar invisible en la hoja. El documento no avanza.
 
-Si te pasa: rechazá el documento, volvé a exportar el PDF sin campos de firma e importalo de nuevo.
+Al firmar, GDI te avisa: *"Este PDF trae un campo de firma vacío y no se puede firmar"*. Volver a intentar no sirve. Hacé esto:
+
+1. Rechazá el documento y borralo.
+2. Volvé a exportar el PDF, sin campos de firma.
+3. Importalo de nuevo.
+
+Si firmás con token, el aviso puede ser otro y pedirte que vuelvas a intentar. Si se repite con el mismo PDF, revisá si trae un campo de firma vacío.
 
 ---
 
@@ -196,6 +210,8 @@ Si GDI no importa el archivo, muestra uno de estos avisos:
 | *"El PDF dice venir certificado, pero ninguna de sus firmas respalda esa certificación. No se importó: volvé a generar o exportar el PDF desde su origen e importalo de nuevo."* | Pedir el PDF de nuevo al organismo emisor, o exportarlo otra vez |
 | *"No se pudo leer bien el PDF por dentro (archivo dañado o firmas incompletas). No se importó: volvé a generar o exportar el PDF desde su origen e importalo de nuevo."* | Pedir el PDF de nuevo al organismo emisor, o exportarlo otra vez |
 | *"El PDF está protegido con contraseña para abrirse. No se importó: importá una copia sin contraseña de apertura."* | Guardar una copia sin contraseña de apertura e importarla |
+| *"El archivo tiene un virus (nombre). No se cargó."* | No lo vuelvas a subir y avisale a Sistemas del municipio. Ver [Archivos revisados por el antivirus](archivos-revisados.md) |
+| *"No pudimos revisar el archivo. Probá en unos minutos."* | El antivirus no estaba disponible en ese momento. Esperá unos minutos y volvé a subirlo |
 | *"El PDF tiene más de 250 páginas. Partilo en varios documentos."* | Partir el PDF en varios archivos de hasta 250 páginas e importar cada uno como un documento. El mismo aviso sale al firmar un importado de más de 250 páginas |
 | *"El pedido es demasiado grande: el máximo para esta operación es N MB. Achicá el archivo o partilo en varios."* | El archivo pasa el tope de esa operación (el aviso dice cuál es). Partir el PDF en varios documentos, o achicar un archivo que todavía no tiene firmas. Vale también para los adjuntos |
 | *"El archivo no se pudo abrir como PDF: está dañado o no es un PDF de verdad. Probá exportarlo de nuevo desde el programa original."* | Exportar el PDF otra vez desde el programa que lo hizo |

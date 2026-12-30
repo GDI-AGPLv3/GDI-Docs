@@ -39,6 +39,8 @@ Una vez seleccionada la familia, aparecen los campos específicos de esa familia
 | Selección | Estado de la obra (en curso, finalizada, paralizada) |
 | Archivo adjunto | Plano aprobado, foto del frente |
 
+Un texto de una línea admite hasta **1.000 caracteres** y uno de varias líneas, hasta **5.000**. Al llegar al tope, el campo no deja escribir más.
+
 !!! warning "Campos obligatorios"
     Los campos marcados con asterisco (*) son obligatorios. El sistema valida que estén completos antes de crear el legajo. Si falta algún campo obligatorio, se muestra un mensaje indicando cuáles faltan.
 

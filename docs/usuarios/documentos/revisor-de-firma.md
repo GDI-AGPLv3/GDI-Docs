@@ -62,7 +62,7 @@ El revisor ve el documento **solo mientras le toca revisar**. No lo encuentra en
 
 El documento te aparece en **A mi firma** desde el primer momento, como cualquier otro. Mientras nadie lo aprobó, lleva 2 etiquetas: **Firmar ahora** y **En revisión**, con el nombre de tus revisores. Por ejemplo: **En revisión · Ana Gómez o Luis Pérez**.
 
-![A mi firma: un informe con las etiquetas «Firmar ahora» y «En revisión · Ana Gómez»](../capturas/novedades-1112-a-mi-firma-en-revision.png)
+![A mi firma: un informe con las etiquetas «Firmar ahora» y «En revisión», con el nombre del revisor](../capturas/novedades-1112-a-mi-firma-en-revision.png)
 
 **Podés firmarlo sin esperar.** Al abrirlo ves el aviso «En revisión por Ana Gómez o Luis Pérez. Podés firmar igual» y el botón **Firmar** de siempre. La revisión no te frena.
 

@@ -47,7 +47,7 @@ Un **marcador** es el **nombre del campo** entre llaves dobles: `{{cuit}}`.
 | Sí / No | «Sí» o «No» |
 | Selección (lista) | La opción elegida |
 | Texto largo | Con sus saltos de línea |
-| Documento adjunto | El número oficial del documento adjunto, solo si la persona que arma el documento puede ver ese documento. Si no lo puede ver, o si todavía no tiene número, sale ` -- N/A -- ` |
+| Documento adjunto | El número oficial y la referencia del documento, separados por una raya: `IF-2026-00000123-MUNDEV-DOBRAS — Relevamiento de veredas`. Sale solo si la persona que arma el documento puede ver ese documento. Si no lo puede ver, o si todavía no tiene número, sale ` -- N/A -- ` |
 | Campo sin completar | ` -- N/A -- ` |
 
 !!! info "Resumen automático y búsqueda"

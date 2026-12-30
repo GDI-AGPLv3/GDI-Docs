@@ -169,7 +169,7 @@ El diálogo **Agregar Campo** define cada campo del formulario.
 | **Etiqueta** | Sí | Texto visible para el usuario al completar el documento |
 | **Tipo de campo** | Sí | `Texto corto`, `Texto largo`, `Email`, `Numero`, `Fecha`, `Seleccion (lista)`, `Si / No` o `Documento adjunto` |
 | **Campo requerido** | No | Checkbox: obliga a completar el campo |
-| **Largo máximo (caracteres)** | No | Límite de caracteres del campo |
+| **Largo máximo (caracteres)** | No | Límite de caracteres del campo. Lo podés bajar, pero no pasar del tope: **1.000** en `Texto corto`, **5.000** en `Texto largo` y **64** en `Email`. Si lo dejás vacío, vale el tope |
 | **Placeholder** | No | Texto de ayuda que se muestra dentro del campo |
 
 ### Plantilla del documento

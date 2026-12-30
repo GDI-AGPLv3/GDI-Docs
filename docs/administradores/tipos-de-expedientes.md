@@ -101,7 +101,7 @@ Tipos de campo:
 | **Selección** | Una opción de una lista que armás vos | Rubro: Panadería, Kiosco, Farmacia |
 | **Sí/No** | Una casilla | ¿Tiene salida de emergencia? |
 
-Cada campo admite hasta **1.000 caracteres**. No hay campos de adjuntos, ni grupos de campos, ni campos obligatorios.
+Un **Texto corto** admite hasta **1.000 caracteres**; un **Texto largo**, hasta **5.000**; y un **Email**, hasta **64**. Son los mismos largos que en los formularios FFCC y en los legajos. No hay campos de adjuntos, ni grupos de campos, ni campos obligatorios.
 
 Por ejemplo, para *Habilitación Comercial* en la **Municipalidad del Futuro**:
 

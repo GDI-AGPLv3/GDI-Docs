@@ -137,7 +137,7 @@ Los filtros están **dentro del buscador**, en el botón de la punta derecha. Fu
 
 | Filtro | Opciones |
 |--------|----------|
-| **Fecha** | Un período, por ejemplo Hoy, Ayer, Esta semana o Este mes. Se elige uno solo |
+| **Fecha** | Hoy, Ayer, Esta semana, Semana pasada, Este mes, Mes pasado, Este año o Año pasado. Se elige uno solo. Ver [Qué abarca cada fecha](#que-abarca-cada-fecha) |
 | **Trata** | El tipo de expediente. Podés elegir varias. Tiene un buscador adentro: escribís la sigla o el nombre |
 
 En **Trata**, **Seleccionar todos** marca todas las que ves en la lista. Si escribiste algo en su buscador, marca solo las que encontró. **Limpiar** las saca.
@@ -145,6 +145,36 @@ En **Trata**, **Seleccionar todos** marca todas las que ves en la lista. Si escr
 Ejemplo: en la Municipalidad del Futuro, Carlos Gómez quiere ver las compras y las habilitaciones de este mes. Elige **Fecha: Este mes** y, en **Trata**, marca `COMP` y `HABI`.
 
 Si la lista no se puede cargar, GDI muestra un aviso y el botón **Reintentar**. Ver [Si la lista no carga](../documentos/index.md#si-la-lista-no-carga).
+
+### Qué abarca cada fecha
+
+| Opción | Qué días toma |
+|--------|---------------|
+| **Hoy** y **Ayer** | Ese día |
+| **Esta semana** | Los últimos 7 días |
+| **Semana pasada** | De lunes a domingo de la semana anterior |
+| **Este mes** | Los últimos 30 días |
+| **Mes pasado** | El mes anterior completo |
+| **Este año** | Desde el 1 de enero hasta hoy |
+| **Año pasado** | Del 1 de enero al 31 de diciembre del año anterior |
+
+Por ejemplo, el 29 de diciembre de 2026, **Mes pasado** va del 1 al 30 de noviembre.
+
+!!! info "La fecha es la de la última actividad"
+    El filtro mira el último movimiento o el último documento vinculado, no el día en que se creó el expediente. Un expediente creado en noviembre y movido hoy no aparece en **Mes pasado**: aparece en **Hoy**.
+
+En el celular, el filtro de fecha tiene **Hoy**, **Ayer**, **Esta semana**, **Este mes** y **Este año**.
+
+---
+
+## Buscar un expediente en el celular
+
+En **Expedientes**, escribí en el buscador *«Buscá por número o referencia»*:
+
+- **El número completo**, en mayúsculas o minúsculas: aparece ese expediente. Por ejemplo, `ee-2026-000414-mundev-habi`. Con el número completo no se aplican los filtros de trata, fecha y sector.
+- **Una parte del número o de la referencia**, desde 3 letras o números: aparecen los que coinciden. Por ejemplo, `000414`. Los ceros del número también se escriben.
+
+Si el expediente está archivado y lo podés ver, aparece con la marca **Archivado**. Al borrar la búsqueda, vuelve la lista completa.
 
 ---
 

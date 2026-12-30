@@ -101,8 +101,6 @@ Podés crear relaciones entre legajos para representar conexiones lógicas. Esto
 
 ## Historial de cambios
 
-![Historial de cambios del legajo](../capturas/legajo-movimientos.png)
-
 Cada legajo mantiene un **historial completo** de todas las acciones realizadas sobre el. El historial registra:
 
 | Evento | Que se registra |
@@ -117,9 +115,7 @@ Cada legajo mantiene un **historial completo** de todas las acciones realizadas 
 
 ### Cómo consultar el historial
 
-1. Abrí el legajo
-2. Busca la pestaña o sección **Historial**
-3. Se muestra una lista cronológica de todos los eventos
+Hoy la pantalla del legajo no tiene una solapa para ver el historial. GDI lo guarda igual: cada acción queda registrada.
 
 !!! tip "Auditoría completa"
     El historial no se puede editar ni eliminar. Cada acción queda registrada de forma inmutable, lo que garantiza la trazabilidad completa del legajo para fines de auditoría.
