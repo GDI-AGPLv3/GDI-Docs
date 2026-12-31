@@ -65,6 +65,8 @@ Mientras el motivo tiene menos de 5 caracteres, el botón **"Crear"** queda desh
 
 ## Iniciador del expediente
 
+![Crear expediente con «Ciudadano» elegido y el buscador de vecinos](../capturas/expediente-crear-ciudadano.png)
+
 Al crear un expediente, además del tipo y el motivo, se elige **quién lo inicia** con un selector de dos opciones:
 
 | Opción | Significado |
@@ -75,6 +77,8 @@ Al crear un expediente, además del tipo y el motivo, se elige **quién lo inici
 Al elegir **Ciudadano** aparece un buscador para seleccionar al vecino por nombre o CUIL (el CUIL se puede escribir con o sin guiones). Solo se puede elegir **un** ciudadano; los ciudadanos **bloqueados** no aparecen en el buscador ni pueden asociarse.
 
 ### Si el ciudadano no está en el padrón
+
+![Formulario «Crear ciudadano» con nombre y CUIL](../capturas/expediente-crear-ciudadano-formulario.png)
 
 Al final de la lista de resultados siempre aparece la opción **Crear ciudadano**. Abre un formulario breve, sin salir de la pantalla:
 
@@ -89,6 +93,8 @@ Al confirmar, el ciudadano queda cargado en el padrón y **elegido como iniciado
 - El ciudadano nace en estado **Pendiente**. Alcanza para ser iniciador y para recibir el expediente; para **firmar o iniciar trámites desde el portal** un administrador tiene que validarlo en BackOffice > Ciudadanos.
 - Si el CUIL **ya estaba cargado**, no se crea nada: se muestra el ciudadano existente con el botón **Usar este**. Si está bloqueado, se avisa y no se puede usar.
 - Lo puede hacer cualquier usuario del municipio. En BackOffice > Ciudadanos estas altas figuran con origen **App**.
+
+![Caja TAD del Panel del expediente, con el buscador para compartirlo con un ciudadano](../capturas/expediente-tad.png)
 
 La misma opción está en la caja **TAD** del Panel del expediente (**Compartir con un ciudadano**): ahí el ciudadano se crea y se le comparte el expediente en el mismo paso.
 
@@ -132,6 +138,8 @@ Ejemplo: tenés 30 expedientes y 5 son de este mes. Estás en **Favoritos** y el
 ---
 
 ## Filtros
+
+![Panel de filtros del listado de expedientes: Fecha y Trata](../capturas/expedientes-filtros.png)
 
 Los filtros están **dentro del buscador**, en el botón de la punta derecha. Funcionan igual que en [Documentos](../documentos/index.md#filtros).
 

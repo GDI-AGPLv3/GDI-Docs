@@ -61,6 +61,8 @@ Al hacer click en "Cancelar Firma", se muestra un diálogo modal con un icono de
 
 ## Flujo de subsanación
 
+![Documento rechazado abierto por quien lo creó, con el motivo del rechazo a la vista](../capturas/documento-rechazado.png)
+
 El ciclo de subsanación es el proceso completo desde el rechazo hasta el reenvío a firma:
 
 ```

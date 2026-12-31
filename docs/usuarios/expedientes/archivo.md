@@ -24,6 +24,8 @@ Por ejemplo, Ana es de Habilitaciones, el sector que cerró `EE-2026-000414-MUND
 
 ## Cómo buscar
 
+![Pantalla Archivo con la lista de expedientes cerrados](../capturas/archivo-lista.png)
+
 La pantalla **Archivo** muestra una lista de los cerrados, con:
 
 | Columna | Qué es |
@@ -42,6 +44,8 @@ Por ejemplo, en la **Municipalidad del Futuro**, Lucía, de Mesa de Entradas, ti
 
 ## Leer sin reabrir
 
+![Expediente cerrado abierto desde el Archivo, con los botones de acción apagados](../capturas/expediente-cerrado.png)
+
 Un expediente del Archivo se abre y se lee completo, sin reabrirlo:
 
 - **Panel**, con los datos del expediente;
@@ -55,6 +59,8 @@ Todos los botones de acción están apagados. Lo único que se puede hacer es vi
 ---
 
 ## Reabrir un expediente
+
+![Tarjeta Estado de un expediente cerrado: cómo terminó, el motivo y la opción de reabrir](../capturas/expediente-cerrado-estado.png)
 
 Lo reabre el sector que lo administraba cuando se cerró o quien tiene el permiso **Archivo**, desde la tarjeta **Estado** del expediente. Un expediente reservado lo reabre solo quien tiene el permiso **Archivo** y además es titular de la repartición.
 

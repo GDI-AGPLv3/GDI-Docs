@@ -37,6 +37,8 @@ La tarjeta **Estado** muestra en qué momento está el expediente. La misma etiq
 
 ### Los estados
 
+![Tarjeta Estado al pasar el expediente a Paralizado, con el motivo escrito](../capturas/expediente-estado-paralizado.png)
+
 | Estado | Qué significa | Qué se puede hacer |
 |--------|---------------|--------------------|
 | **En creación** | El expediente todavía no tiene carátula | Nada. Espera a que se vincule la carátula. Lo pone el sistema solo |
@@ -56,6 +58,8 @@ Por ejemplo, en la **Municipalidad del Futuro**, Lucía, de Mesa de Entradas de 
     Si el estado cambió desde que abriste la pantalla, el sistema no pisa el cambio: te avisa. Recargá el expediente y volvé a intentar.
 
 ### Cerrar el expediente
+
+![Formulario de cierre con las cinco opciones de «¿Cómo terminó?»](../capturas/expediente-cierre-opciones.png)
 
 Para cerrar, el sector administrador elige **Cerrado** y completa 2 cosas. Las dos son obligatorias:
 

@@ -14,6 +14,8 @@ La pestaña **Atributos e Historial** muestra la actividad del expediente como u
 
 ## Timeline de actividad
 
+![Solapa «Atributos e Historial»: los atributos a la izquierda y el historial a la derecha](../capturas/expediente-atributos-historial.png)
+
 El área central muestra los eventos del expediente en **orden cronológico**. Cada evento incluye:
 
 | Elemento | Descripción |

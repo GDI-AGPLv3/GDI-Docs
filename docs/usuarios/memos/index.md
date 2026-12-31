@@ -87,6 +87,8 @@ Funciona igual que en [Documentos](../documentos/index.md#filtros).
 
 ## Crear un Memo
 
+![Editor de un memo nuevo, con el texto y la caja «Destinatarios del Memo»](../capturas/memo-editor.png)
+
 1. Desde la bandeja de memos, presiona **"Nuevo Memo"**
 2. Se abre el editor de documentos con el tipo **MEMO** preseleccionado
 3. Redacta el contenido del memo. Si necesitás una imagen, usa el botón de imagen de la barra del editor (ver [Insertar una imagen](../documentos/crear-editar-documento.md#insertar-una-imagen))
@@ -96,6 +98,8 @@ Funciona igual que en [Documentos](../documentos/index.md#filtros).
 5. Asigna firmantes (generalmente vos mismo)
 6. Si el tipo MEMO tiene adjuntos habilitados, sumá los archivos en la sección **"Archivos adjuntos"** del panel lateral. Al firmarse quedan dentro del PDF del memo, y los destinatarios los ven y los descargan (ver [Archivos adjuntos en la nota](../notas/index.md#archivos-adjuntos-en-la-nota), que funciona igual)
 7. Inicia el proceso de firma
+
+![Ventana «Seleccionar Destinatarios» de un memo, con una persona en PARA y otra en CC](../capturas/memo-destinatarios.png)
 
 !!! tip "Los destinatarios se validan al firmar"
     Al iniciar la firma, el sistema verifica que todos los destinatarios sigan activos en el sistema. Si algún usuario fue desactivado, se muestra un error.

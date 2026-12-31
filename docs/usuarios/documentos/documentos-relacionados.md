@@ -7,6 +7,10 @@ Al redactar un documento podés decir con qué documentos oficiales se relaciona
 
 ## Cómo relacionar un documento
 
+![Ventana «Relacionar un documento oficial» con los resultados de una búsqueda](../capturas/relacionar-ventana.png)
+
+![Caja «Relacionar documento» del editor con dos documentos sumados](../capturas/relacionar-caja.png)
+
 Las relaciones se arman **solo mientras el documento está en edición**.
 
 1. Abrí el borrador. En el panel de la derecha, abrí la caja **«Relacionar documento»** (arranca cerrada).
@@ -26,6 +30,10 @@ Las relaciones se arman **solo mientras el documento está en edición**.
     Desde que el documento se manda a firmar, ya no se agregan ni se quitan relaciones. Si hace falta cambiarlas, el documento tiene que volver a edición (por ejemplo, si un firmante lo rechaza).
 
 ## Dónde se ven las relaciones
+
+![Documento firmado con la caja «Relación con:» y sus dos documentos](../capturas/relacionar-firmado.png)
+
+![El otro documento, con «Vinculado a:» y «Relación desde:»](../capturas/relacionar-desde.png)
 
 | Pantalla | Qué se ve |
 |----------|-----------|
