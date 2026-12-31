@@ -55,6 +55,8 @@ Debajo, la sección **"RESPONSABLES"** lista cada responsable asignado:
 
 #### Modal "Agregar responsable administrador"
 
+![Ventana «Agregar responsable administrador» con un resultado](../capturas/expediente-agregar-responsable.png)
+
 El botón **"+ responsable"** abre el modal titulado **"Agregar responsable administrador - Busca y elegí la persona"**. El buscador solo muestra usuarios pertenecientes al sector administrador. Al elegir una persona y confirmar, queda registrada como responsable.
 
 ### Resumen del expediente (IA)
@@ -67,6 +69,8 @@ La tarjeta **"RESUMEN DEL EXPEDIENTE"**, identificada con el badge **"IA"**, mue
 ---
 
 ## Columna derecha: Sectores Actuantes
+
+![Tarjeta de un sector actuante, con su responsable, el motivo y el botón Cerrar](../capturas/expediente-sector-actuante.png)
 
 La columna **"Sectores Actuantes"** lista los sectores que tienen acceso para actuar sobre el expediente sin controlarlo. Un contador en el encabezado indica cuántos hay (por ejemplo **"1 abiertos"**).
 
@@ -125,6 +129,8 @@ Solicita una **Actuación Interna**: otorgas acceso a otros sectores **sin perde
     Una asignación suma al sector o persona como **actuante**: obtiene acceso para consultar y actuar sobre el expediente, pero el control administrativo sigue en el sector administrador.
 
 ### Transferencia
+
+![Solapa Transferencia de la ventana «Nuevo Movimiento»](../capturas/expediente-transferencia.png)
 
 La pestaña **Transferencia** **cede el control administrativo** del expediente a otro sector, igual que la transferencia clásica. A diferencia de la asignación, el sector que transfiere pierde el rol de administrador y el sector destino pasa a ser el nuevo administrador.
 

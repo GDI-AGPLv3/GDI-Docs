@@ -93,6 +93,10 @@ La tabla muestra 10 documentos por página con botones **"Anterior"** y **"Sigui
 | **Cancelar** | Cierra el modal sin realizar cambios |
 | **Seleccionar** | Confirma la selección del documento justificante y ejecuta la subsanación |
 
+Antes de subsanar, la ventana muestra el justificante y avisa qué documento se reemplaza. Recién se subsana al tocar **Subsanar**.
+
+![Vista previa del justificante, con el aviso de qué documento se subsana y el botón Subsanar](../capturas/subsanar-confirmacion.png)
+
 ---
 
 ## Resultado de la subsanación

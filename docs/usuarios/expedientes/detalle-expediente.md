@@ -34,6 +34,8 @@ Entre el tipo y el sector administrador está la **etiqueta del estado** (por ej
 
 ### Opciones del menú "Acciones"
 
+![Menú Acciones del expediente desplegado](../capturas/expediente-acciones.png)
+
 | Opción | Descripción |
 |--------|-------------|
 | **Descargar** | Descarga un archivo ZIP con todos los documentos oficiales del expediente. Ver sección [Descargar expediente como ZIP](#descargar-expediente-como-zip) |

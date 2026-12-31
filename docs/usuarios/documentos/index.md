@@ -47,6 +47,8 @@ Ejemplo: en la Municipalidad del Futuro, Juana Pérez le comparte a Carlos Góme
 
 ### Filtros
 
+![Panel de filtros del listado de documentos, con tres filtros puestos y «Limpiar filtros»](../capturas/documentos-filtros.png)
+
 Los filtros están **dentro del buscador**, en el botón de la punta derecha. Funcionan igual en Documentos, [Expedientes](../expedientes/index.md#filtros), [CCOO](../memos/index.md#busqueda-y-filtros) y [Legajos](../legajos/index.md#filtros).
 
 1. Tocá el botón de filtros, a la derecha del buscador. Se abre un panel.

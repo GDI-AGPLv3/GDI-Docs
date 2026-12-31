@@ -89,6 +89,8 @@ La selección es **de a un documento por vez**: al elegir una fila, sobre los bo
 
 ## Segundo paso: vista previa y confirmación
 
+![Vista previa del documento elegido, con los botones Vincular, Proponer al expediente y Volver](../capturas/vincular-vista-previa.png)
+
 Al presionar **"Continuar"** el modal cambia de paso (no se abre una ventana nueva) y muestra:
 
 | Elemento | Descripción |

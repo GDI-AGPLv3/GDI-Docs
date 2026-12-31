@@ -75,6 +75,8 @@ Al agregar destinatarios, se muestra un badge numérico junto al título de la s
 
 ## Los destinatarios son sectores
 
+![El PDF de una nota, con PARA y CC en el encabezado](../capturas/nota-pdf-para-cc.png)
+
 !!! warning "Sectores, no usuarios individuales"
     Los destinatarios de una NOTA son **sectores del organismo** (por ejemplo, Mesa de Entradas de Hacienda), no usuarios individuales. Todos los usuarios asignados a ese sector recibirán la notificación de la NOTA.
 

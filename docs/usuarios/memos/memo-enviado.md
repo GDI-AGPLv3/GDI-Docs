@@ -13,6 +13,8 @@ Cuando abr√≠s un memo que vos enviaste, ves la vista de remitente con informaci√
 
 ## Vista del remitente
 
+![Memo enviado: el PDF a la izquierda y, a la derecha, los destinatarios y las aperturas](../capturas/memo-enviado.png)
+
 La pantalla de detalle del memo enviado muestra:
 
 ### Contenido

@@ -188,6 +188,8 @@ Un borrador se puede compartir con otras personas del municipio para que lo edit
 
 ### Caja «Compartir»
 
+![Caja Compartir con una persona sumada y el aviso «Estás escribiendo vos», con el botón Soltar](../capturas/compartir-caja.png)
+
 La caja **«Compartir»** está en el panel derecho, arriba de Firmantes. Se despliega en el lugar, sin ventana aparte.
 
 - **Quien creó el borrador** busca personas por nombre (por ejemplo, *"Cast"*), las suma y las quita. Cada persona aparece con su foto, su sector (DPTO#SECTOR con su color) y su cargo.
@@ -238,6 +240,8 @@ El panel lateral contiene tres secciones colapsables y los botones de acción.
 5. Elegir en el desplegable de cada uno cuándo firma
 
 #### Cuándo firma cada uno
+
+![Lista de firmantes con el orden elegido para cada uno: 1, 1, 2 y Último](../capturas/firmantes-orden.png)
 
 Al lado de cada firmante hay un desplegable:
 

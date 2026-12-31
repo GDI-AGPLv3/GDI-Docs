@@ -7,6 +7,10 @@ Al redactar un documento podés decir con qué documentos oficiales se relaciona
 
 ## Cómo relacionar un documento
 
+![Ventana «Relacionar un documento oficial» con los resultados de una búsqueda](../capturas/relacionar-ventana.png)
+
+![Caja «Relacionar documento» del editor con dos documentos sumados](../capturas/relacionar-caja.png)
+
 Las relaciones se arman **solo mientras el documento está en edición**.
 
 1. Abrí el borrador. En el panel de la derecha, abrí la caja **«Relacionar documento»** (arranca cerrada).

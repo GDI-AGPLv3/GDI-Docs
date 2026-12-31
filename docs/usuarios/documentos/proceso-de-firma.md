@@ -86,6 +86,8 @@ La sección de firmantes muestra a cada firmante con su estado actual y los badg
 
 #### En qué orden firman
 
+![Firmantes en grupos: «Firman primero», «Firma después» y «Firma último»](../capturas/firmantes-grupos.png)
+
 La lista agrupa a los firmantes según [cuándo firma cada uno](crear-editar-documento.md#cuando-firma-cada-uno), de arriba hacia abajo:
 
 | Grupo | Quiénes están |

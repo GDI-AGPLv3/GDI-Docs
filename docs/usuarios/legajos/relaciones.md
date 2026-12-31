@@ -51,6 +51,8 @@ De la misma manera, podés asociar expedientes electrónicos al legajo.
 
 ### Cómo vincular un expediente
 
+![Ventana para vincular un expediente al legajo, con el buscador](../capturas/legajo-vincular-expediente.png)
+
 1. Abrí el legajo
 2. Busca la sección **Expedientes vinculados**
 3. Hace click en **"+ Vincular expediente"**
@@ -78,6 +80,8 @@ Podés crear relaciones entre legajos para representar conexiones lógicas. Esto
 | **Primo** | `cousin` | Los legajos tienen una relación indirecta | Obras en la misma manzana de distintos titulares |
 
 ### Cómo crear una relación
+
+![Ventana «Nueva Relación»: el tipo de relación y el legajo de destino](../capturas/legajo-nueva-relacion.png)
 
 1. Abrí el legajo desde el que querés crear la relación
 2. Busca la sección **Legajos relacionados**

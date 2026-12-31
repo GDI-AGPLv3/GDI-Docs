@@ -38,6 +38,8 @@ Al guardar, cada campo queda en estado **:material-clock-outline: Pendiente de v
 
 ## Paso 2: Verificación (Verificador)
 
+![Ventana «Verificar Campo», donde se busca el documento oficial que respalda el dato](../capturas/legajo-verificar.png)
+
 El usuario con permiso de verificación revisa cada campo y lo contrasta con la documentación oficial.
 
 Para verificar un campo:
