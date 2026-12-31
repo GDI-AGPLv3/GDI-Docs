@@ -108,10 +108,10 @@ Los colores permiten identificar rápidamente en que campo (PARA, CC o CCO) fue 
 
 ## Panel lateral: Firmantes y Vincular expediente
 
-Las secciones de **Firmantes** y **Vincular a un expediente** funcionan exactamente igual que en un documento HTML común. Para una descripción detallada, consultar:
+Las secciones de **Firmantes** y **Proponer vinculación** funcionan exactamente igual que en un documento HTML común. Para una descripción detallada, consultar:
 
 - [Firmantes](crear-editar-documento.md#seccion-firmantes)
-- [Vincular a un expediente](crear-editar-documento.md#seccion-vincular-a-un-expediente-opcional)
+- [Proponer vinculación](crear-editar-documento.md#seccion-proponer-vinculacion-opcional)
 
 ---
 

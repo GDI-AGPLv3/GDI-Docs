@@ -275,7 +275,7 @@ El **firmante numerador** es quien otorga el número oficial al documento. Es el
 
 ---
 
-### Sección: Vincular a un expediente (opcional)
+### Sección: Proponer vinculación (opcional)
 
 | Propiedad | Valor |
 |-----------|-------|
@@ -285,7 +285,7 @@ El **firmante numerador** es quien otorga el número oficial al documento. Es el
 
 #### Cómo vincular
 
-1. Expandir la sección "Vincular a un expediente (opcional)"
+1. Expandir la sección "Proponer vinculación"
 2. Escribir en el campo "Buscar expediente..." (ej: *"EE-2026"* o *"Habilitación"*)
 3. Se despliega una lista de expedientes que coinciden
 4. Hacer click en un expediente para proponerlo como vinculación

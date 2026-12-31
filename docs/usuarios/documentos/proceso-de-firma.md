@@ -156,6 +156,15 @@ En la parte inferior del panel lateral se encuentran los botones de acción. Los
 
 ---
 
+## Si la firma tarda: «Tu documento está en cola de firma»
+
+A veces la firma demora un poco más, por ejemplo si hay muchas a la vez. En ese caso aparece el aviso **«Tu documento está en cola de firma»**.
+
+- No hace falta esperar ni volver a firmar. Tocá **«Seguir trabajando»**.
+- Cuando el documento queda firmado, GDI te avisa abajo a la derecha.
+
+---
+
 ## Diálogo de firma exitosa
 
 Al firmar correctamente, se muestra un diálogo modal de confirmación.
