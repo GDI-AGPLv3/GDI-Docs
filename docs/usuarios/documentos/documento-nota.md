@@ -62,6 +62,8 @@ La sección Destinatarios es la **primera sección** del panel lateral, ubicada 
 
 ## Cómo agregar destinatarios
 
+![Ventana «Seleccionar Destinatarios» con el buscador de sectores desplegado](../capturas/nota-buscador-sectores.png)
+
 1. En el panel lateral, localizar la sección **Destinatarios** (primera sección, con icono de sobre)
 2. Hacer click en la sección para expandirla
 3. Seleccionar el campo deseado: **PARA**, **CC** o **CCO**
@@ -70,6 +72,8 @@ La sección Destinatarios es la **primera sección** del panel lateral, ubicada 
 6. Repetir para agregar más destinatarios en cualquiera de los tres campos
 
 Al agregar destinatarios, se muestra un badge numérico junto al título de la sección indicando la cantidad total.
+
+![Editor de la nota con un sector en PARA y otro en CC](../capturas/nota-editor-destinatarios.png)
 
 ---
 

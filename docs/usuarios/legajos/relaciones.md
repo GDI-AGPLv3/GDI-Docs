@@ -59,6 +59,8 @@ De la misma manera, podés asociar expedientes electrónicos al legajo.
 4. Busca el expediente por número o referencia
 5. Confirma la vinculación
 
+![Solapa «Exp Vinculados» del legajo con un expediente vinculado](../capturas/legajo-expedientes-vinculados.png)
+
 !!! tip "Vinculación bidireccional"
     Al vincular un expediente a un legajo, la relación queda visible tanto desde el legajo como desde el expediente. No es necesario vincular desde ambos lados.
 
@@ -69,6 +71,8 @@ De la misma manera, podés asociar expedientes electrónicos al legajo.
 Podés crear relaciones entre legajos para representar conexiones lógicas. Esto es útil cuando múltiples legajos están relacionados entre sí.
 
 ### Tipos de relación
+
+![Ventana «Nueva Relación» con la lista de tipos desplegada](../capturas/legajo-tipos-de-relacion.png)
 
 | Tipo | Código | Significado | Ejemplo |
 |------|--------|-------------|---------|
@@ -89,6 +93,8 @@ Podés crear relaciones entre legajos para representar conexiones lógicas. Esto
 4. Selecciona el **tipo de relación**
 5. Busca el legajo destino por número o nombre
 6. Confirma la relación
+
+![Solapa «Legajos Vinculados» con una relación creada](../capturas/legajo-legajos-vinculados.png)
 
 !!! info "Relaciones unidireccionales"
     Las relaciones se crean en una sola dirección: desde el legajo actual hacia el legajo destino. Si necesitás que la relación sea visible desde ambos lados, crea una relación en cada legajo.

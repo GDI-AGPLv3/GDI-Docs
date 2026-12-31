@@ -101,6 +101,8 @@ Antes de subsanar, la ventana muestra el justificante y avisa qué documento se 
 
 ## Resultado de la subsanación
 
+![Docs Oficiales después de subsanar: el documento marcado «Subsanado» y el justificante sumado al final](../capturas/subsanar-resultado.png)
+
 Al completar los dos pasos:
 
 - El **documento original** queda marcado como **subsanado** dentro del expediente. No se elimina, pero se identifica visualmente como reemplazado.

@@ -31,6 +31,10 @@ Las relaciones se arman **solo mientras el documento está en edición**.
 
 ## Dónde se ven las relaciones
 
+![Documento firmado con la caja «Relación con:» y sus dos documentos](../capturas/relacionar-firmado.png)
+
+![El otro documento, con «Vinculado a:» y «Relación desde:»](../capturas/relacionar-desde.png)
+
 | Pantalla | Qué se ve |
 |----------|-----------|
 | **Previsualizar** (antes de «Comenzar proceso de firma») | La caja **«Relación con:»**, con la cantidad y el link a cada documento. Ver [Previsualizar documento](previsualizar-documento.md) |

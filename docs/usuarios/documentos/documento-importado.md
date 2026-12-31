@@ -52,6 +52,8 @@ Se carga con el valor ingresado en el diálogo de creación. Se puede modificar 
 
 ### Zona de importación
 
+![Zona de carga vacía de un documento importado](../capturas/importado-zona-de-carga.png)
+
 La zona central muestra el título **"Importar PDF"** con el texto descriptivo: *"Selecciona el archivo PDF que deseás importar. Luego haz clic en "Previsualizar" para procesarlo."*
 
 | Propiedad | Valor |
@@ -64,6 +66,8 @@ La zona central muestra el título **"Importar PDF"** con el texto descriptivo: 
 | **Texto principal** | *"Arrastra un archivo PDF aquí"* |
 | **Texto secundario** | *"o haz clic para seleccionar"* |
 | **Indicador de límite** | *"Máximo 20 MB"* |
+
+![PDF elegido, con «Eliminar archivo» y el aviso de tocar «Previsualizar»](../capturas/importado-archivo-elegido.png)
 
 Mientras se sube el archivo, la pantalla muestra *"Subiendo PDF... N%"* y después *"Procesando PDF..."*.
 
@@ -94,6 +98,8 @@ El PDF se puede reemplazar mientras el documento está en edición o rechazado.
 Algunos tipos de documento importado aceptan **archivos adjuntos**: planillas, fotos, planos u otros PDF que acompañan al PDF principal. Si el tipo lo permite, el panel lateral muestra la sección **"Archivos adjuntos"**. Si la sección no aparece, el tipo no acepta adjuntos.
 
 ### Cómo agregar un adjunto
+
+![Sección «Archivos adjuntos» con dos archivos cargados y los botones de bajar y quitar](../capturas/documento-archivos-adjuntos.png)
 
 1. En la sección **"Archivos adjuntos"**, arrastrar los archivos a la zona *"Arrastrá archivos acá o hacé clic"*.
 2. O hacer click en la zona y elegir los archivos desde la computadora.
@@ -273,6 +279,8 @@ En la parte inferior del panel lateral se encuentran los dos botones de acción.
 Guarda el estado actual del documento como borrador, incluyendo el archivo PDF cargado, la lista de firmantes y los expedientes propuestos.
 
 ### Botón: Previsualizar
+
+![Vista previa de un documento importado, con el PDF y el botón «Comenzar proceso de firma»](../capturas/importado-vista-previa.png)
 
 | Propiedad | Valor |
 |-----------|-------|

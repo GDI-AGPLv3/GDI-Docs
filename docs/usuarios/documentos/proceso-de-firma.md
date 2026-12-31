@@ -77,6 +77,8 @@ La sección de firmantes muestra a cada firmante con su estado actual y los badg
 
 #### Estados de un firmante
 
+![Firmantes de un documento en firma, con los estados «Le toca», «Firmado» y «Espera»](../capturas/firma-estados-firmantes.png)
+
 | Estado | Badge | Color | Descripción |
 |--------|-------|-------|-------------|
 | **Le toca** | `Le toca` | Amarillo | Ya puede firmar y todavía no lo hizo |
@@ -96,6 +98,8 @@ La lista agrupa a los firmantes según [cuándo firma cada uno](crear-editar-doc
 | **2 · Firma después** | Los del número siguiente. Esperan a los del número anterior |
 | **Firma en cualquier momento** | Los que quedaron en «Indistinto». No esperan a nadie, pero tienen que firmar antes del último |
 | **Firma último** | El **numerador**: espera a todos y le da el número oficial al documento |
+
+![El numerador con «Le toca» cuando ya firmaron todos los demás](../capturas/firma-numerador-le-toca.png)
 
 Si nadie tiene número, se ven solo «Firma en cualquier momento» y «Firma último». Cuando ya firmaron todos, la lista dice únicamente quién numeró el documento.
 
@@ -236,6 +240,12 @@ Para rechazar, ver [Rechazar y Subsanar](rechazar-y-subsanar.md).
 ---
 
 ## Firma conjunta: la tanda se pausa si el sistema está saturado
+
+![Firma conjunta: los documentos elegidos para firmar juntos](../capturas/portafirma-seleccion.png)
+
+![Firma conjunta: la tanda mientras se termina de firmar](../capturas/portafirma-en-proceso.png)
+
+![Firma conjunta: el resultado, con la cantidad de documentos firmados](../capturas/portafirma-resultado.png)
 
 Cuando firmás varios documentos juntos (**«Firmar todo junto»**) y el sistema tiene mucha demanda, la tanda **se pausa** en lugar de marcar todo como fallido. Aparece un aviso amarillo, por ejemplo:
 

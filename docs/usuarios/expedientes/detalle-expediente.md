@@ -115,6 +115,8 @@ En la lista de **DOCUMENTOS OFICIALES**, los documentos que tienen archivos embe
 
 #### Cómo verlos y descargarlos
 
+![Documento con clip en Docs Oficiales y sus dos archivos embebidos, con los botones de ver y bajar](../capturas/expediente-archivos-embebidos.png)
+
 1. Hacer click en el documento en la lista para abrirlo en el panel derecho.
 2. Arriba del visor del PDF aparece una barra **"📎 Archivos embebidos (N)"**.
 3. Desplegar la barra para ver la lista de adjuntos. Por cada archivo tenés:

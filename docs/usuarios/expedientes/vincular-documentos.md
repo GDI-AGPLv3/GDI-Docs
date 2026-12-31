@@ -229,6 +229,8 @@ Al seleccionar una propuesta, el panel derecho del expediente muestra su conteni
 
 ### Firmar una propuesta sin salir del expediente
 
+![Propuesta «En firma» dentro del expediente, con la franja «Te toca firmar»](../capturas/expediente-propuesta-en-firma.png)
+
 Si la propuesta está **«En firma»**, al elegirla se ve el PDF y, arriba, una franja que dice a quién le toca:
 
 | La franja dice | Botón | Qué hace |
