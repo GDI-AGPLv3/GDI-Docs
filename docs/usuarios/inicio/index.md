@@ -90,6 +90,8 @@ Cuando hay más ítems de los que entran en la caja, el pie ofrece un acceso al 
 
 ## Panel derecho
 
+![Panel derecho del Inicio: «Tu día» y «Accesos rápidos»](../capturas/inicio-panel-derecho.png)
+
 ### Tu día
 
 Contadores de la jornada. Cada fila con un valor mayor a cero es clickeable: lleva a la caja correspondiente de la columna izquierda y la resalta un instante.
@@ -123,6 +125,10 @@ Resumen de contexto del usuario: **organización** (municipio activo), **sello**
 ---
 
 ## Tu cuenta
+
+![Ventana «Tu cuenta»: desde dónde firmás, tu sello, los sectores que ves y los revisores de tu firma](../capturas/inicio-tu-cuenta.png)
+
+![Ventana «¿Qué sectores querés ver?» con las reparticiones y sus sectores tildados](../capturas/inicio-sectores.png)
 
 Tocá tu nombre, abajo a la izquierda en el menú. Se abre una ventana grande con tu cuenta. Es la misma para todos, trabajes en un sector o en varios.
 

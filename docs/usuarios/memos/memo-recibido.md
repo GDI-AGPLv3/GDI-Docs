@@ -6,6 +6,8 @@ Cuando abrís un memo que recibiste, el sistema registra automáticamente la ape
 
 ## Vista del receptor
 
+![Memo recibido: el PDF, los destinatarios y el botón para archivarlo](../capturas/memo-recibido.png)
+
 ### Primera apertura
 
 La primera vez que abrís un memo recibido, se muestra un badge **"Primera vez que abrís este memo"**. A partir de ese momento, el remitente puede ver que lo abriste y cuando.

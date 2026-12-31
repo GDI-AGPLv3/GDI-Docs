@@ -74,6 +74,8 @@ El panel lateral en la previsualización es de **solo lectura** y muestra un res
 
 ### Secciones del panel
 
+![Vista previa con las cajas «Al numerarse será vinculado a:» y «Archivos adjuntos»](../capturas/vista-previa-vinculacion-y-adjuntos.png)
+
 | Sección | Contenido | Editable |
 |---------|-----------|:--------:|
 | **Tipo de documento** | Nombre del tipo seleccionado (ej: "Informe") | No |

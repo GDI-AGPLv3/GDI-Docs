@@ -52,6 +52,8 @@ Al confirmar con **"Crear Legajo"**, el sistema asigna automáticamente el **nú
 
 ## Editar campos de un legajo
 
+![Datos del legajo en modo edición, con los botones Cancelar y Guardar](../capturas/legajo-editar-campos.png)
+
 Para modificar los datos de un legajo existente:
 
 1. Abrí el legajo desde el listado
@@ -67,6 +69,8 @@ Todos los cambios quedan registrados con fecha, usuario y valor anterior.
 ---
 
 ## Cambiar el estado de un legajo
+
+![Caja Estado del legajo con la lista «Nuevo estado» y el botón «Cambiar estado»](../capturas/legajo-estado.png)
 
 En la solapa **Datos** del legajo, debajo de los datos, está la caja **Estado**:
 
@@ -85,6 +89,8 @@ Los estados disponibles dependen de la familia de registro. Podés pasar de cual
 El **IFRLM (Informe de Registro Legajo Multipropósito)** es una foto del legajo en un momento determinado. Genera un documento oficial con todos los datos del legajo tal como están al momento de emitirlo.
 
 ### Cómo generarlo
+
+![Menú Acciones del legajo con la opción «Generar Informe IFRLM» y, debajo, el botón «Editar campos»](../capturas/legajo-acciones.png)
 
 1. Abrí el legajo del que querés emitir el informe
 2. Hace click en **"Acciones"** (arriba a la derecha) y selecciona **"Generar Informe IFRLM"**

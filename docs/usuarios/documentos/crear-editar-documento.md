@@ -188,6 +188,8 @@ Un borrador se puede compartir con otras personas del municipio para que lo edit
 
 ### Caja «Compartir»
 
+![Caja Compartir con una persona sumada y el aviso «Estás escribiendo vos», con el botón Soltar](../capturas/compartir-caja.png)
+
 La caja **«Compartir»** está en el panel derecho, arriba de Firmantes. Se despliega en el lugar, sin ventana aparte.
 
 - **Quien creó el borrador** busca personas por nombre (por ejemplo, *"Cast"*), las suma y las quita. Cada persona aparece con su foto, su sector (DPTO#SECTOR con su color) y su cargo.
@@ -239,6 +241,8 @@ El panel lateral contiene tres secciones colapsables y los botones de acción.
 
 #### Cuándo firma cada uno
 
+![Lista de firmantes con el orden elegido para cada uno: 1, 1, 2 y Último](../capturas/firmantes-orden.png)
+
 Al lado de cada firmante hay un desplegable:
 
 | Opción | Qué significa |
@@ -275,7 +279,7 @@ El **firmante numerador** es quien otorga el número oficial al documento. Es el
 
 ---
 
-### Sección: Vincular a un expediente (opcional)
+### Sección: Proponer vinculación (opcional)
 
 | Propiedad | Valor |
 |-----------|-------|
@@ -285,7 +289,7 @@ El **firmante numerador** es quien otorga el número oficial al documento. Es el
 
 #### Cómo vincular
 
-1. Expandir la sección "Vincular a un expediente (opcional)"
+1. Expandir la sección "Proponer vinculación"
 2. Escribir en el campo "Buscar expediente..." (ej: *"EE-2026"* o *"Habilitación"*)
 3. Se despliega una lista de expedientes que coinciden
 4. Hacer click en un expediente para proponerlo como vinculación

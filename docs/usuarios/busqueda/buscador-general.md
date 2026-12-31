@@ -154,11 +154,15 @@ Si una fecha no sirve, ves el aviso *«Ese filtro no se puede usar. Probá con o
 
 ## Las tarjetas de resultados
 
+![Resultados de una búsqueda: el campo, los filtros, las tarjetas y el chat a la derecha](../capturas/busqueda-resultados.png)
+
 Cada resultado es una tarjeta. Tiene una etiqueta que dice qué es: **Documento**, **Expediente**, **Legajo** o **Ficha**. Además muestra el número, la referencia y un resumen corto de hasta 2 líneas.
 
 Si un documento está dentro de un expediente, la tarjeta lo dice: *«en el expediente EE-…»*.
 
 ### Desplegar y abrir
+
+![Tarjeta de un expediente desplegada, con el resumen y «Abrir el expediente»](../capturas/busqueda-tarjeta-expediente.png)
 
 - **Un clic en la tarjeta la despliega.** No salís de la lista.
 - **Para entrar**, desplegala y tocá la franja de abajo: **«Abrir el documento»**, **«Abrir el expediente»** o **«Abrir el legajo»**.
@@ -203,6 +207,8 @@ Reglas de la ficha:
 ---
 
 ## Chat «Ayudame a buscar»
+
+![El asistente repregunta con botones: Documento, Expediente o Legajo](../capturas/busqueda-repregunta.png)
 
 En la computadora, el chat del **Asistente** está a la derecha de la lista. En el celular, arriba.
 
