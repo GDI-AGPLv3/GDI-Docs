@@ -17,7 +17,7 @@ Vincular un documento a un expediente significa incorporarlo como parte oficial 
 
 Hay dos formas de abrir el mismo modal:
 
-- Desde la pestaña **Documentos** del detalle del expediente, con el botón **"Vincular Documento"** ubicado en la parte inferior de la lista de documentos.
+- Desde la pestaña **Docs Oficiales** del detalle del expediente, con el botón **"Vincular Documento"** ubicado en la parte inferior de la lista de documentos.
 - Desde el menú **Acciones** del encabezado del expediente, con la opción **"Vincular Documentos"**.
 
 En ambos casos el sistema primero verifica los permisos (muestra *"Verificando permisos..."* un instante):

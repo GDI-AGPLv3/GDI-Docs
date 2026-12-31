@@ -245,14 +245,14 @@ Para ver la lista completa de tipos de documento importados, consultar el [Catá
 
 ## Panel lateral derecho
 
-El panel lateral es idéntico al del documento HTML y contiene las secciones de **Firmantes** y **Vincular a un expediente**. Para una descripción detallada de cada sección, consultar [Crear y Editar Documento - Panel lateral derecho](crear-editar-documento.md#panel-lateral-derecho).
+El panel lateral es idéntico al del documento HTML y contiene las secciones de **Firmantes** y **Proponer vinculación**. Para una descripción detallada de cada sección, consultar [Crear y Editar Documento - Panel lateral derecho](crear-editar-documento.md#panel-lateral-derecho).
 
 ### Resumen de secciones
 
 | Sección | Obligatorio | Descripción |
 |---------|:-----------:|-------------|
 | **Firmantes** | Sí (mínimo 1) | Usuarios que firmaran el documento. Uno se marca como numerador |
-| **Vincular a un expediente** | No | Permite proponer la vinculación a uno o más expedientes |
+| **Proponer vinculación** | No | Permite proponer la vinculación a uno o más expedientes |
 
 !!! note "Sin sección Destinatarios"
     Los documentos importados no tienen sección de Destinatarios. Esa sección es exclusiva del tipo NOTA.

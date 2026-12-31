@@ -114,7 +114,7 @@ El comentario ya publicado muestra:
     Ya no se crean desde el Historial. Se hacen desde la pestaña **Panel**, con el modal **"Nueva Tarea / Asignación"**. Ver [Detalle del Expediente](detalle-expediente.md).
 
 ??? question "El historial es un registro oficial?"
-    No. El banner en la parte superior aclara que todo lo reflejado ahí es **informal y no tiene valor legal**. Para el expediente oficial, anda a la pestaña **Documentos**.
+    No. El banner en la parte superior aclara que todo lo reflejado ahí es **informal y no tiene valor legal**. Para el expediente oficial, andá a la pestaña **Docs Oficiales**.
 
 ??? question "Cómo menciono a una persona en un comentario?"
     Escribí **`@`** seguido del nombre en el campo de mensaje, elegí a la persona del autocompletado y publica. Quedará resaltada en el texto y notificada.
