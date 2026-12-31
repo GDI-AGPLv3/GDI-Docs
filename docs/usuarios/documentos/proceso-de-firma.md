@@ -239,13 +239,19 @@ Para rechazar, ver [Rechazar y Subsanar](rechazar-y-subsanar.md).
 
 ---
 
-## Firma conjunta: la tanda se pausa si el sistema está saturado
+## Firma conjunta: firmar varios documentos juntos
+
+En **Documentos**, el botón **«Firmar en lote»** abre el PortaFirma. Ahí elegís hasta 5 documentos de los que esperan tu firma y los firmás juntos.
 
 ![Firma conjunta: los documentos elegidos para firmar juntos](../capturas/portafirma-seleccion.png)
 
 ![Firma conjunta: la tanda mientras se termina de firmar](../capturas/portafirma-en-proceso.png)
 
 ![Firma conjunta: el resultado, con la cantidad de documentos firmados](../capturas/portafirma-resultado.png)
+
+---
+
+## Firma conjunta: la tanda se pausa si el sistema está saturado
 
 Cuando firmás varios documentos juntos (**«Firmar todo junto»**) y el sistema tiene mucha demanda, la tanda **se pausa** en lugar de marcar todo como fallido. Aparece un aviso amarillo, por ejemplo:
 
