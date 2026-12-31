@@ -34,6 +34,8 @@ Entre el tipo y el sector administrador está la **etiqueta del estado** (por ej
 
 ### Opciones del menú "Acciones"
 
+![Menú Acciones del expediente desplegado](../capturas/expediente-acciones.png)
+
 | Opción | Descripción |
 |--------|-------------|
 | **Descargar** | Descarga un archivo ZIP con todos los documentos oficiales del expediente. Ver sección [Descargar expediente como ZIP](#descargar-expediente-como-zip) |
@@ -112,6 +114,8 @@ Un [documento importado](../documentos/documento-importado.md#pdf-que-ya-trae-ad
 En la lista de **DOCUMENTOS OFICIALES**, los documentos que tienen archivos embebidos muestran un **clip 📎 con un número** al lado (cantidad de embebidos). Si no ves el clip, ese documento no tiene embebidos.
 
 #### Cómo verlos y descargarlos
+
+![Documento con clip en Docs Oficiales y sus dos archivos embebidos, con los botones de ver y bajar](../capturas/expediente-archivos-embebidos.png)
 
 1. Hacer click en el documento en la lista para abrirlo en el panel derecho.
 2. Arriba del visor del PDF aparece una barra **"📎 Archivos embebidos (N)"**.

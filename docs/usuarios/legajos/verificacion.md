@@ -38,6 +38,8 @@ Al guardar, cada campo queda en estado **:material-clock-outline: Pendiente de v
 
 ## Paso 2: Verificación (Verificador)
 
+![Ventana «Verificar Campo», donde se busca el documento oficial que respalda el dato](../capturas/legajo-verificar.png)
+
 El usuario con permiso de verificación revisa cada campo y lo contrasta con la documentación oficial.
 
 Para verificar un campo:
@@ -47,11 +49,15 @@ Para verificar un campo:
 3. Adjunta el **documento oficial** que respalda el dato (ej: constancia de AFIP, resolución de habilitación, plano aprobado)
 4. Confirma la verificación
 
+![Ventana «Confirmar Verificación», con el documento elegido y un comentario](../capturas/legajo-confirmar-verificacion.png)
+
 El campo pasa a estado **:material-check-circle: Verificado**, mostrando:
 
 - Quien verificó
 - Cuando verifico
 - Que documento se adjunto como respaldo
+
+![Campo verificado: el documento de respaldo, la nota, quién verificó y cuándo](../capturas/legajo-campo-verificado.png)
 
 !!! warning "Documento obligatorio"
     No es posible verificar un campo sin adjuntar un documento de respaldo. El sistema lo exige para garantizar la trazabilidad del dato.

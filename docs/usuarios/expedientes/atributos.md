@@ -37,6 +37,8 @@ La tarjeta **Estado** muestra en qué momento está el expediente. La misma etiq
 
 ### Los estados
 
+![Tarjeta Estado al pasar el expediente a Paralizado, con el motivo escrito](../capturas/expediente-estado-paralizado.png)
+
 | Estado | Qué significa | Qué se puede hacer |
 |--------|---------------|--------------------|
 | **En creación** | El expediente todavía no tiene carátula | Nada. Espera a que se vincule la carátula. Lo pone el sistema solo |
@@ -56,6 +58,8 @@ Por ejemplo, en la **Municipalidad del Futuro**, Lucía, de Mesa de Entradas de 
     Si el estado cambió desde que abriste la pantalla, el sistema no pisa el cambio: te avisa. Recargá el expediente y volvé a intentar.
 
 ### Cerrar el expediente
+
+![Formulario de cierre con las cinco opciones de «¿Cómo terminó?»](../capturas/expediente-cierre-opciones.png)
 
 Para cerrar, el sector administrador elige **Cerrado** y completa 2 cosas. Las dos son obligatorias:
 
@@ -128,7 +132,7 @@ Cada guardado que cambia algo deja una línea en el [Historial](movimientos.md),
 Siguiendo el ejemplo: Tomás, de Bromatología, tiene una actuación abierta en `EE-2026-000414-MUNDEV-HABI`. Va al local, mide y carga la superficie. En el Historial queda: *Cambió "Superficie": de vacío a 85*.
 
 !!! info "No es un documento ni lleva firma"
-    Los datos del trámite **no generan documento** y **no se firman**. Son datos de trabajo, que se pueden corregir las veces que haga falta. Lo oficial sigue siendo lo que está en la pestaña **Documentos**.
+    Los datos del trámite **no generan documento** y **no se firman**. Son datos de trabajo, que se pueden corregir las veces que haga falta. Lo oficial sigue siendo lo que está en la pestaña **Docs Oficiales**.
 
 !!! tip "Lo usa Tu Asistente"
     **Tu Asistente** puede leer los datos del trámite. Por ejemplo, podés preguntarle *"¿cuál es la superficie del local?"* o *"¿ya tiene fecha de inspección?"*.
@@ -179,7 +183,7 @@ Lo ve todo el que puede ver el expediente. El objetivo no se edita desde el expe
     Ya no existe: se unificó con **Paralizado**. Los expedientes que estaban en Suspendido pasaron solos a Paralizado y conservan su motivo. En el Historial queda la línea del cambio automático.
 
 ??? question "¿El objetivo tiene valor legal?"
-    No. Es una guía de trabajo. Lo oficial del expediente son sus documentos, en la pestaña **Documentos**.
+    No. Es una guía de trabajo. Lo oficial del expediente son sus documentos, en la pestaña **Docs Oficiales**.
 
 ??? question "No veo la tarjeta Datos del trámite. ¿Por qué?"
     El tipo de expediente no tiene campos definidos. Si te sirve tenerlos, pedíselos al administrador de tu municipio.

@@ -17,7 +17,7 @@ Vincular un documento a un expediente significa incorporarlo como parte oficial 
 
 Hay dos formas de abrir el mismo modal:
 
-- Desde la pestaña **Documentos** del detalle del expediente, con el botón **"Vincular Documento"** ubicado en la parte inferior de la lista de documentos.
+- Desde la pestaña **Docs Oficiales** del detalle del expediente, con el botón **"Vincular Documento"** ubicado en la parte inferior de la lista de documentos.
 - Desde el menú **Acciones** del encabezado del expediente, con la opción **"Vincular Documentos"**.
 
 En ambos casos el sistema primero verifica los permisos (muestra *"Verificando permisos..."* un instante):
@@ -88,6 +88,8 @@ La selección es **de a un documento por vez**: al elegir una fila, sobre los bo
 ---
 
 ## Segundo paso: vista previa y confirmación
+
+![Vista previa del documento elegido, con los botones Vincular, Proponer al expediente y Volver](../capturas/vincular-vista-previa.png)
 
 Al presionar **"Continuar"** el modal cambia de paso (no se abre una ventana nueva) y muestra:
 
@@ -226,6 +228,8 @@ Cada documento propuesto muestra:
 Al seleccionar una propuesta, el panel derecho del expediente muestra su contenido (el PDF si ya está firmado, o el borrador si todavía no), junto con quien la propuso, la fecha y el resumen del documento.
 
 ### Firmar una propuesta sin salir del expediente
+
+![Propuesta «En firma» dentro del expediente, con la franja «Te toca firmar»](../capturas/expediente-propuesta-en-firma.png)
 
 Si la propuesta está **«En firma»**, al elegirla se ve el PDF y, arriba, una franja que dice a quién le toca:
 

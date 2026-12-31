@@ -62,6 +62,8 @@ La sección Destinatarios es la **primera sección** del panel lateral, ubicada 
 
 ## Cómo agregar destinatarios
 
+![Ventana «Seleccionar Destinatarios» con el buscador de sectores desplegado](../capturas/nota-buscador-sectores.png)
+
 1. En el panel lateral, localizar la sección **Destinatarios** (primera sección, con icono de sobre)
 2. Hacer click en la sección para expandirla
 3. Seleccionar el campo deseado: **PARA**, **CC** o **CCO**
@@ -71,9 +73,13 @@ La sección Destinatarios es la **primera sección** del panel lateral, ubicada 
 
 Al agregar destinatarios, se muestra un badge numérico junto al título de la sección indicando la cantidad total.
 
+![Editor de la nota con un sector en PARA y otro en CC](../capturas/nota-editor-destinatarios.png)
+
 ---
 
 ## Los destinatarios son sectores
+
+![El PDF de una nota, con PARA y CC en el encabezado](../capturas/nota-pdf-para-cc.png)
 
 !!! warning "Sectores, no usuarios individuales"
     Los destinatarios de una NOTA son **sectores del organismo** (por ejemplo, Mesa de Entradas de Hacienda), no usuarios individuales. Todos los usuarios asignados a ese sector recibirán la notificación de la NOTA.
@@ -108,10 +114,10 @@ Los colores permiten identificar rápidamente en que campo (PARA, CC o CCO) fue 
 
 ## Panel lateral: Firmantes y Vincular expediente
 
-Las secciones de **Firmantes** y **Vincular a un expediente** funcionan exactamente igual que en un documento HTML común. Para una descripción detallada, consultar:
+Las secciones de **Firmantes** y **Proponer vinculación** funcionan exactamente igual que en un documento HTML común. Para una descripción detallada, consultar:
 
 - [Firmantes](crear-editar-documento.md#seccion-firmantes)
-- [Vincular a un expediente](crear-editar-documento.md#seccion-vincular-a-un-expediente-opcional)
+- [Proponer vinculación](crear-editar-documento.md#seccion-proponer-vinculacion-opcional)
 
 ---
 

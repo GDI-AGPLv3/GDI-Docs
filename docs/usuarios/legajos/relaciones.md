@@ -51,11 +51,15 @@ De la misma manera, podés asociar expedientes electrónicos al legajo.
 
 ### Cómo vincular un expediente
 
+![Ventana para vincular un expediente al legajo, con el buscador](../capturas/legajo-vincular-expediente.png)
+
 1. Abrí el legajo
 2. Busca la sección **Expedientes vinculados**
 3. Hace click en **"+ Vincular expediente"**
 4. Busca el expediente por número o referencia
 5. Confirma la vinculación
+
+![Solapa «Exp Vinculados» del legajo con un expediente vinculado](../capturas/legajo-expedientes-vinculados.png)
 
 !!! tip "Vinculación bidireccional"
     Al vincular un expediente a un legajo, la relación queda visible tanto desde el legajo como desde el expediente. No es necesario vincular desde ambos lados.
@@ -68,6 +72,8 @@ Podés crear relaciones entre legajos para representar conexiones lógicas. Esto
 
 ### Tipos de relación
 
+![Ventana «Nueva Relación» con la lista de tipos desplegada](../capturas/legajo-tipos-de-relacion.png)
+
 | Tipo | Código | Significado | Ejemplo |
 |------|--------|-------------|---------|
 | **Padre** | `parent` | El legajo actual es parte de otro legajo mayor | Una luminaria es parte de un circuito de alumbrado |
@@ -79,12 +85,16 @@ Podés crear relaciones entre legajos para representar conexiones lógicas. Esto
 
 ### Cómo crear una relación
 
+![Ventana «Nueva Relación» con el legajo de destino elegido y el tipo de relación abajo](../capturas/legajo-nueva-relacion.png)
+
 1. Abrí el legajo desde el que querés crear la relación
 2. Busca la sección **Legajos relacionados**
 3. Hace click en **"+ Agregar relación"**
 4. Selecciona el **tipo de relación**
 5. Busca el legajo destino por número o nombre
 6. Confirma la relación
+
+![Solapa «Legajos Vinculados» con una relación creada](../capturas/legajo-legajos-vinculados.png)
 
 !!! info "Relaciones unidireccionales"
     Las relaciones se crean en una sola dirección: desde el legajo actual hacia el legajo destino. Si necesitás que la relación sea visible desde ambos lados, crea una relación en cada legajo.
