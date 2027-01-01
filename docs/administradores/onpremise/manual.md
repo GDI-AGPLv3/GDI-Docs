@@ -7,10 +7,10 @@
 >
 > La versión corta, para quien decide y coordina, está en [la guía ejecutiva](index.md).
 >
-> Última instalación limpia de punta a punta: 02/12/2026 (set `2026.11.916`): servidor nuevo,
-> licencia por código, 7 certificados, municipio de capacitación y firma de documentos. El
-> municipio de producción y el asistente de IA por MCP se validaron el 22/09/2026 (set
-> `2026.09.9`); actualizar, volver atrás y restaurar, el 07/10/2026 (set `2026.09.16`).
+> Última instalación limpia de punta a punta: 31/12/2026 (versión `2026.12.950`): servidor nuevo,
+> licencia por código, 7 certificados, municipio de capacitación y de producción, firma de
+> documentos, antivirus, conexión por MCP (con un cliente de prueba), reinicio del servidor, backup
+> y restauración. Actualizar y volver atrás se validaron el 07/10/2026 (set `2026.09.16`).
 
 ---
 
@@ -511,6 +511,8 @@ STORAGE_DOMAIN=storage.<BASE>                 # el mismo host, sin https://
 CF_R2_AVATARS_PUBLIC_URL=https://api.<BASE>/avatars
 CF_R2_PUBLIC_URL=https://storage.<BASE>/gdi-assets
 AUTOFIRMA_STORAGE_URL=https://api.<BASE>/digital-signature/storage
+# Vacía: toma sola el dominio de CF_R2_ENDPOINT. Si trae un dominio de ejemplo, borrale el valor.
+CSP_STORAGE_ORIGINS=
 
 # Quién entra al Panel (separados por coma). SIN ESTO NO ENTRA NADIE.
 PANEL_ADMIN_EMAILS=sistemas@<BASE>
@@ -559,10 +561,16 @@ cd /opt/gdi
 grep -v '^#' .env | grep -c CAMBIAR               # → 0 (las líneas comentadas no cuentan)
 grep -c $'\r' .env                                 # → 0 (sin fines de línea de Windows)
 grep -E '^(AUTH0_DOMAIN|AUTH0_[A-Z]+_CLIENT_ID|PANEL_ADMIN_EMAILS|GATEWAY_URL)=$' .env   # → nada
+grep -oE '^[A-Z0-9_]+=.*tu-municipio' .env | cut -d= -f1   # → nada (muestra solo el nombre de cada variable que quedó con el dominio de ejemplo)
 stat -c %u license                                 # → 999
 ```
 
 Si el segundo da más de 0: `sed -i 's/\r$//' .env`.
+
+Si el cuarto muestra `CSP_STORAGE_ORIGINS`, dejala vacía; si muestra otra variable, ponele tu
+dominio (bloque de arriba). Con el dominio de ejemplo en `CSP_STORAGE_ORIGINS`, el navegador
+avisa en su consola (`Refused to frame 'https://storage.<BASE>/'`) y, el día que pongas
+`CSP_MODE=enforce`, la pantalla deja de mostrar el PDF de los documentos.
 
 ### 5.1. Inteligencia artificial (opcional)
 
@@ -691,7 +699,7 @@ gdi ps -a --format '{{.Service}}\t{{.Status}}'
 ```
 
 - `migrator`, `storage-users` y `storage-init` → **Exited (0)**. Cualquier otro código → [14](#14-problemas).
-- Todos los servicios de larga vida (`postgres`, `redis`, `storage`, `backend`, `backend-worker`, `gateway`, `frontend`, `pdfcomposer`, `clamav`, `notary`, `npm`, `storage-vencimiento`, `autoheal` y los del premium) → `healthy` (desde esta versión todos traen healthcheck; antes faltaban varios). `autoheal-proxy` y `autoheal-oom` → `Up` (no tienen healthcheck). `autoheal` y `autoheal-proxy` se explican en [7.1](#71-reinicio-automatico-de-servicios-colgados-autoheal); `autoheal-oom`, en [7.2](#72-recursos-por-contenedor-cpu-y-memoria).
+- Todos los servicios de larga vida (`postgres`, `redis`, `storage`, `backend`, `backend-worker`, `gateway`, `frontend`, `pdfcomposer`, `clamav`, `notary`, `npm`, `storage-vencimiento`, `autoheal` y los del premium) → `healthy` (desde esta versión todos traen healthcheck; antes faltaban varios). `autoheal-proxy` y `autoheal-oom` → `healthy` también. `autoheal` y `autoheal-proxy` se explican en [7.1](#71-reinicio-automatico-de-servicios-colgados-autoheal); `autoheal-oom`, en [7.2](#72-recursos-por-contenedor-cpu-y-memoria).
 
 ```bash
 gdi logs storage-init | tail -1
@@ -796,8 +804,32 @@ original (la original, con `POST=0`, negaba también el reinicio; con `POST=1` d
 y hacer `exec`). Aun así puede detener cualquier contenedor del servidor, y `autoheal` recibe las
 credenciales de correo para avisar. Ambas imágenes están fijadas por *digest*; no las cambies a un tag.
 
+**Después de cada arranque de Docker.** Cuando el servicio de Docker arranca de nuevo (un reinicio, una
+actualización, el arranque del servidor) vuelve a crear `docker.sock`, y los contenedores que lo montan
+(`autoheal-proxy` y `monitoreo-docker`) quedan atados al archivo viejo y contestan `503`; `pgbouncer` puede quedar
+sin resolver el nombre de la base. Por eso el instalador deja una tarea de systemd
+(`/etc/systemd/system/docker.service.d/gdi-tras-arranque.conf`, que corre `/usr/local/lib/gdi/gdi-tras-dockerd.sh`)
+que, en segundo plano y sin demorar a Docker, reinicia esos contenedores si están prendidos y deja una línea en
+el journal (`journalctl -u gdi-tras-dockerd`). Necesita root: si el instalador no corrió como root, avisa y se
+instala a mano con `sudo ./scripts/gdi-tras-dockerd.sh instalar` (se puede repetir; no reinicia Docker).
+
+⚠️ **Si instalaste siguiendo los pasos 2 a 7 a mano** (sin el
+[Anexo B](#anexo-b-instalacion-desatendida-sin-preguntas)), no corrió ningún instalador: la tarea no
+está y nadie lo avisa. Instalala ahora:
+
+```bash
+cd /opt/gdi
+sudo ./scripts/gdi-tras-dockerd.sh instalar
+ls /etc/systemd/system/docker.service.d/gdi-tras-arranque.conf   # → el archivo existe
+```
+
+Después de un reinicio del servidor, `journalctl -u gdi-tras-dockerd` tiene que mostrar
+`reiniciados: autoheal-proxy`. En la prueba del 31/12/2026, tras un `reboot` los servicios quedaron
+`healthy` solos a los 79 segundos.
+
 **Prueba (después de instalar y antes de dar por terminado el paso 7).** Congela el worker de firma
-y mirá que el sistema lo recupera solo en unos 2 minutos (en la prueba del 02/12/2026 tardó 136 s):
+y mirá que el sistema lo recupera solo en unos 2 minutos (en las pruebas del 02/12 y del 31/12/2026
+tardó 136 y 134 s):
 
 ```bash
 C=$(gdi ps -q backend-worker)
@@ -807,7 +839,9 @@ watch -n 5 "docker inspect --format '{{.State.Health.Status}} reinicios-de-docke
 
 **CHECK:** a los ~100 s pasa a `unhealthy`, en los 10 s siguientes `gdi logs --tail=5 autoheal` dice
 `found to be unhealthy - Restarting container` y, enseguida, `[autoheal-notify] … reiniciado:`; a los
-pocos segundos vuelve a `healthy` y a contestar, y **no llega ningún mail**. Si el log dice
+pocos segundos vuelve a `healthy` y a contestar, y **no llega ningún mail**. Entre esas dos líneas
+puede salir `Restarting container … failed`: si después dice `reiniciado` y el servicio vuelve a
+`healthy`, el reinicio anduvo y no hay que hacer nada. Si el log dice
 `INTENTO FALLIDO`, o en 3 minutos no se reinició, ver [14](#14-problemas) («autoheal no reinicia»); para
 descongelarlo a mano, `docker kill -s CONT "$C"`. No uses `docker pause`: con el contenedor en pausa Docker
 deja de correr el healthcheck (nunca pasa a `unhealthy`) y autoheal no mira los pausados, así que la
@@ -978,6 +1012,17 @@ Para que no pase, el antivirus necesita **2 GB más de memoria**: `CLAMAV_MEM=4g
 
 **CHECK:** `gdi ps clamav` → `healthy`; `gdi logs clamav | grep -i -E 'clamav-arranque|database'` muestra la configuración aplicada y la versión de la lista de virus.
 
+**CHECK de que detecta.** Se le pasa al antivirus el archivo de prueba EICAR: no es un virus, es un texto que todos los antivirus reconocen a propósito. Va partido en dos para que ningún antivirus marque este manual.
+
+```bash
+gdi exec -T clamav sh -c 'printf "%s%s" "X5O!P%@AP[4\\PZX54(P^)7CC)7}\$" "EICAR-STANDARD-ANTIVIRUS-TEST-FILE!\$H+H*" | clamdscan --no-summary -'
+# → stream: Eicar-Test-Signature FOUND
+```
+
+Si no dice `FOUND`, el antivirus no está escaneando: mirá `gdi logs clamav | tail -20` y avisá a GDI.
+
+Cuando un archivo con virus entra por la pantalla, el usuario lee «El archivo tiene un virus (…). No se cargó.» y `gdi logs pdfcomposer | grep aduana.virus` muestra el rechazo. El archivo EICAR solo, renombrado `.pdf`, no sirve para probar eso: lo frena antes la validación de formato («El archivo no es un PDF válido»).
+
 #### Firmas en paralelo
 
 La firma rinde según **cuántas firmas van a Notary a la vez**, no según la CPU: cada firma pasa
@@ -1051,6 +1096,33 @@ la base. Todos los servicios de GDI limitan su log a **5 archivos de 10 MB (50 M
 
 **CHECK:** `gdi config | grep -A3 'logging:' | head -20` muestra `max-size: 10m` y `max-file: "5"`.
 
+### 7.4. Puerto 111 (rpcbind)
+
+`rpcbind` es un servicio del sistema para compartir discos por NFS y deja abierto el puerto 111. GDI
+no lo usa. El instalador desatendido ([Anexo B](#anexo-b-instalacion-desatendida-sin-preguntas)) mira
+si el servidor usa NFS (montado ahora, cargado en `/etc/fstab` o como servidor NFS):
+
+- **No usa NFS:** lo apaga (`systemctl disable --now rpcbind.socket rpcbind.service`) y lo dice en
+  el resumen final. No lo enmascara. Para volver atrás: `sudo systemctl enable --now rpcbind.socket`.
+- **Usa NFS:** no lo toca y lo avisa en el resumen.
+- **Sin root:** no lo toca y avisa con el comando `sudo` para hacerlo a mano.
+- **Sin systemd o sin rpcbind instalado:** no hace nada.
+
+Para que el instalador no lo toque nunca: `GDI_TOCAR_RPCBIND=no` en el `.env`.
+
+**Si instalaste a mano** (pasos 2 a 7), nadie lo miró por vos: corré el CHECK. Si muestra algo,
+primero comprobá que el servidor no usa NFS, con lo mismo que mira el instalador:
+
+```bash
+findmnt -t nfs,nfs4; findmnt --fstab -t nfs,nfs4     # → nada: no hay discos NFS montados ni en /etc/fstab
+systemctl is-active nfs-server autofs                # → inactive en los dos: no es servidor NFS ni usa autofs
+```
+
+Solo si las dos dan eso, apagalo con `sudo systemctl disable --now rpcbind.socket rpcbind.service`.
+Si el servidor usa NFS, no lo toques: se cortarían sus discos de red.
+
+**CHECK:** sin NFS, `ss -tulnp | grep -w :111` no muestra nada.
+
 ---
 
 ## 8. Proxy y certificados HTTPS
@@ -1120,9 +1192,15 @@ Cada municipio tiene **dos instancias**: una de **capacitación** (para practica
 **producción** (la de verdad). Cuántas se pueden crear lo dice la licencia, en *Mi Licencia*
 ("Capacitación: 0 de 1 · Producción: 0 de 1").
 
+> *Mi Licencia* puede mostrar el cartel **«Licencia por vencer»** desde el primer día, al lado de
+> «faltan 30 días». Es normal: la licencia dura 30 días y se renueva sola cada semana
+> ([paso 6](#6-la-licencia)). Preocupate solo si los días que faltan bajan de 21.
+
 **9.1. Capacitación.** Entrar a `https://panel.<BASE>` con un mail de `PANEL_ADMIN_EMAILS` →
-**Crear Instancia**: nombre, color y **administrador** (mail y nombre). La sigla de capacitación
-la asigna el sistema.
+**Crear Instancia**: nombre, **ciudad**, **URL del sitio**, **país**, color y **administrador**
+(mail y nombre). Todos menos el color son obligatorios. La sigla de capacitación la asigna el
+sistema: son 6 letras y números al azar (por ejemplo `AB12CD`). Lo que empieza con «TST» es el
+**nombre**: la instancia queda como `TST - <nombre>`.
 
 - Si el administrador no existía en Auth0, se le crea el usuario. Sin correo configurado, el
   Panel muestra en pantalla el **enlace de activación**: sirve una sola vez, vence a los 5 días
@@ -1137,12 +1215,19 @@ hay que activarlos para que aparezcan en el portal.
 
 - el nombre del municipio **tal como va a figurar en los documentos** (sin el prefijo de
   capacitación);
-- la **sigla definitiva** (2 a 8 letras o números), escrita dos veces;
-- el **administrador de producción** (mail y nombre).
+- la **sigla definitiva** (2 a 8 letras o números), escrita dos veces. No puede empezar con
+  `TST`: ese prefijo está reservado y el alta se rechaza;
+- el **administrador de producción** (mail y nombre);
+- la casilla **«Copiar la configuración de la capacitación»**: **marcala**. Viene desmarcada.
 
-La producción **copia la configuración** de la capacitación: tipos de documento con sus campos,
-tipos de expediente, reparticiones, sectores, sellos y roles. **No** copia expedientes ni
-documentos. La capacitación sigue funcionando, y cada capacitación genera **una sola** producción.
+> 🔴 **Sin la casilla marcada, la producción nace vacía.** No se puede rehacer: cada capacitación
+> genera **una sola** producción. Habría que cargar todo de nuevo, a mano, en el BackOffice de
+> producción.
+
+Con la casilla marcada, la producción **copia la configuración** de la capacitación: reparticiones,
+sectores, rangos, usuarios (con sus roles y permisos), tipos de documento con sus campos, tipos de
+expediente, familias de legajos y sellos. **No** copia expedientes, documentos ni la numeración:
+producción empieza en el número 1. La capacitación sigue funcionando.
 
 > 🔴 **La sigla de producción no se cambia nunca.** Queda impresa en el número de cada documento
 > firmado (`IF-2026-00000001-SIGLA-…`) y de ella salen el schema y los buckets. GDI consulta su
@@ -1158,7 +1243,9 @@ gdi exec -T postgres psql -U postgres railway -At -c \
 #   capacitación; 101_sigla y 101_sigla_audit = producción)
 gdi exec -T postgres psql -U postgres railway -At -c \
   "select count(*) from information_schema.tables where table_schema='<schema>'"
-# → 48 (en el schema principal, no en el _audit)
+# → el mismo número en todas las instancias, en el schema principal (no en el _audit). En la
+#   versión 2026.12.950 son 51; cambia con la versión. Si da 0, el alta no terminó:
+#   mirá gdi logs backoffice-back.
 gdi exec -T storage ls /srv/data
 # → gdi-avatars, gdi-assets, gdi-certificates y 4 buckets por instancia:
 #   gdi-<sigla>-oficial, -tosign, -preoficial y -publico
@@ -1215,8 +1302,14 @@ claude mcp add --transport http gdi https://mcp.<BASE>/mcp
 consentimiento** ("¿autorizás a este asistente?"): es correcto que aparezca, porque está
 autorizando a un programa a actuar en su nombre.
 
+👤 **Antes de probar, habilitale el MCP al empleado.** BackOffice → **Usuarios** → la persona →
+activar **«MCP, Conexión Agente Personal»**. Es por instancia: capacitación y producción se
+habilitan por separado. Sin ese permiso el asistente conecta y lista las herramientas, pero cada
+pedido contesta «Tu usuario no tiene habilitado el MCP. Pedíselo al administrador del municipio».
+
 **CHECK:** el asistente lista sus herramientas (43) y `list_my_tenants` devuelve las instancias
-del empleado. Si Auth0 muestra *"Oops!, something went wrong"* → [14](#14-problemas).
+del empleado donde tiene el MCP habilitado. Si Auth0 muestra *"Oops!, something went wrong"* →
+[14](#14-problemas).
 
 ---
 
@@ -1364,7 +1457,9 @@ Esta es la copia **puntual**, la que se hace antes de actualizar (paso 12). Deja
   `license/registro.token`. Sin `registro.token`, el servidor restaurado no puede dar de alta
   municipios nuevos (es su clave ante el registro central de siglas) hasta que GDI Latam emita otra.
 - `ls -l backups/` muestra todos los archivos a nombre de tu usuario (no de `root`).
-- Ningún archivo pesa unos pocos KB. Un dump de 5 KB es un error, no un backup.
+- El dump de la base no pesa unos pocos KB: uno de 5 KB es un error, no un backup. Como
+  referencia, en un servidor recién instalado con dos instancias y dos documentos firmados pesaron:
+  el dump, 656 KB; los documentos, 96 KB; la configuración, 17 KB (esa siempre es chica).
 
 Los documentos son archivos comunes (`data/<bucket>/<ruta>`) y sus datos (tipo de archivo, dueño,
 lectura pública) van al lado en `meta/`: un `tar` común alcanza, no hacen falta opciones especiales.
@@ -1482,6 +1577,7 @@ Cuando la solución dice `gdi up -d`, es ese comando: un `restart` **no** relee 
 | El asistente dice `dynamic client registration is disabled` | DCR apagado | 4.8 a) |
 | El login del asistente solo ofrece usuario y contraseña (falta Google) | `google-oauth2` no está promovida | 4.8 b) |
 | El empleado se loguea pero el asistente no puede hacer nada (401) | faltan los permisos por defecto de la API del MCP | 4.8 d) |
+| El asistente conecta y lista las herramientas, pero contesta «Tu usuario no tiene habilitado el MCP» | el empleado no tiene el permiso en esa instancia | BackOffice → Usuarios → la persona → activar «MCP, Conexión Agente Personal» ([paso 11](#11-conectar-un-asistente-de-ia-mcp)) |
 
 ### Documentos
 
